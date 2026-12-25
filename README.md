@@ -1,0 +1,50 @@
+# FDBase Website & Edge Gateway (`fdbase.com`)
+
+Official marketing website (`https://fdbase.com`) and Cloudflare R2 edge gateway (`fdbase.com/releases/*` & `fdbase.com/registry/*`) for the [FDBase](https://github.com/fdbase/fdbase) open-source ecosystem.
+
+## Architecture
+
+| Path | Role | Deploy Target |
+| :--- | :--- | :--- |
+| `src/`, `public/`, `worker/`, `wrangler.jsonc` | Static marketing website built with React 19 + Vite + Tailwind CSS v4 + Tone UI v1.3, served via Cloudflare Workers Static Assets (`fdbase-site`). Forwards `/releases/*` and `/registry/*` via Service Binding to `fdbase-releases-worker`. | `https://fdbase.com` & `https://www.fdbase.com` |
+| `releases-worker/` | Independent Cloudflare Worker (`fdbase-releases-worker`) backed by Cloudflare R2 (`fdbase-releases`), serving Ed25519-signed release manifests, tarballs, desktop OTA feeds, and the signed ecosystem registry index (`404` JSON on missing paths, never SPA HTML). | `https://fdbase.com/releases/*` & `https://fdbase.com/registry/*` |
+
+## Development
+
+```bash
+pnpm install
+pnpm run dev
+```
+
+## Verification Gates
+
+```bash
+pnpm run typecheck
+pnpm run build
+./node_modules/.bin/tsc -p releases-worker/tsconfig.json --noEmit
+(cd releases-worker && node --test test/worker.test.ts)
+```
+
+## Deployment (Cloudflare Workers)
+
+```bash
+# Deploy marketing site (fdbase.com)
+pnpm run deploy
+
+# Deploy releases & registry R2 edge worker (when releases-worker/ changes)
+(cd releases-worker && wrangler deploy)
+```
+
+## FDBase Open-Source Ecosystem
+
+- [`fdbase/fdbase`](https://github.com/fdbase/fdbase) — Core Go microkernel, L1/L2 open protocols, 17 built-in bricks, Web Studio, `extsdk` & `fdbase-conformance`
+- [`fdbase/desktop`](https://github.com/fdbase/desktop) — Cross-platform Electron thin shell + native Rust `edge/` daemon
+- [`fdbase/mobile`](https://github.com/fdbase/mobile) — Pure-native Android (Kotlin 2 + Compose) & iOS (Swift 6 + SwiftUI) clients
+- [`fdbase/plugins`](https://github.com/fdbase/plugins) — Official Gold-certified cloud code plugins
+- [`fdbase/templates`](https://github.com/fdbase/templates) — Official zero-code industry templates & Tone UI v1.3 themes
+- [`fdbase/registry`](https://github.com/fdbase/registry) — Ed25519-signed ecosystem catalog (`https://fdbase.com/registry/index.json`)
+- [`fdbase/site`](https://github.com/fdbase/site) — Official website (`https://fdbase.com`) & Cloudflare R2 edge gateway (this repository)
+
+## License
+
+Apache License 2.0 — see [LICENSE](LICENSE).

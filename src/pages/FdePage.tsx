@@ -600,9 +600,9 @@ export function FdePage({ locale, onNavigate }: FdePageProps) {
                 key={starter.href}
                 href={starter.href}
                 onClick={(e) => handleInternalLinkClick(e, starter.href, onNavigate)}
-                className="tone-card tone-pressable tone-press-card tone-focus group flex flex-col justify-between gap-4 p-5 hover:border-[var(--tone-border-strong)]"
+                className="tone-card tone-pressable tone-press-card tone-focus group flex min-w-0 flex-col justify-between gap-4 p-5 hover:border-[var(--tone-border-strong)]"
               >
-                <div>
+                <div className="min-w-0">
                   <span className="text-[12px] font-medium text-[var(--tone-ink-muted)]">
                     {starter.tag}
                   </span>
@@ -614,8 +614,8 @@ export function FdePage({ locale, onNavigate }: FdePageProps) {
                   </p>
                 </div>
 
-                <div className="flex items-center justify-between gap-2 border-t border-[var(--tone-border-subtle)] pt-3">
-                  <span className="truncate font-mono text-[12px] text-[var(--tone-ink-muted)]">
+                <div className="flex min-w-0 items-center justify-between gap-2 border-t border-[var(--tone-border-subtle)] pt-3">
+                  <span className="min-w-0 flex-1 truncate font-mono text-[12px] text-[var(--tone-ink-muted)]">
                     {starter.packages}
                   </span>
                   <ArrowRight

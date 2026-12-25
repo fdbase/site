@@ -625,19 +625,43 @@ export function ComparePage({ locale, slug, onNavigate }: ComparePageProps) {
         )}
       </header>
 
-      {/* Full-width Switcher Bar */}
+      {/* Full-width Switcher Bar: 2x2 grid on mobile (<md), single-row ToneSegmentedControl on md+ */}
       <nav
         aria-label={isZh ? "切换对比对象" : "Switch comparison target"}
         className="mt-7 border-y border-[var(--tone-border-subtle)] py-4"
       >
-        <ToneSegmentedControl
-          variant="track"
-          size="md"
-          ariaLabel={isZh ? "选择对比对象" : "Select comparison target"}
-          options={switcherOptions}
-          value={activeTab}
-          onChange={handleSwitcherChange}
-        />
+        <div className="grid grid-cols-2 gap-2 md:hidden">
+          {switcherOptions.map((opt) => {
+            const optPath = opt.value === "overview" ? "/compare" : `/compare/${opt.value}`;
+            const isActive = opt.value === activeTab;
+            return (
+              <a
+                key={opt.value}
+                href={optPath}
+                aria-current={isActive ? "page" : undefined}
+                onClick={(e) => handleInternalLinkClick(e, optPath, onNavigate)}
+                className={
+                  isActive
+                    ? "tone-focus tone-pressable tone-touch-target flex min-h-[44px] min-w-0 items-center justify-center rounded-[var(--tone-radius-md)] border border-[var(--tone-border-strong)] bg-[var(--tone-bg-surface)] px-2.5 py-2 text-center text-[13px] leading-[1.3] font-semibold text-[var(--tone-ink)] shadow-[var(--tone-shadow-xs)]"
+                    : "tone-focus tone-pressable tone-touch-target flex min-h-[44px] min-w-0 items-center justify-center rounded-[var(--tone-radius-md)] border border-[var(--tone-border-subtle)] bg-[var(--tone-bg-subtle)] px-2.5 py-2 text-center text-[13px] leading-[1.3] font-medium text-[var(--tone-ink-secondary)] hover:border-[var(--tone-border)] hover:text-[var(--tone-ink)]"
+                }
+              >
+                <span>{opt.label}</span>
+              </a>
+            );
+          })}
+        </div>
+
+        <div className="hidden md:block">
+          <ToneSegmentedControl
+            variant="track"
+            size="md"
+            ariaLabel={isZh ? "选择对比对象" : "Select comparison target"}
+            options={switcherOptions}
+            value={activeTab}
+            onChange={handleSwitcherChange}
+          />
+        </div>
       </nav>
 
       {/* OVERVIEW MODE */}
@@ -654,7 +678,7 @@ export function ComparePage({ locale, slug, onNavigate }: ComparePageProps) {
                   key={item.slug}
                   href={path}
                   onClick={(e) => handleInternalLinkClick(e, path, onNavigate)}
-                  className="tone-card tone-pressable tone-press-card tone-focus group flex flex-col justify-between p-6 hover:border-[var(--tone-border-strong)]"
+                  className="tone-card tone-pressable tone-press-card tone-focus group flex min-w-0 flex-col justify-between p-6 hover:border-[var(--tone-border-strong)]"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-2">
@@ -699,7 +723,70 @@ export function ComparePage({ locale, slug, onNavigate }: ComparePageProps) {
               </h2>
             </div>
 
-            <div className="mt-4 overflow-x-auto rounded-[var(--tone-radius-lg)] border border-[var(--tone-border)] bg-[var(--tone-bg-surface)]">
+            {/* Mobile stacked matrix (<md): 0px overflow, both columns immediately legible */}
+            <div className="mt-4 divide-y divide-[var(--tone-border-subtle)] overflow-hidden rounded-[var(--tone-radius-lg)] border border-[var(--tone-border)] bg-[var(--tone-bg-surface)] md:hidden">
+              {OVERVIEW_MATRIX.map((row) => {
+                const isSelf = row.slug === null;
+                return (
+                  <div
+                    key={row.tool.en}
+                    className={
+                      isSelf ? "bg-[var(--tone-bg-subtle)] px-4 py-4" : "px-4 py-4"
+                    }
+                  >
+                    <div className="text-[15px] font-semibold text-[var(--tone-ink)]">
+                      {row.slug ? (
+                        <a
+                          href={`/compare/${row.slug}`}
+                          onClick={(e) =>
+                            handleInternalLinkClick(e, `/compare/${row.slug}`, onNavigate)
+                          }
+                          className="tone-focus tone-link-transition inline-flex items-center gap-1 rounded-[var(--tone-radius-sm)] underline decoration-[var(--tone-border-strong)] underline-offset-4 hover:text-[var(--tone-accent-ink)]"
+                        >
+                          <span>{pick(row.tool)}</span>
+                          <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
+                        </a>
+                      ) : (
+                        <span>{pick(row.tool)}</span>
+                      )}
+                    </div>
+                    <dl className="mt-3 space-y-2 text-[13px] leading-[1.58]">
+                      <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-2">
+                        <dt className="font-medium text-[var(--tone-ink-muted)]">
+                          {isZh ? "核心定位" : "Role"}
+                        </dt>
+                        <dd className="text-[var(--tone-ink-secondary)]">{pick(row.role)}</dd>
+                      </div>
+                      <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-2">
+                        <dt className="font-medium text-[var(--tone-ink-muted)]">
+                          {isZh ? "部署形态" : "Footprint"}
+                        </dt>
+                        <dd className="tone-tabular text-[var(--tone-ink-secondary)]">
+                          {pick(row.footprint)}
+                        </dd>
+                      </div>
+                      <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-2">
+                        <dt className="font-medium text-[var(--tone-ink-muted)]">
+                          {isZh ? "数据主权" : "Sovereignty"}
+                        </dt>
+                        <dd className="text-[var(--tone-ink-secondary)]">
+                          {pick(row.sovereignty)}
+                        </dd>
+                      </div>
+                      <div className="grid grid-cols-[84px_minmax(0,1fr)] gap-2">
+                        <dt className="font-medium text-[var(--tone-ink-muted)]">
+                          {isZh ? "最适合谁" : "Best Fit"}
+                        </dt>
+                        <dd className="text-[var(--tone-ink)]">{pick(row.bestFor)}</dd>
+                      </div>
+                    </dl>
+                  </div>
+                );
+              })}
+            </div>
+
+            {/* Desktop table (md+) */}
+            <div className="mt-4 hidden overflow-x-auto rounded-[var(--tone-radius-lg)] border border-[var(--tone-border)] bg-[var(--tone-bg-surface)] md:block">
               <table className="w-full min-w-[680px] border-collapse text-left">
                 <thead>
                   <tr className="border-b border-[var(--tone-border)] bg-[var(--tone-bg-subtle)] text-[12px] font-semibold text-[var(--tone-ink-muted)]">
@@ -797,7 +884,35 @@ function CompareDetailView({
           {isZh ? "核心维度对照" : "Side-by-Side Breakdown"}
         </h2>
 
-        <div className="mt-4 overflow-x-auto rounded-[var(--tone-radius-lg)] border border-[var(--tone-border)] bg-[var(--tone-bg-surface)]">
+        {/* Mobile stacked comparison (<md): both peer and FDBase immediately readable */}
+        <div className="mt-4 divide-y divide-[var(--tone-border-subtle)] overflow-hidden rounded-[var(--tone-radius-lg)] border border-[var(--tone-border)] bg-[var(--tone-bg-surface)] md:hidden">
+          {comparison.rows.map((row) => (
+            <div key={row.dimension.en} className="space-y-3 p-4">
+              <h3 className="text-[15px] font-semibold text-[var(--tone-ink)]">
+                {pick(row.dimension)}
+              </h3>
+              <div className="space-y-1">
+                <p className="font-mono text-[12px] font-medium text-[var(--tone-ink-muted)]">
+                  {pick(comparison.peerShortName)}
+                </p>
+                <p className="text-[13.5px] leading-[1.65] text-[var(--tone-ink-secondary)]">
+                  {pick(row.peer)}
+                </p>
+              </div>
+              <div className="space-y-1 border-t border-[var(--tone-border-subtle)] pt-2.5">
+                <p className="font-mono text-[12px] font-semibold text-[var(--tone-ink)]">
+                  FDBase
+                </p>
+                <p className="tone-tabular text-[13.5px] leading-[1.65] text-[var(--tone-ink)]">
+                  {pick(row.fdbase)}
+                </p>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* Desktop side-by-side table (md+) */}
+        <div className="mt-4 hidden overflow-x-auto rounded-[var(--tone-radius-lg)] border border-[var(--tone-border)] bg-[var(--tone-bg-surface)] md:block">
           <table className="w-full min-w-[640px] border-collapse text-left">
             <thead>
               <tr className="border-b border-[var(--tone-border)] bg-[var(--tone-bg-subtle)] text-[13px] font-semibold text-[var(--tone-ink)]">
@@ -908,7 +1023,7 @@ function CompareDetailView({
                 key={item.slug}
                 href={path}
                 onClick={(e) => handleInternalLinkClick(e, path, onNavigate)}
-                className="tone-card tone-pressable tone-press-card tone-focus group flex items-start gap-3.5 p-4 hover:border-[var(--tone-border-strong)]"
+                className="tone-card tone-pressable tone-press-card tone-focus group flex min-w-0 items-start gap-3.5 p-4 hover:border-[var(--tone-border-strong)]"
               >
                 <span className="mt-0.5 shrink-0">
                   <CompareIcon slug={item.slug} />

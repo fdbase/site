@@ -774,19 +774,43 @@ export function SolutionsPage({
         )}
       </header>
 
-      {/* Full-width Switcher Bar */}
+      {/* Full-width Switcher Bar: 2x2 grid on mobile (<md), single-row ToneSegmentedControl on md+ */}
       <nav
         aria-label={isZh ? "切换行业方案" : "Switch industry solution"}
         className="mt-7 border-y border-[var(--tone-border-subtle)] py-4"
       >
-        <ToneSegmentedControl
-          variant="track"
-          size="md"
-          ariaLabel={isZh ? "选择行业方案" : "Select industry solution"}
-          options={switcherOptions}
-          value={activeTab}
-          onChange={handleSwitcherChange}
-        />
+        <div className="grid grid-cols-2 gap-2 md:hidden">
+          {switcherOptions.map((opt) => {
+            const optPath = opt.value === "overview" ? "/solutions" : `/solutions/${opt.value}`;
+            const isActive = opt.value === activeTab;
+            return (
+              <a
+                key={opt.value}
+                href={optPath}
+                aria-current={isActive ? "page" : undefined}
+                onClick={(e) => handleInternalLinkClick(e, optPath, onNavigate)}
+                className={
+                  isActive
+                    ? "tone-focus tone-pressable tone-touch-target flex min-h-[44px] min-w-0 items-center justify-center rounded-[var(--tone-radius-md)] border border-[var(--tone-border-strong)] bg-[var(--tone-bg-surface)] px-3 py-2 text-center text-[13.5px] leading-[1.3] font-semibold text-[var(--tone-ink)] shadow-[var(--tone-shadow-xs)]"
+                    : "tone-focus tone-pressable tone-touch-target flex min-h-[44px] min-w-0 items-center justify-center rounded-[var(--tone-radius-md)] border border-[var(--tone-border-subtle)] bg-[var(--tone-bg-subtle)] px-3 py-2 text-center text-[13.5px] leading-[1.3] font-medium text-[var(--tone-ink-secondary)] hover:border-[var(--tone-border)] hover:text-[var(--tone-ink)]"
+                }
+              >
+                <span>{opt.label}</span>
+              </a>
+            );
+          })}
+        </div>
+
+        <div className="hidden md:block">
+          <ToneSegmentedControl
+            variant="track"
+            size="md"
+            ariaLabel={isZh ? "选择行业方案" : "Select industry solution"}
+            options={switcherOptions}
+            value={activeTab}
+            onChange={handleSwitcherChange}
+          />
+        </div>
       </nav>
 
       {/* OVERVIEW MODE */}
@@ -809,7 +833,7 @@ export function SolutionsPage({
                   key={sol.slug}
                   href={path}
                   onClick={(e) => handleInternalLinkClick(e, path, onNavigate)}
-                  className="tone-card tone-pressable tone-press-card tone-focus group flex flex-col justify-between p-6 hover:border-[var(--tone-border-strong)]"
+                  className="tone-card tone-pressable tone-press-card tone-focus group flex min-w-0 flex-col justify-between p-6 hover:border-[var(--tone-border-strong)]"
                 >
                   <div>
                     <div className="flex items-center justify-between gap-3">
@@ -1162,7 +1186,7 @@ function SolutionDetailView({
                   key={entry.slug}
                   href={extPath}
                   onClick={(e) => handleInternalLinkClick(e, extPath, onNavigate)}
-                  className="tone-card tone-pressable tone-press-card tone-focus group flex items-start gap-3.5 p-4 hover:border-[var(--tone-border-strong)]"
+                  className="tone-card tone-pressable tone-press-card tone-focus group flex min-w-0 items-start gap-3.5 p-4 hover:border-[var(--tone-border-strong)]"
                 >
                   <ExtensionIcon slug={entry.slug} species={entry.species} size="md" />
                   <div className="min-w-0 flex-1">
@@ -1344,7 +1368,7 @@ function SolutionDetailView({
                 key={item.slug}
                 href={itemPath}
                 onClick={(e) => handleInternalLinkClick(e, itemPath, onNavigate)}
-                className="tone-card tone-pressable tone-press-card tone-focus group flex items-start gap-3.5 p-4 hover:border-[var(--tone-border-strong)]"
+                className="tone-card tone-pressable tone-press-card tone-focus group flex min-w-0 items-start gap-3.5 p-4 hover:border-[var(--tone-border-strong)]"
               >
                 <span className="mt-0.5 shrink-0">
                   <SolutionIcon slug={item.slug} />

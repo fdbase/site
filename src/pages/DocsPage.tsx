@@ -676,13 +676,13 @@ export function DocsPage({ locale, entries, onNavigate }: DocsPageProps) {
 
       {/* Main Sidebar + Content Pane */}
       <section className={`${CONTAINER} pb-14 sm:pb-16`}>
-        <div className="grid gap-6 border-t border-[var(--tone-border-subtle)] pt-8 lg:grid-cols-[260px_minmax(0,1fr)] lg:gap-10">
+        <div className="grid gap-6 border-t border-[var(--tone-border-subtle)] pt-8 lg:grid-cols-[312px_minmax(0,1fr)] lg:gap-8">
           {/* Left Guide Selector (stacked on mobile -> zero horizontal overflow) */}
           <nav
             role="tablist"
             aria-label={t.guideListAriaLabel}
             aria-orientation="vertical"
-            className="flex flex-col gap-1 lg:sticky lg:top-20 lg:self-start"
+            className="flex min-w-0 flex-col gap-1 lg:sticky lg:top-20 lg:self-start"
           >
             {t.guides.map((guide, idx) => {
               const active = guide.id === currentGuide.id;
@@ -697,19 +697,19 @@ export function DocsPage({ locale, entries, onNavigate }: DocsPageProps) {
                   tabIndex={active ? 0 : -1}
                   onClick={() => selectGuide(guide.id)}
                   onKeyDown={(e) => handleNavKeyDown(e, idx)}
-                  className={`tone-focus tone-color-transition tone-touch-target flex w-full cursor-pointer items-center justify-between gap-3 rounded-[var(--tone-radius-md)] border px-3.5 py-2.5 text-left ${
+                  className={`tone-focus tone-color-transition tone-touch-target flex w-full min-w-0 cursor-pointer items-center justify-between gap-2 rounded-[var(--tone-radius-md)] border px-3 py-2.5 text-left ${
                     active
                       ? "border-[var(--tone-border-strong)] bg-[var(--tone-bg-surface)] text-[var(--tone-ink)] shadow-[var(--tone-shadow-xs)]"
                       : "border-transparent bg-transparent text-[var(--tone-ink-secondary)] hover:bg-[var(--tone-bg-hover)] hover:text-[var(--tone-ink)]"
                   }`}
                 >
-                  <span className="flex min-w-0 items-center gap-2.5">
-                    <span className="tone-tabular font-mono text-[12px] text-[var(--tone-ink-faint)]">
+                  <span className="flex min-w-0 items-center gap-2">
+                    <span className="tone-tabular shrink-0 font-mono text-[12px] text-[var(--tone-ink-faint)]">
                       {guide.num}
                     </span>
                     <GuideIcon id={guide.id} />
                     <span
-                      className={`truncate text-[14px] ${active ? "font-semibold" : "font-medium"}`}
+                      className={`text-[13.5px] leading-[1.35] ${active ? "font-semibold" : "font-medium"}`}
                     >
                       {guide.navTitle}
                     </span>
@@ -988,13 +988,13 @@ export function DocsPage({ locale, entries, onNavigate }: DocsPageProps) {
                 href={doc.href}
                 target="_blank"
                 rel="noreferrer"
-                className="tone-card tone-pressable tone-press-card tone-focus group flex flex-col justify-between gap-3 p-5 hover:border-[var(--tone-border-strong)]"
+                className="tone-card tone-pressable tone-press-card tone-focus group flex min-w-0 flex-col justify-between gap-3 p-5 hover:border-[var(--tone-border-strong)]"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="inline-flex items-center gap-1.5 font-mono text-[12px] text-[var(--tone-ink-muted)]">
-                      <FileCode2 aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.6} />
-                      <span className="truncate">{doc.file}</span>
+                <div className="min-w-0">
+                  <div className="flex min-w-0 items-center justify-between gap-2">
+                    <span className="inline-flex min-w-0 flex-1 items-center gap-1.5 font-mono text-[12px] text-[var(--tone-ink-muted)]">
+                      <FileCode2 aria-hidden="true" className="h-3.5 w-3.5 shrink-0" strokeWidth={1.6} />
+                      <span className="min-w-0 truncate">{doc.file}</span>
                     </span>
                     <ArrowUpRight
                       aria-hidden="true"

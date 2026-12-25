@@ -4,7 +4,7 @@
  * Completely decoupled from `site/` Vite SPA (`not_found_handling: single-page-application`):
  * - Serves signed release manifests (`manifest.json`, `manifest.json.sig`), Atom feeds,
  *   desktop (`fdbase/desktop`) `latest*.yml` / `.blockmap` differential files, tarballs,
- *   `.fdbpkg` bundles, and signed ecosystem registry feeds (`registry/index.json`, `registry/index.json.sig`) from R2.
+ *   `.fdbpkg` bundles, and signed ecosystem registry feeds (`registry/index.json`, `registry/index.json.sig`, `registry/public.key`) from R2.
  * - Never falls back to SPA `index.html`: missing objects strictly return `404` JSON.
  * - Supports `ETag` / `If-None-Match` (`304 Not Modified`) and HTTP `Range` (`206 Partial Content`)
  *   for Electron `.blockmap` differential updates and resumable tarball downloads.
@@ -71,13 +71,17 @@ export interface Env {
 
 const MUTABLE_CONTROL_PLANE_PATTERNS: RegExp[] = [
   /^manifest\.json(?:\.sig)?$/,
+  /^public\.key$/,
   /^registry\/index\.json(?:\.sig)?$/,
+  /^registry\/(?:public\.key|registry-public-key\.pem)$/,
   /^atom\.xml$/,
   /^security-atom\.xml$/,
   /^desktop\/[^/]+\/latest(?:-[^/]+)?\.yml$/,
   /^desktop\/[^/]+\/beta(?:-[^/]+)?\.yml$/,
   /^desktop\/[^/]+\/alpha(?:-[^/]+)?\.yml$/,
 ];
+
+const CORS_EXPOSE_HEADERS = "ETag, Content-Length, Content-Range, X-FDBase-Releases-Origin";
 
 function jsonResponse(body: Record<string, unknown>, status: number, extraHeaders?: Record<string, string>): Response {
   const headers = new Headers({
@@ -149,6 +153,8 @@ export function inferContentType(key: string): string {
   const lower = key.toLowerCase();
   if (
     lower.endsWith(".sig") ||
+    lower.endsWith(".key") ||
+    lower.endsWith(".pem") ||
     lower.endsWith("sha256sums") ||
     lower.endsWith(".txt") ||
     lower.endsWith(".asc")
@@ -292,6 +298,7 @@ export default {
       headers.set("Cache-Control", cacheControlForKey(key, defaultMaxAge));
       headers.set("X-Content-Type-Options", "nosniff");
       headers.set("Access-Control-Allow-Origin", "*");
+      headers.set("Access-Control-Expose-Headers", CORS_EXPOSE_HEADERS);
       headers.set("X-FDBase-Releases-Origin", "r2");
 
       if (etagMatches(request.headers.get("If-None-Match"), headObj.httpEtag)) {
@@ -338,6 +345,7 @@ export default {
         headers.set("Cache-Control", cacheControlForKey(key, defaultMaxAge));
         headers.set("X-Content-Type-Options", "nosniff");
         headers.set("Access-Control-Allow-Origin", "*");
+        headers.set("Access-Control-Expose-Headers", CORS_EXPOSE_HEADERS);
         headers.set("X-FDBase-Releases-Origin", "r2");
 
         return new Response(partial.body, { status: 206, headers });
@@ -359,9 +367,13 @@ export default {
     headers.set("Cache-Control", cacheControlForKey(key, defaultMaxAge));
     headers.set("X-Content-Type-Options", "nosniff");
     headers.set("Access-Control-Allow-Origin", "*");
+    headers.set("Access-Control-Expose-Headers", CORS_EXPOSE_HEADERS);
     headers.set("X-FDBase-Releases-Origin", "r2");
 
     if (!isObjectBody(obj) || etagMatches(request.headers.get("If-None-Match"), obj.httpEtag)) {
+      if (isObjectBody(obj)) {
+        await obj.body.cancel();
+      }
       return new Response(null, { status: 304, headers });
     }
 

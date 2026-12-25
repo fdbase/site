@@ -47,39 +47,24 @@ function handleInternalLinkClick(
   onNavigate(path);
 }
 
-function getKindLabel(entry: RegistryEntry, locale: Locale): string {
-  if (locale === "zh") {
-    if (entry.category === "connector") return "知识库连接";
-    if (entry.category === "channel") return "聊天工具";
-    if (entry.species === "template") return "行业模板";
-    if (entry.species === "theme") return "界面主题";
-    return "插件";
-  }
-  if (entry.category === "connector") return "Knowledge";
-  if (entry.category === "channel") return "Messaging";
-  if (entry.species === "template") return "Template";
-  if (entry.species === "theme") return "Theme";
-  return "Plugin";
-}
-
 function getRunModeText(tier: RegistryTier, locale: Locale): string {
   if (locale === "zh") {
     switch (tier) {
       case "tier1":
-        return "纯配置模板（不含可执行代码，安全直接导入）";
+        return "纯配置";
       case "tier2":
-        return "独立隔离插件（低权限运行，不影响主系统）";
+        return "隔离插件";
       case "tier3":
-        return "独立容器运行（与其他服务完全隔离）";
+        return "独立容器";
     }
   }
   switch (tier) {
     case "tier1":
-      return "Pure configuration pack (no executable code)";
+      return "Config only";
     case "tier2":
-      return "Isolated plugin process (least-privilege sandbox)";
+      return "Isolated plugin";
     case "tier3":
-      return "Isolated container runtime";
+      return "Container";
   }
 }
 
@@ -125,7 +110,7 @@ function extractFdbpkgRows(entry: RegistryEntry, locale: Locale): ArtifactRow[] 
     return [
       {
         target: "universal",
-        label: locale === "zh" ? "通用安装包" : "Universal package",
+        label: locale === "zh" ? "通用包" : "Universal",
         artifact: fdbpkg,
       },
     ];
@@ -175,25 +160,11 @@ export function ExtensionDetailPage({
   if (!entry) {
     return (
       <div className={`${CONTAINER} pt-10 pb-24 sm:pt-14`}>
-        <nav aria-label={isZh ? "面包屑" : "Breadcrumb"} className="mb-8">
-          <a
-            href="/extensions"
-            onClick={(e) => handleInternalLinkClick(e, "/extensions", onNavigate)}
-            className="tone-focus tone-link-transition inline-flex items-center gap-1.5 rounded-[var(--tone-radius-sm)] text-[14px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
-          >
-            <ArrowLeft className="h-3.5 w-3.5" strokeWidth={1.6} />
-            <span>{isZh ? "返回扩展列表" : "Back to Extensions"}</span>
-          </a>
-        </nav>
-
         <section className="rounded-[var(--tone-radius-lg)] border border-[var(--tone-border)] bg-[var(--tone-bg-subtle)] px-6 py-16 text-center">
-          <h1 className="text-[22px] font-semibold text-[var(--tone-ink)]">
-            {isZh ? "未找到这项扩展" : "Extension not found"}
+          <h1 className="text-[20px] font-semibold text-[var(--tone-ink)]">
+            {isZh ? "未找到该扩展" : "Extension not found"}
           </h1>
-          <p className="mx-auto mt-2 max-w-[420px] text-[14.5px] leading-relaxed text-[var(--tone-ink-secondary)]">
-            {isZh ? "它可能已更名或尚未发布，去全部列表里看看吧。" : "It may have moved or hasn't been published yet."}
-          </p>
-          <div className="mt-6">
+          <div className="mt-5">
             <ToneButton
               variant="primary"
               size="md"
@@ -204,7 +175,8 @@ export function ExtensionDetailPage({
                 />
               }
             >
-              <span>{isZh ? "浏览全部扩展" : "Browse all extensions"}</span>
+              <ArrowLeft className="h-4 w-4" strokeWidth={1.6} />
+              <span>{isZh ? "返回扩展商店" : "Back to Store"}</span>
             </ToneButton>
           </div>
         </section>
@@ -222,7 +194,6 @@ export function ExtensionDetailPage({
 
   return (
     <div className={`${CONTAINER} pt-10 pb-20 sm:pt-14 sm:pb-24`}>
-      {/* Breadcrumb */}
       <nav
         aria-label={isZh ? "面包屑" : "Breadcrumb"}
         className="flex flex-wrap items-center gap-1.5 text-[13px] text-[var(--tone-ink-muted)]"
@@ -232,7 +203,7 @@ export function ExtensionDetailPage({
           onClick={(e) => handleInternalLinkClick(e, "/extensions", onNavigate)}
           className="tone-focus tone-link-transition rounded-[var(--tone-radius-sm)] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
         >
-          {isZh ? "扩展与模板" : "Extensions"}
+          {isZh ? "扩展商店" : "Store"}
         </a>
         <ChevronRight aria-hidden="true" className="h-3.5 w-3.5 text-[var(--tone-ink-faint)]" />
         <span aria-current="page" className="truncate font-medium text-[var(--tone-ink)]">
@@ -240,120 +211,91 @@ export function ExtensionDetailPage({
         </span>
       </nav>
 
-      {/* App Store Style Header */}
-      <header className="mt-6 max-w-[740px]">
-        <div className="flex items-start gap-4 sm:gap-5">
-          <ExtensionIcon slug={entry.slug} species={entry.species} size="lg" className="mt-0.5" />
-
+      <header className="mt-6 max-w-[720px]">
+        <div className="flex items-center gap-4">
+          <ExtensionIcon slug={entry.slug} species={entry.species} size="lg" />
           <div className="min-w-0 flex-1">
-            <h1 className="text-[clamp(1.65rem,3.2vw,2.3rem)] leading-[1.16] font-semibold text-[var(--tone-ink)]">
+            <h1 className="text-[clamp(1.65rem,3.2vw,2.25rem)] leading-[1.16] font-semibold text-[var(--tone-ink)]">
               {title}
             </h1>
-
-            <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[13px] text-[var(--tone-ink-muted)]">
-              <span>{getKindLabel(entry, locale)}</span>
-              <span aria-hidden="true">·</span>
-              <span className="tone-tabular font-mono">v{entry.version}</span>
-              <span aria-hidden="true">·</span>
-              <span>{isZh ? "免费开源" : "Free & Open Source"}</span>
-            </div>
+            <p className="mt-1 text-[14.5px] text-[var(--tone-ink-secondary)]">{summary}</p>
           </div>
         </div>
 
-        <p className="mt-4 text-[15.5px] leading-[1.7] text-[var(--tone-ink-secondary)]">
-          {summary}
-        </p>
-
-        {/* Install Box */}
-        <div className="tone-card mt-6 overflow-hidden">
-          <div className="flex items-center justify-between gap-3 border-b border-[var(--tone-border-subtle)] px-4 py-2.5 sm:px-5">
-            <span className="text-[13px] font-medium text-[var(--tone-ink)]">
-              {isZh ? "命令行一键安装" : "Install via CLI"}
-            </span>
-            <ToneCopyButton
-              value={installCommand}
-              label={isZh ? "复制" : "Copy"}
-              copiedLabel={isZh ? "已复制" : "Copied"}
-              failedLabel={isZh ? "复制失败" : "Failed"}
-              variant="secondary"
-              size="sm"
-            />
-          </div>
-          <div className="bg-[var(--tone-bg-subtle)] px-4 py-3.5 sm:px-5">
-            <pre className="overflow-x-auto font-mono text-[13px] leading-[1.6] text-[var(--tone-ink)]">
-              <code>{installCommand}</code>
-            </pre>
-          </div>
-        </div>
-
-        <div className="mt-3.5 flex flex-col justify-between gap-2 text-[13.5px] text-[var(--tone-ink-muted)] sm:flex-row sm:items-center">
-          <p>
-            {isZh
-              ? "也可以直接在后台「设置 → 扩展」里搜索名称一键安装。"
-              : "Or install with one click inside Settings → Extensions."}
-          </p>
-          <a
-            href={entry.repository}
-            target="_blank"
-            rel="noreferrer"
-            className="tone-focus tone-link-transition inline-flex shrink-0 items-center gap-1 rounded-[var(--tone-radius-sm)] font-medium text-[var(--tone-ink)] hover:text-[var(--tone-ink-secondary)]"
-          >
-            <span>{isZh ? "查看开源代码" : "View source"}</span>
-            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
-          </a>
+        <div className="tone-card mt-6 flex items-center justify-between gap-3 overflow-hidden bg-[var(--tone-bg-subtle)] px-4 py-3.5">
+          <pre className="min-w-0 flex-1 overflow-x-auto font-mono text-[13.5px] leading-[1.6] text-[var(--tone-ink)]">
+            <code>{installCommand}</code>
+          </pre>
+          <ToneCopyButton
+            value={installCommand}
+            label={isZh ? "复制" : "Copy"}
+            copiedLabel={isZh ? "已复制" : "Copied"}
+            failedLabel={isZh ? "失败" : "Failed"}
+            variant="secondary"
+            size="sm"
+            className="shrink-0"
+          />
         </div>
       </header>
 
-      {/* Plain-Language Details & Permissions */}
-      <section className="mt-14 max-w-[740px]">
-        <h2 className="text-[18px] font-semibold text-[var(--tone-ink)]">
-          {isZh ? "权限与说明" : "Details & Permissions"}
-        </h2>
-
-        <dl className="mt-4 divide-y divide-[var(--tone-border-subtle)] border-y border-[var(--tone-border-subtle)]">
-          <div className="grid gap-1.5 py-4 sm:grid-cols-[160px_1fr] sm:gap-6">
+      <section className="mt-10 max-w-[720px]">
+        <dl className="divide-y divide-[var(--tone-border-subtle)] border-y border-[var(--tone-border-subtle)]">
+          <div className="grid gap-1.5 py-4 sm:grid-cols-[120px_1fr] sm:gap-6">
             <dt className="text-[13.5px] font-medium text-[var(--tone-ink-muted)]">
-              {isZh ? "联网范围" : "Network access"}
+              {isZh ? "版本" : "Version"}
+            </dt>
+            <dd className="tone-tabular flex items-center justify-between gap-3 font-mono text-[13.5px] text-[var(--tone-ink)]">
+              <span>
+                v{entry.version} · {entry.license}
+              </span>
+              <a
+                href={entry.repository}
+                target="_blank"
+                rel="noreferrer"
+                className="tone-focus tone-link-transition inline-flex items-center gap-1 rounded-[var(--tone-radius-sm)] font-sans text-[13.5px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
+              >
+                <span>GitHub</span>
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
+              </a>
+            </dd>
+          </div>
+
+          <div className="grid gap-1.5 py-4 sm:grid-cols-[120px_1fr] sm:gap-6">
+            <dt className="text-[13.5px] font-medium text-[var(--tone-ink-muted)]">
+              {isZh ? "联网" : "Network"}
             </dt>
             <dd className="min-w-0 text-[14px] text-[var(--tone-ink-secondary)]">
               {egressDomains.length === 0 ? (
                 <span className="inline-flex items-center gap-1.5 font-medium text-[var(--tone-success)]">
                   <ShieldCheck aria-hidden="true" className="h-4 w-4 shrink-0" strokeWidth={1.8} />
-                  <span>{isZh ? "不联网，完全在本地运行" : "Offline only — no external network calls"}</span>
+                  <span>{isZh ? "不联网" : "Offline"}</span>
                 </span>
               ) : (
-                <div>
-                  <p>
-                    {isZh
-                      ? "仅允许连接以下必要接口，不会向其他地址发送数据："
-                      : "Only connects to these required endpoints:"}
-                  </p>
-                  <ul className="mt-2 flex flex-wrap gap-1.5">
-                    {egressDomains.map((domain) => (
-                      <li key={domain}>
-                        <code className="inline-block rounded-[var(--tone-radius-sm)] border border-[var(--tone-border)] bg-[var(--tone-bg-subtle)] px-2 py-0.5 font-mono text-[12px] text-[var(--tone-ink)]">
-                          {domain}
-                        </code>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
+                <ul className="flex flex-wrap gap-1.5">
+                  {egressDomains.map((domain) => (
+                    <li key={domain}>
+                      <code className="inline-block rounded-[var(--tone-radius-sm)] border border-[var(--tone-border)] bg-[var(--tone-bg-subtle)] px-2 py-0.5 font-mono text-[12px] text-[var(--tone-ink)]">
+                        {domain}
+                      </code>
+                    </li>
+                  ))}
+                </ul>
               )}
             </dd>
           </div>
 
-          <div className="grid gap-1.5 py-4 sm:grid-cols-[160px_1fr] sm:gap-6">
+          <div className="grid gap-1.5 py-4 sm:grid-cols-[120px_1fr] sm:gap-6">
             <dt className="text-[13.5px] font-medium text-[var(--tone-ink-muted)]">
-              {isZh ? "运行方式" : "Runtime"}
+              {isZh ? "方式" : "Runtime"}
             </dt>
             <dd className="text-[14px] text-[var(--tone-ink-secondary)]">
               {getRunModeText(entry.tier, locale)}
             </dd>
           </div>
 
-          <div className="grid gap-1.5 py-4 sm:grid-cols-[160px_1fr] sm:gap-6">
+          <div className="grid gap-1.5 py-4 sm:grid-cols-[120px_1fr] sm:gap-6">
             <dt className="text-[13.5px] font-medium text-[var(--tone-ink-muted)]">
-              {isZh ? "适用平台" : "Platforms"}
+              {isZh ? "平台" : "Platforms"}
             </dt>
             <dd className="text-[14px] text-[var(--tone-ink-secondary)]">
               {entry.platforms.map((p) => formatPlatformLabel(p, locale)).join(" / ")}
@@ -361,9 +303,9 @@ export function ExtensionDetailPage({
           </div>
 
           {requiresPlugins.length > 0 && (
-            <div className="grid gap-1.5 py-4 sm:grid-cols-[160px_1fr] sm:gap-6">
+            <div className="grid gap-1.5 py-4 sm:grid-cols-[120px_1fr] sm:gap-6">
               <dt className="text-[13.5px] font-medium text-[var(--tone-ink-muted)]">
-                {isZh ? "需要同时安装" : "Requires"}
+                {isZh ? "依赖" : "Requires"}
               </dt>
               <dd>
                 <ul className="flex flex-wrap gap-2">
@@ -398,11 +340,10 @@ export function ExtensionDetailPage({
           )}
         </dl>
 
-        {/* Collapsible Offline Packages & Checksums for Ops/IT */}
         {(fdbpkgRows.length > 0 || ociArtifact) && (
           <details className="mt-6 rounded-[var(--tone-radius-md)] border border-[var(--tone-border-subtle)] bg-[var(--tone-bg-surface)]">
             <summary className="tone-focus cursor-pointer list-none px-4 py-3 text-[13.5px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]">
-              {isZh ? "离线安装包与校验信息（供运维 / 内网环境使用）" : "Offline packages & checksums"}
+              {isZh ? "离线安装包" : "Offline packages"}
             </summary>
 
             <div className="divide-y divide-[var(--tone-border-subtle)] border-t border-[var(--tone-border-subtle)] px-4">
@@ -422,14 +363,14 @@ export function ExtensionDetailPage({
                       title={artifact.sha256}
                       className="block font-mono text-[12px] text-[var(--tone-ink-faint)]"
                     >
-                      SHA-256: {truncateHash(artifact.sha256)}
+                      {truncateHash(artifact.sha256)}
                     </code>
                   </div>
 
                   <div className="flex shrink-0 items-center gap-2">
                     <ToneCopyButton
                       value={artifact.sha256}
-                      label={isZh ? "复制校验值" : "Copy hash"}
+                      label="SHA-256"
                       copiedLabel={isZh ? "已复制" : "Copied"}
                       failedLabel={isZh ? "失败" : "Failed"}
                       variant="secondary"
@@ -462,7 +403,7 @@ export function ExtensionDetailPage({
                   </div>
                   <ToneCopyButton
                     value={`${ociArtifact.image}@${ociArtifact.digest}`}
-                    label={isZh ? "复制镜像地址" : "Copy image"}
+                    label={isZh ? "复制" : "Copy"}
                     copiedLabel={isZh ? "已复制" : "Copied"}
                     failedLabel={isZh ? "失败" : "Failed"}
                     variant="secondary"
@@ -475,19 +416,18 @@ export function ExtensionDetailPage({
         )}
       </section>
 
-      {/* Related Extensions */}
       {relatedEntries.length > 0 && (
         <section className="mt-16 border-t border-[var(--tone-border-subtle)] pt-10">
-          <div className="flex items-center justify-between gap-3">
+          <div className="flex items-baseline justify-between gap-3">
             <h2 className="text-[18px] font-semibold text-[var(--tone-ink)]">
-              {isZh ? "更多相关扩展" : "Related"}
+              {isZh ? "更多扩展" : "More"}
             </h2>
             <a
               href="/extensions"
               onClick={(e) => handleInternalLinkClick(e, "/extensions", onNavigate)}
               className="tone-focus tone-link-transition inline-flex items-center gap-1 rounded-[var(--tone-radius-sm)] text-[13.5px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
             >
-              <span>{isZh ? "查看全部" : "View all"}</span>
+              <span>{isZh ? "全部" : "All"}</span>
               <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
             </a>
           </div>
@@ -500,21 +440,14 @@ export function ExtensionDetailPage({
                   key={item.slug}
                   href={itemPath}
                   onClick={(e) => handleInternalLinkClick(e, itemPath, onNavigate)}
-                  className="tone-card tone-pressable tone-press-card tone-focus group flex flex-col justify-between p-4 hover:border-[var(--tone-border-strong)]"
+                  className="tone-card tone-pressable tone-press-card tone-focus group flex items-center gap-3 p-4 hover:border-[var(--tone-border-strong)]"
                 >
-                  <div>
-                    <div className="flex items-center gap-3">
-                      <ExtensionIcon slug={item.slug} species={item.species} size="sm" />
-                      <div className="min-w-0">
-                        <h3 className="truncate text-[14.5px] font-semibold text-[var(--tone-ink)]">
-                          {getExtensionTitle(item, locale)}
-                        </h3>
-                        <span className="text-[12px] text-[var(--tone-ink-muted)]">
-                          {getKindLabel(item, locale)}
-                        </span>
-                      </div>
-                    </div>
-                    <p className="mt-2.5 line-clamp-2 text-[13.5px] leading-relaxed text-[var(--tone-ink-secondary)]">
+                  <ExtensionIcon slug={item.slug} species={item.species} size="sm" />
+                  <div className="min-w-0 flex-1">
+                    <h3 className="truncate text-[14.5px] font-semibold text-[var(--tone-ink)]">
+                      {getExtensionTitle(item, locale)}
+                    </h3>
+                    <p className="mt-0.5 truncate text-[13px] text-[var(--tone-ink-secondary)]">
                       {getExtensionSummary(item, locale)}
                     </p>
                   </div>

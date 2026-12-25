@@ -58,7 +58,6 @@ export function HeroStage({
         onChange={handleSelect}
       />
 
-      {/* Flush single-border squircle stage (P0-04: zero fake browser chrome or nested boxes) */}
       <div
         id="hero-stage-panel"
         role="tabpanel"
@@ -98,12 +97,6 @@ export function HeroStage({
             </span>
           </ToneButton>
         </div>
-
-        <ToneTransitionPanel activeKey={activeTab.id} direction={direction} className="mt-3">
-          <p className="text-[14px] leading-relaxed text-[var(--tone-ink-muted)]">
-            {asset.caption}
-          </p>
-        </ToneTransitionPanel>
       </div>
     </div>
   );

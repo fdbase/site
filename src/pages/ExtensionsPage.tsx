@@ -36,34 +36,6 @@ function handleInternalLinkClick(
   onNavigate(path);
 }
 
-function getKindLabel(entry: RegistryEntry, locale: Locale): string {
-  if (locale === "zh") {
-    if (entry.category === "connector") return "知识库";
-    if (entry.category === "channel") return "聊天工具";
-    if (entry.species === "template") return "行业模板";
-    if (entry.species === "theme") return "界面主题";
-    return "插件";
-  }
-  if (entry.category === "connector") return "Knowledge";
-  if (entry.category === "channel") return "Messaging";
-  if (entry.species === "template") return "Template";
-  if (entry.species === "theme") return "Theme";
-  return "Plugin";
-}
-
-function formatPlatformLabel(platform: string, locale: Locale): string {
-  switch (platform.toLowerCase()) {
-    case "web":
-      return "Web";
-    case "desktop":
-      return locale === "zh" ? "桌面端" : "Desktop";
-    case "mobile":
-      return locale === "zh" ? "手机端" : "Mobile";
-    default:
-      return platform;
-  }
-}
-
 export function ExtensionsPage({ locale, entries, onNavigate }: ExtensionsPageProps) {
   const isZh = locale === "zh";
   const [speciesFilter, setSpeciesFilter] = useState<SpeciesFilter>("all");
@@ -100,7 +72,7 @@ export function ExtensionsPage({ locale, entries, onNavigate }: ExtensionsPagePr
         value: "plugin",
         label: (
           <span className="inline-flex items-center gap-1.5">
-            <span>{isZh ? "工具连接" : "Apps"}</span>
+            <span>{isZh ? "应用" : "Apps"}</span>
             <span className="tone-tabular font-mono text-[12px] text-[var(--tone-ink-faint)]">
               {speciesCounts.plugin}
             </span>
@@ -111,7 +83,7 @@ export function ExtensionsPage({ locale, entries, onNavigate }: ExtensionsPagePr
         value: "template",
         label: (
           <span className="inline-flex items-center gap-1.5">
-            <span>{isZh ? "行业模板" : "Templates"}</span>
+            <span>{isZh ? "模板" : "Templates"}</span>
             <span className="tone-tabular font-mono text-[12px] text-[var(--tone-ink-faint)]">
               {speciesCounts.template}
             </span>
@@ -122,7 +94,7 @@ export function ExtensionsPage({ locale, entries, onNavigate }: ExtensionsPagePr
         value: "theme",
         label: (
           <span className="inline-flex items-center gap-1.5">
-            <span>{isZh ? "界面主题" : "Themes"}</span>
+            <span>{isZh ? "主题" : "Themes"}</span>
             <span className="tone-tabular font-mono text-[12px] text-[var(--tone-ink-faint)]">
               {speciesCounts.theme}
             </span>
@@ -163,22 +135,25 @@ export function ExtensionsPage({ locale, entries, onNavigate }: ExtensionsPagePr
 
   return (
     <div className={`${CONTAINER} pt-10 pb-20 sm:pt-14 sm:pb-24`}>
-      {/* Page Header */}
-      <header className="max-w-[680px]">
+      <header className="flex items-baseline justify-between gap-4">
         <h1 className="text-[clamp(1.9rem,3.6vw,2.65rem)] leading-[1.15] font-semibold text-[var(--tone-ink)]">
-          {isZh ? "扩展商店" : "Extension Store"}
+          {isZh ? "扩展商店" : "Store"}
         </h1>
-        <p className="mt-3 text-[15.5px] leading-[1.68] text-[var(--tone-ink-secondary)]">
-          {isZh
-            ? "接入团队已经在用的聊天工具和知识库，或者一键套用行业模板与界面主题，全部免费开源。"
-            : "Connect the chat apps and knowledge bases your team already uses, or start faster with ready-made templates and themes."}
-        </p>
+
+        <a
+          href={REGISTRY_PR_URL}
+          target="_blank"
+          rel="noreferrer"
+          className="tone-focus tone-link-transition tone-touch-target inline-flex shrink-0 items-center gap-1 rounded-[var(--tone-radius-sm)] text-[14px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
+        >
+          <span>{isZh ? "提交扩展" : "Submit"}</span>
+          <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
+        </a>
       </header>
 
-      {/* Controls Bar */}
       <section
         aria-label={isZh ? "筛选与搜索" : "Filter and search"}
-        className="mt-8 border-y border-[var(--tone-border-subtle)] py-4"
+        className="mt-7 border-y border-[var(--tone-border-subtle)] py-4"
       >
         <div className="flex flex-col gap-3.5 md:flex-row md:items-center md:justify-between">
           <ToneSegmentedControl
@@ -190,7 +165,7 @@ export function ExtensionsPage({ locale, entries, onNavigate }: ExtensionsPagePr
             onChange={setSpeciesFilter}
           />
 
-          <div className="relative w-full md:w-[280px]">
+          <div className="relative w-full md:w-[260px]">
             <Search
               aria-hidden="true"
               className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[var(--tone-ink-faint)]"
@@ -211,8 +186,8 @@ export function ExtensionsPage({ locale, entries, onNavigate }: ExtensionsPagePr
                   }
                 }
               }}
-              placeholder={isZh ? "搜索钉钉、飞书、报价..." : "Search Slack, Notion, quotes..."}
-              aria-label={isZh ? "搜索扩展与模板" : "Search extensions and templates"}
+              placeholder={isZh ? "搜索" : "Search"}
+              aria-label={isZh ? "搜索扩展" : "Search extensions"}
               className="tone-focus tone-color-transition h-[var(--tone-control-h-md)] w-full rounded-[var(--tone-radius-md)] border border-[var(--tone-border)] bg-[var(--tone-bg-surface)] pr-9 pl-9 text-[16px] text-[var(--tone-ink)] shadow-[var(--tone-input-trough)] placeholder:text-[var(--tone-ink-faint)] hover:border-[var(--tone-border-strong)] sm:text-[14px]"
             />
             {query.length > 0 && (
@@ -232,20 +207,16 @@ export function ExtensionsPage({ locale, entries, onNavigate }: ExtensionsPagePr
         </div>
       </section>
 
-      {/* Results Grid or Empty State */}
       {filteredEntries.length === 0 ? (
         <section
           aria-live="polite"
           className="mt-8 flex flex-col items-center justify-center rounded-[var(--tone-radius-lg)] border border-[var(--tone-border-subtle)] bg-[var(--tone-bg-subtle)] px-6 py-16 text-center"
         >
-          <p className="text-[16px] font-semibold text-[var(--tone-ink)]">
-            {isZh ? "没有找到匹配的应用" : "No matches found"}
+          <p className="text-[15.5px] font-medium text-[var(--tone-ink)]">
+            {isZh ? "无匹配结果" : "No matches"}
           </p>
-          <p className="mt-1.5 max-w-[380px] text-[14px] leading-relaxed text-[var(--tone-ink-muted)]">
-            {isZh ? "换个关键词试试，或重置筛选查看全部内容。" : "Try another keyword or reset filters to see everything."}
-          </p>
-          <ToneButton variant="secondary" size="md" onClick={resetFilters} className="mt-5">
-            {isZh ? "查看全部" : "Reset"}
+          <ToneButton variant="secondary" size="sm" onClick={resetFilters} className="mt-4">
+            {isZh ? "重置筛选" : "Reset"}
           </ToneButton>
         </section>
       ) : (
@@ -261,71 +232,22 @@ export function ExtensionsPage({ locale, entries, onNavigate }: ExtensionsPagePr
                 key={entry.slug}
                 href={detailPath}
                 onClick={(e) => handleInternalLinkClick(e, detailPath, onNavigate)}
-                className="tone-card tone-pressable tone-press-card tone-focus group flex flex-col justify-between p-5 hover:border-[var(--tone-border-strong)]"
+                className="tone-card tone-pressable tone-press-card tone-focus group flex items-center gap-3.5 p-4 hover:border-[var(--tone-border-strong)]"
               >
-                <div>
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="flex min-w-0 items-center gap-3.5">
-                      <ExtensionIcon slug={entry.slug} species={entry.species} size="md" />
-                      <div className="min-w-0">
-                        <h2 className="truncate text-[15.5px] leading-[1.3] font-semibold text-[var(--tone-ink)]">
-                          {getExtensionTitle(entry, locale)}
-                        </h2>
-                        <p className="mt-0.5 text-[12.5px] text-[var(--tone-ink-muted)]">
-                          {getKindLabel(entry, locale)}
-                        </p>
-                      </div>
-                    </div>
-
-                    <span className="mt-0.5 inline-flex shrink-0 items-center rounded-[var(--tone-radius-pill)] bg-[var(--tone-bg-subtle)] px-2.5 py-1 text-[12px] font-medium text-[var(--tone-ink-secondary)] transition-colors duration-[160ms] group-hover:bg-[var(--tone-ink)] group-hover:text-[var(--tone-ink-on-primary)]">
-                      {isZh ? "获取" : "Get"}
-                    </span>
-                  </div>
-
-                  <p className="mt-3.5 line-clamp-2 text-[13.5px] leading-relaxed text-[var(--tone-ink-secondary)]">
+                <ExtensionIcon slug={entry.slug} species={entry.species} size="md" />
+                <div className="min-w-0 flex-1">
+                  <h2 className="truncate text-[15px] leading-[1.3] font-semibold text-[var(--tone-ink)]">
+                    {getExtensionTitle(entry, locale)}
+                  </h2>
+                  <p className="mt-1 truncate text-[13.5px] text-[var(--tone-ink-secondary)]">
                     {getExtensionSummary(entry, locale)}
                   </p>
-                </div>
-
-                <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--tone-border-subtle)] pt-3 text-[12px] text-[var(--tone-ink-faint)]">
-                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
-                    {entry.platforms.map((platform) => (
-                      <span key={platform}>{formatPlatformLabel(platform, locale)}</span>
-                    ))}
-                  </div>
-                  <span>{isZh ? "免费" : "Free"}</span>
                 </div>
               </a>
             );
           })}
         </section>
       )}
-
-      {/* Quiet Community Submit Row */}
-      <section className="mt-14 border-t border-[var(--tone-border-subtle)] pt-8">
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
-          <div>
-            <h2 className="text-[16px] font-semibold text-[var(--tone-ink)]">
-              {isZh ? "想上架自己的插件或行业模板？" : "Want to publish your own extension?"}
-            </h2>
-            <p className="mt-1 text-[14px] text-[var(--tone-ink-secondary)]">
-              {isZh
-                ? "在 GitHub 提交清单即可自动审核上架，完全开放。"
-                : "Open a pull request on GitHub to publish your plugin, template, or theme."}
-            </p>
-          </div>
-
-          <ToneButton
-            variant="secondary"
-            size="md"
-            className="w-fit shrink-0"
-            render={<a href={REGISTRY_PR_URL} target="_blank" rel="noreferrer" />}
-          >
-            <span>{isZh ? "前往 GitHub 提交" : "Submit on GitHub"}</span>
-            <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
-          </ToneButton>
-        </div>
-      </section>
     </div>
   );
 }

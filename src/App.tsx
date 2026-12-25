@@ -146,7 +146,6 @@ export function App() {
     [t.screenshots],
   );
 
-  // Silent live hydration from https://fdbase.com/registry/index.json
   useEffect(() => {
     const controller = new AbortController();
     fetchLiveRegistry(controller.signal)
@@ -177,7 +176,6 @@ export function App() {
     return () => window.removeEventListener("keydown", onKeyDown);
   }, [mobileMenuOpen]);
 
-  // Sync document.title and lang per route & locale
   useEffect(() => {
     let nextTitle = t.routeTitles.home;
     if (route.name === "extensions") {
@@ -289,7 +287,6 @@ export function App() {
     <ToneMotionRoot>
       <ToneLocaleContext.Provider value={locale}>
         <div className="flex min-h-dvh flex-col bg-[var(--tone-bg)] text-[var(--tone-ink)]">
-          {/* Opaque Sticky Header */}
           <header
             className={`tone-header-transition sticky top-0 z-40 w-full bg-[var(--tone-bg)] ${
               scrolled || mobileMenuOpen
@@ -444,10 +441,7 @@ export function App() {
               <>
                 {/* 1. Hero + Product Stage */}
                 <section className={`${CONTAINER} pt-10 pb-16 sm:pt-14 sm:pb-24`}>
-                  <div className="max-w-[700px]">
-                    <p className="mb-3 text-[13px] font-medium text-[var(--tone-ink-muted)]">
-                      {t.hero.eyebrow}
-                    </p>
+                  <div className="max-w-[720px]">
                     <h1
                       className={
                         locale === "zh"
@@ -457,10 +451,6 @@ export function App() {
                     >
                       {t.hero.title}
                     </h1>
-
-                    <p className="mt-4 max-w-[600px] text-[16px] leading-[1.68] text-[var(--tone-ink-secondary)]">
-                      {t.hero.lead}
-                    </p>
 
                     <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
                       <ToneButton
@@ -493,64 +483,56 @@ export function App() {
                   />
                 </section>
 
-                {/* 2. Three Plain-Language Value Pillars */}
+                {/* 2. Three Core Pillars */}
                 <section className={`${CONTAINER} pb-16 sm:pb-24`}>
                   <div className="border-t border-[var(--tone-border-subtle)] pt-14 sm:pt-20">
-                    <div className="max-w-[680px]">
+                    <div className="flex items-baseline justify-between gap-4">
                       <h2 className="text-[24px] leading-[1.24] font-semibold text-[var(--tone-ink)] sm:text-[28px]">
                         {t.valueSection.title}
                       </h2>
-                      <p className="mt-2.5 text-[15px] leading-relaxed text-[var(--tone-ink-secondary)]">
-                        {t.valueSection.subtitle}
-                      </p>
-                    </div>
 
-                    <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
-                      {t.valueSection.pillars.map((pillar) => (
-                        <div key={pillar.title} className="space-y-2">
-                          <h3 className="text-[16px] font-semibold text-[var(--tone-ink)]">
-                            {pillar.title}
-                          </h3>
-                          <p className="text-[14.5px] leading-[1.7] text-[var(--tone-ink-secondary)]">
-                            {pillar.detail}
-                          </p>
-                        </div>
-                      ))}
-                    </div>
-
-                    <div className="mt-8">
                       <a
                         href="/architecture"
                         onClick={handleInternalLink("/architecture")}
-                        className="tone-focus tone-link-transition tone-touch-target inline-flex items-center gap-1.5 rounded-[var(--tone-radius-sm)] py-1 text-[14px] font-medium text-[var(--tone-ink)] hover:text-[var(--tone-ink-secondary)]"
+                        className="tone-focus tone-link-transition tone-touch-target inline-flex shrink-0 items-center gap-1.5 rounded-[var(--tone-radius-sm)] py-1 text-[14px] font-medium text-[var(--tone-ink)] hover:text-[var(--tone-ink-secondary)]"
                       >
                         <span>{t.valueSection.moreLink}</span>
                         <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
                       </a>
                     </div>
+
+                    <div className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-3">
+                      {t.valueSection.pillars.map((pillar) => (
+                        <div key={pillar.title} className="space-y-2">
+                          <h3 className="text-[16px] font-semibold text-[var(--tone-ink)]">
+                            {pillar.title}
+                          </h3>
+                          <p className="text-[14.5px] leading-[1.68] text-[var(--tone-ink-secondary)]">
+                            {pillar.detail}
+                          </p>
+                        </div>
+                      ))}
+                    </div>
                   </div>
                 </section>
 
-                {/* 3. Extensions & Templates Showcase */}
+                {/* 3. Extension Store */}
                 <FeaturedExtensions
                   locale={locale}
                   entries={registryEntries}
                   onNavigate={navigate}
                 />
 
-                {/* 4. Minimal Self-Host Closing CTA */}
+                {/* 4. Minimal Self-Host */}
                 <section className={`${CONTAINER} pb-20 sm:pb-28`}>
                   <div className="border-t border-[var(--tone-border-subtle)] pt-14 sm:pt-20">
-                    <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+                    <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-center">
                       <div>
                         <h2 className="text-[24px] leading-[1.24] font-semibold text-[var(--tone-ink)] sm:text-[28px]">
                           {t.quickStartSection.title}
                         </h2>
-                        <p className="mt-2.5 max-w-[440px] text-[15px] leading-relaxed text-[var(--tone-ink-secondary)]">
-                          {t.quickStartSection.subtitle}
-                        </p>
 
-                        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+                        <div className="mt-5">
                           <a
                             href="/download"
                             onClick={handleInternalLink("/download")}
@@ -559,38 +541,22 @@ export function App() {
                             <span>{t.quickStartSection.downloadCta}</span>
                             <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
                           </a>
-
-                          <a
-                            href={LINKS.liveDemo}
-                            target="_blank"
-                            rel="noreferrer"
-                            className="tone-focus tone-link-transition tone-touch-target inline-flex items-center gap-1 rounded-[var(--tone-radius-sm)] text-[14px] font-medium text-[var(--tone-ink-muted)] hover:text-[var(--tone-ink)]"
-                          >
-                            <span>{t.quickStartSection.liveCta}</span>
-                            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
-                          </a>
                         </div>
                       </div>
 
-                      <div className="tone-card overflow-hidden">
-                        <div className="flex items-center justify-between gap-3 border-b border-[var(--tone-border-subtle)] px-4 py-2.5">
-                          <span className="text-[12.5px] font-medium text-[var(--tone-ink-muted)]">
-                            {t.quickStartSection.commandLabel}
-                          </span>
-                          <ToneCopyButton
-                            value={t.quickStartSection.command}
-                            label={t.quickStartSection.copyLabel}
-                            copiedLabel={t.quickStartSection.copiedLabel}
-                            failedLabel={t.quickStartSection.copyFailedLabel}
-                            variant="secondary"
-                            size="sm"
-                          />
-                        </div>
-                        <div className="bg-[var(--tone-bg-subtle)] px-4 py-4">
-                          <pre className="overflow-x-auto font-mono text-[13px] leading-[1.75] text-[var(--tone-ink)]">
-                            <code>{t.quickStartSection.command}</code>
-                          </pre>
-                        </div>
+                      <div className="tone-card flex items-start justify-between gap-3 overflow-hidden bg-[var(--tone-bg-subtle)] px-4 py-4">
+                        <pre className="min-w-0 flex-1 overflow-x-auto font-mono text-[13px] leading-[1.75] text-[var(--tone-ink)]">
+                          <code>{t.quickStartSection.command}</code>
+                        </pre>
+                        <ToneCopyButton
+                          value={t.quickStartSection.command}
+                          label={t.quickStartSection.copyLabel}
+                          copiedLabel={t.quickStartSection.copiedLabel}
+                          failedLabel={t.quickStartSection.copyFailedLabel}
+                          variant="secondary"
+                          size="sm"
+                          className="shrink-0"
+                        />
                       </div>
                     </div>
                   </div>
@@ -623,7 +589,6 @@ export function App() {
             )}
           </main>
 
-          {/* Clean Footer */}
           <footer className="mt-auto w-full border-t border-[var(--tone-border-subtle)]">
             <div
               className={`${CONTAINER} flex flex-col gap-5 py-8 md:flex-row md:items-center md:justify-between`}

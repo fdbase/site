@@ -194,6 +194,29 @@ test("injects route-specific title, canonical URL, OG/Twitter tags, and Software
     assert.equal(jsonLd.identifier, `fdbase.${item.slug}`);
     assert.equal(jsonLd.softwareVersion, item.version);
   }
+
+  // Verify the 4 published Enterprise Mail Archive & Action Suite entries (ADR-0015 / plugins v0.13.0 & templates v0.10.0)
+  const mailSuite = [
+    { slug: "ext-mail-archive", id: "fdbase.ext-mail-archive", version: "0.13.0", repo: "https://github.com/fdbase/plugins" },
+    { slug: "channel-email", id: "fdbase.channel-email", version: "0.13.0", repo: "https://github.com/fdbase/plugins" },
+    { slug: "trade-mail-workbench", id: "fdbase.pack-trade-mail-workbench", version: "1.0.0", repo: "https://github.com/fdbase/templates" },
+    { slug: "sales-mail-archive-handover", id: "fdbase.pack-sales-mail-archive-handover", version: "1.0.0", repo: "https://github.com/fdbase/templates" },
+  ];
+  for (const item of mailSuite) {
+    const entry = REGISTRY_SNAPSHOT.entries.find((e) => e.slug === item.slug);
+    assert.ok(entry, `Expected ${item.slug} in REGISTRY_SNAPSHOT`);
+    assert.equal(entry.version, item.version);
+    assert.equal(entry.status, "published");
+    const res = await worker.fetch(new Request(`https://fdbase.com/extensions/${item.slug}`), env);
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    const expectedTitle = `${entry.name["zh-CN"]} (${entry.name.en}) — FDBase Extensions`.replaceAll("&", "&amp;");
+    assert.ok(html.includes(`<title>${expectedTitle}</title>`), `title mismatch for ${item.slug}`);
+    const jsonLd = extractJsonLd(html);
+    assert.equal(jsonLd.identifier, item.id);
+    assert.equal(jsonLd.softwareVersion, item.version);
+    assert.equal(jsonLd.codeRepository, item.repo);
+  }
 });
 
 test("injects tailored title, canonical URL, OG/Twitter tags, and JSON-LD for all 13 Wave-2 routes", async () => {

@@ -45,7 +45,7 @@ export interface RegistrySnapshot {
 }
 
 export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
-  "generatedAt": "2026-12-25T21:10:03+08:00",
+  "generatedAt": "2026-12-25T21:31:41+08:00",
   "source": "https://fdbase.com/registry/index.json",
   "entries": [
     {
@@ -162,7 +162,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.channel-email",
       "slug": "channel-email",
-      "version": "0.12.0",
+      "version": "0.13.0",
       "minHostVersion": "0.10.0",
       "tier": "tier2",
       "status": "published",
@@ -180,8 +180,8 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
         "zh-CN": "企业邮箱（SMTP/IMAP & XOAUTH2）"
       },
       "description": {
-        "en": "Poll inbound emails over IMAP, parse MIME threads and attachments, and send approval cards and replies via TLS SMTP with XOAUTH2 or password authentication.",
-        "zh-CN": "通过 IMAP 轮询解析入站邮件与附件，支持 Gmail/M365 XOAUTH2 凭据刷新，经由 TLS SMTP 发送审批通知与线程回复。"
+        "en": "Governed outbound email thread reply executor (HITL approved_payload_hash, In-Reply-To/References threading, streaming attachments, rate-limit breaker) and IMAP/XOAUTH2 notification channel.",
+        "zh-CN": "受 L1 HITL 审批哈希强校验的合规邮件线程外发出口（In-Reply-To/References 线程串联、流式附件与出站频控熔断）及 IMAP/XOAUTH2 通知通道。"
       },
       "egressDomains": [
         "oauth2.googleapis.com",
@@ -194,24 +194,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-email-0.12.0-linux-amd64.fdbpkg",
-            "sha256": "436a999854e2d0d9f92acfb2df6a6ce7cf96b32fdd917e5b8b69fd2423e20bad",
-            "sizeBytes": 3042915
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.13.0/channel-email-0.13.0-linux-amd64.fdbpkg",
+            "sha256": "3dac3c6fe5a560bbb00dc4305901ea490286230154fb2c46c69831dbbc2fcd75",
+            "sizeBytes": 3102534
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-email-0.12.0-linux-arm64.fdbpkg",
-            "sha256": "82bb011b88a3c33e30c137d1b03fc5865750ee14a0b2a478f47b3669cb0e8590",
-            "sizeBytes": 2743538
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.13.0/channel-email-0.13.0-linux-arm64.fdbpkg",
+            "sha256": "e0e175f9885050a8ffdb16e4ad12db2f40e67db18363920e46e9d88d60c93a4a",
+            "sizeBytes": 2796771
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-email-0.12.0-darwin-arm64.fdbpkg",
-            "sha256": "6f1b0ebb01b028223d456f9c2ee3287c716baee1b0297593aa12c0741ea7d0f8",
-            "sizeBytes": 2837139
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.13.0/channel-email-0.13.0-darwin-arm64.fdbpkg",
+            "sha256": "75ec2f56e5931f5026440557c85399cf3472a53fea8e44e7995e267f8d586e28",
+            "sizeBytes": 2892374
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/channel-email:0.12.0",
-          "digest": "sha256:a2998b7f0e49b3dc611eb836f67d31a9dac2ca302ba317156e6a1cfc746d093d"
+          "image": "ghcr.io/fdbase/channel-email:0.13.0",
+          "digest": "sha256:f62663eebf8b27bb128a8d266c696e0d20aaf1c7e29524f9870b7f3cf36c8bbd"
         }
       }
     },
@@ -1771,6 +1771,68 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
     {
       "schemaVersion": "fdbase.registry.entry/v1",
       "species": "plugin",
+      "id": "fdbase.ext-mail-archive",
+      "slug": "ext-mail-archive",
+      "version": "0.13.0",
+      "minHostVersion": "0.10.0",
+      "tier": "tier2",
+      "status": "published",
+      "certification": "gold",
+      "category": "connector",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/plugins",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "Enterprise Mail Archive & Memory",
+        "zh-CN": "企业邮件档案与记忆引擎"
+      },
+      "description": {
+        "en": "High-throughput multi-source enterprise email archiver (IMAP, M365 Graph, Gmail API, passive TLS SMTP Journal) with streaming S3 CAS deduplication, PG17 isolated storage, wash-on-ingest semantic extraction, fail-closed ACLs, and Ontology binding.",
+        "zh-CN": "高吞吐多源企业邮件归档与记忆引擎（支持 IMAP / M365 Graph / Gmail API / 被动 TLS SMTP 合规归档）：流式 S3 CAS 去重、PG17 独立隔离存储、三段式入库即洗、单存多权零信任权限与企业本体自动归集。"
+      },
+      "egressDomains": [
+        "graph.microsoft.com",
+        "login.microsoftonline.com",
+        "gmail.googleapis.com",
+        "oauth2.googleapis.com",
+        "imap.gmail.com",
+        "outlook.office365.com",
+        "imap.exmail.qq.com",
+        "imap.qiye.aliyun.com",
+        "imaphz.qiye.163.com",
+        "imap.263.net"
+      ],
+      "artifacts": {
+        "fdbpkg": {
+          "linux-amd64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.13.0/ext-mail-archive-0.13.0-linux-amd64.fdbpkg",
+            "sha256": "ce41f11d04017a0b89d80ae330c4da845a67cbcc5d9e2d6857a5b5ae33d598fc",
+            "sizeBytes": 4842265
+          },
+          "linux-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.13.0/ext-mail-archive-0.13.0-linux-arm64.fdbpkg",
+            "sha256": "e77e018d5030cc6a6630e79434baf5210e3e7fe2a3662db7a89c5ed3f760bc3f",
+            "sizeBytes": 4414616
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.13.0/ext-mail-archive-0.13.0-darwin-arm64.fdbpkg",
+            "sha256": "901564ba55b84767c8589612e29788c5942237ba38f0eb23d7b4586227fee379",
+            "sizeBytes": 4602840
+          }
+        },
+        "oci": {
+          "image": "ghcr.io/fdbase/ext-mail-archive:0.13.0",
+          "digest": "sha256:247ed14a98d8e1e2bf2ccd3a44770a8e8fb415c4a551b8f49080ff2f9af19b8c"
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "plugin",
       "id": "fdbase.ext-matrix-extractor",
       "slug": "ext-matrix-extractor",
       "version": "0.12.0",
@@ -2856,6 +2918,85 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
           "url": "https://github.com/fdbase/templates/releases/download/v0.9.0/sales-crm-starter-0.3.1.fdbpkg",
           "sha256": "30adc3e5ef407e060392e270ee9be90e1df99add7018466b2de67a67ea5ee2e9",
           "sizeBytes": 6582,
+          "maxSizeBytes": 16777216
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "template",
+      "id": "fdbase.pack-sales-mail-archive-handover",
+      "slug": "sales-mail-archive-handover",
+      "version": "1.0.0",
+      "minHostVersion": "0.10.0",
+      "tier": "tier1",
+      "status": "published",
+      "certification": "gold",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/templates",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "Sales Mail Archive & Zero-Loss Handover",
+        "zh-CN": "B2B 销售客户邮件档案与离职零丢单交接"
+      },
+      "description": {
+        "en": "Zero-code B2B sales customer email archive and zero-loss employee offboarding blueprint with customer timelines, privacy exclusion presets, commitment risk escalation, and one-click audited handover playbooks.",
+        "zh-CN": "零代码 B2B 销售客户邮件档案与离职零丢单交接样板，内置客户邮件时间轴、隐私敏感排除预设、客诉与承诺逾期预警及受审计管控的一键《客户交接手册》汇编流。"
+      },
+      "requiresPlugins": [
+        "ext-mail-archive",
+        "ext-atomic-handover",
+        "channel-email"
+      ],
+      "artifacts": {
+        "fdbpkg": {
+          "url": "https://github.com/fdbase/templates/releases/download/v0.10.0/sales-mail-archive-handover-1.0.0.fdbpkg",
+          "sha256": "b8d141ac9f2a20698f40d4a3454c7d86201c96c721fa864785e118fcb42b46a8",
+          "sizeBytes": 8469,
+          "maxSizeBytes": 16777216
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "template",
+      "id": "fdbase.pack-trade-mail-workbench",
+      "slug": "trade-mail-workbench",
+      "version": "1.0.0",
+      "minHostVersion": "0.10.0",
+      "tier": "tier1",
+      "status": "published",
+      "certification": "gold",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/templates",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "Foreign Trade Mail Workbench",
+        "zh-CN": "外贸询盘与报价邮件跟单工作台"
+      },
+      "description": {
+        "en": "Zero-code foreign trade email inquiry and quoting blueprint connecting ext-mail-archive, channel-email, ext-ambient-capture, and ext-atomic-handover with AI reply drafting, L1 HITL approval cards, commercial attachment intake, and commitment tracking.",
+        "zh-CN": "零代码外贸询盘与报价邮件跟单样板，原生串联邮件归档、合规线程外发、自动录单与离职交接插件，实现新询盘自动拟稿、人工审批微调外发、商业附件预检录单与交期承诺闭环。"
+      },
+      "requiresPlugins": [
+        "ext-mail-archive",
+        "channel-email",
+        "ext-ambient-capture",
+        "ext-atomic-handover"
+      ],
+      "artifacts": {
+        "fdbpkg": {
+          "url": "https://github.com/fdbase/templates/releases/download/v0.10.0/trade-mail-workbench-1.0.0.fdbpkg",
+          "sha256": "60778f8f0da7811beb80218978fee7a5ab7df8f40051c53ed2a602c0eed4fc07",
+          "sizeBytes": 8950,
           "maxSizeBytes": 16777216
         }
       }

@@ -1,20 +1,29 @@
-import { ArrowRight, ArrowUpRight, Maximize2, Moon, Sun } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Moon, Sun } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { lazy, type MouseEvent, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { FdbaseMark } from "./components/FdbaseMark";
 import { FeaturedExtensions } from "./components/FeaturedExtensions";
 import { HeroStage } from "./components/HeroStage";
 import { COPY, GALLERY_ORDER, LINKS, type Locale } from "./content";
+import { getExtensionTitle } from "./data/extensionCopy";
 import { fetchLiveRegistry, REGISTRY_SNAPSHOT, type RegistryEntry } from "./data/registry";
 import { shouldInterceptLinkClick, useSiteRouter } from "./lib/router";
+import {
+  resolveToneTransition,
+  TONE_EXIT_TRANSITION,
+  TONE_SPRING_SNAPPY,
+  ToneButton,
+  ToneCollapse,
+  ToneCopyButton,
+  ToneIconMenu,
+  ToneLocaleContext,
+  ToneMotionRoot,
+  useToneMotionMode,
+} from "./tone";
 
 const Lightbox = lazy(() =>
   import("./components/Lightbox").then((m) => ({ default: m.Lightbox })),
 );
-const StackConfigurator = lazy(() =>
-  import("./components/StackConfigurator").then((m) => ({ default: m.StackConfigurator })),
-);
-
 const ExtensionsPage = lazy(() =>
   import("./pages/ExtensionsPage").then((m) => ({ default: m.ExtensionsPage })),
 );
@@ -27,17 +36,6 @@ const DownloadPage = lazy(() =>
 const ArchitecturePage = lazy(() =>
   import("./pages/ArchitecturePage").then((m) => ({ default: m.ArchitecturePage })),
 );
-import {
-  resolveToneTransition,
-  TONE_EXIT_TRANSITION,
-  TONE_SPRING_SNAPPY,
-  ToneButton,
-  ToneCollapse,
-  ToneIconMenu,
-  ToneLocaleContext,
-  ToneMotionRoot,
-  useToneMotionMode,
-} from "./tone";
 
 function getInitialLocale(): Locale {
   try {
@@ -115,7 +113,6 @@ interface InternalNavItem {
   href: string;
   label: string;
   active: boolean;
-  badge?: number;
 }
 
 interface ExternalNavItem {
@@ -149,7 +146,7 @@ export function App() {
     [t.screenshots],
   );
 
-  // Silent live hydration from https://fdbase.com/registry/index.json (zero spinner, zero flicker)
+  // Silent live hydration from https://fdbase.com/registry/index.json
   useEffect(() => {
     const controller = new AbortController();
     fetchLiveRegistry(controller.signal)
@@ -187,12 +184,7 @@ export function App() {
       nextTitle = t.routeTitles.extensions;
     } else if (route.name === "extension-detail") {
       const entry = registryEntries.find((item) => item.slug === route.slug);
-      if (entry) {
-        const entryName = locale === "zh" ? entry.name["zh-CN"] : entry.name.en;
-        nextTitle = `${entryName} — FDBase`;
-      } else {
-        nextTitle = t.routeTitles.extensions;
-      }
+      nextTitle = entry ? `${getExtensionTitle(entry, locale)} — FDBase` : t.routeTitles.extensions;
     } else if (route.name === "download") {
       nextTitle = t.routeTitles.download;
     } else if (route.name === "architecture") {
@@ -266,7 +258,6 @@ export function App() {
         href: "/extensions",
         label: t.nav.extensions,
         active: route.name === "extensions" || route.name === "extension-detail",
-        badge: registryEntries.length,
       },
       {
         kind: "internal",
@@ -291,14 +282,14 @@ export function App() {
         label: t.nav.courses,
       },
     ],
-    [registryEntries.length, route.name, t.nav],
+    [route.name, t.nav],
   );
 
   return (
     <ToneMotionRoot>
       <ToneLocaleContext.Provider value={locale}>
         <div className="flex min-h-dvh flex-col bg-[var(--tone-bg)] text-[var(--tone-ink)]">
-          {/* Honest Opaque Sticky Header — borderless at top, crisp hairline on scroll (Tone UI v1.3) */}
+          {/* Opaque Sticky Header */}
           <header
             className={`tone-header-transition sticky top-0 z-40 w-full bg-[var(--tone-bg)] ${
               scrolled || mobileMenuOpen
@@ -318,7 +309,7 @@ export function App() {
 
               <nav
                 aria-label="Primary"
-                className="hidden items-center gap-5 text-[14px] font-medium md:flex lg:gap-6"
+                className="hidden items-center gap-6 text-[14px] font-medium md:flex"
               >
                 {navItems.map((item) =>
                   item.kind === "internal" ? (
@@ -327,24 +318,13 @@ export function App() {
                       href={item.href}
                       onClick={handleInternalLink(item.href)}
                       aria-current={item.active ? "page" : undefined}
-                      className={`tone-focus tone-link-transition tone-touch-target inline-flex items-center gap-1.5 rounded-[var(--tone-radius-sm)] py-1 ${
+                      className={`tone-focus tone-link-transition tone-touch-target inline-flex items-center rounded-[var(--tone-radius-sm)] py-1 ${
                         item.active
                           ? "font-semibold text-[var(--tone-ink)]"
                           : "text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
                       }`}
                     >
-                      <span>{item.label}</span>
-                      {typeof item.badge === "number" ? (
-                        <span
-                          className={`tone-tabular inline-flex h-[18px] min-w-[20px] items-center justify-center rounded-[var(--tone-radius-pill)] border px-1.5 font-mono text-[12px] leading-none ${
-                            item.active
-                              ? "border-[var(--tone-border-strong)] bg-[var(--tone-bg-subtle)] text-[var(--tone-ink)]"
-                              : "border-[var(--tone-border-subtle)] bg-[var(--tone-bg-subtle)] text-[var(--tone-ink-muted)]"
-                          }`}
-                        >
-                          {item.badge}
-                        </span>
-                      ) : null}
+                      {item.label}
                     </a>
                   ) : (
                     <a
@@ -423,18 +403,13 @@ export function App() {
                       href={item.href}
                       onClick={handleInternalLink(item.href)}
                       aria-current={item.active ? "page" : undefined}
-                      className={`tone-focus tone-pressable tone-touch-target flex min-h-11 items-center justify-between rounded-[var(--tone-radius-md)] px-3 py-2 text-[15px] font-medium ${
+                      className={`tone-focus tone-pressable tone-touch-target flex min-h-11 items-center rounded-[var(--tone-radius-md)] px-3 py-2 text-[15px] font-medium ${
                         item.active
                           ? "bg-[var(--tone-bg-subtle)] text-[var(--tone-ink)]"
                           : "text-[var(--tone-ink-secondary)] hover:bg-[var(--tone-bg-hover)] hover:text-[var(--tone-ink)]"
                       }`}
                     >
-                      <span>{item.label}</span>
-                      {typeof item.badge === "number" ? (
-                        <span className="tone-tabular rounded-[var(--tone-radius-pill)] border border-[var(--tone-border)] bg-[var(--tone-bg)] px-2 py-0.5 font-mono text-[12px] text-[var(--tone-ink-muted)]">
-                          {item.badge}
-                        </span>
-                      ) : null}
+                      {item.label}
                     </a>
                   ) : (
                     <a
@@ -467,29 +442,26 @@ export function App() {
           <main className="flex-1">
             {route.name === "home" ? (
               <>
-                {/* 1. Hero + Above-the-Fold Interactive Product Stage */}
-                <section className={`${CONTAINER} pt-8 pb-16 sm:pt-12 sm:pb-20`}>
-                  <div className="max-w-[780px]">
-                    <p className="tone-tabular mb-3 font-mono text-[12.5px] font-medium tracking-wide text-[var(--tone-ink-muted)]">
-                      <span>{t.hero.eyebrowPrefix}</span>
-                      <span className="whitespace-nowrap">{t.hero.eyebrowLicense}</span>
-                      <span>{t.hero.eyebrowSuffix}</span>
+                {/* 1. Hero + Product Stage */}
+                <section className={`${CONTAINER} pt-10 pb-16 sm:pt-14 sm:pb-24`}>
+                  <div className="max-w-[700px]">
+                    <p className="mb-3 text-[13px] font-medium text-[var(--tone-ink-muted)]">
+                      {t.hero.eyebrow}
                     </p>
                     <h1
                       className={
                         locale === "zh"
-                          ? "text-[clamp(1.95rem,4vw,3rem)] leading-[1.18] font-semibold text-[var(--tone-ink)]"
-                          : "text-[clamp(2.1rem,4.3vw,3.3rem)] leading-[1.08] font-semibold text-[var(--tone-ink)]"
+                          ? "text-[clamp(2rem,4.4vw,3.2rem)] leading-[1.16] font-semibold tracking-tight text-[var(--tone-ink)]"
+                          : "text-[clamp(2.2rem,4.6vw,3.5rem)] leading-[1.08] font-semibold tracking-tight text-[var(--tone-ink)]"
                       }
                     >
                       {t.hero.title}
                     </h1>
 
-                    <p className="mt-3.5 max-w-[660px] text-[15.5px] leading-[1.68] text-[var(--tone-ink-secondary)] sm:text-[16px]">
+                    <p className="mt-4 max-w-[600px] text-[16px] leading-[1.68] text-[var(--tone-ink-secondary)]">
                       {t.hero.lead}
                     </p>
 
-                    {/* Single Primary CTA + Quiet Secondary Links */}
                     <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
                       <ToneButton
                         variant="primary"
@@ -502,20 +474,12 @@ export function App() {
                       </ToneButton>
 
                       <a
-                        href="/extensions"
-                        onClick={handleInternalLink("/extensions")}
+                        href="/download"
+                        onClick={handleInternalLink("/download")}
                         className="tone-focus tone-link-transition tone-touch-target inline-flex min-h-10 items-center gap-1 rounded-[var(--tone-radius-sm)] px-1 text-[14.5px] font-medium text-[var(--tone-ink)] hover:text-[var(--tone-ink-secondary)]"
                       >
                         <span>{t.hero.secondaryCta}</span>
                         <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.7} />
-                      </a>
-
-                      <a
-                        href="#quick-deploy"
-                        onClick={handleInternalLink("#quick-deploy")}
-                        className="tone-focus tone-link-transition tone-touch-target inline-flex min-h-10 items-center rounded-[var(--tone-radius-sm)] px-1 text-[14.5px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
-                      >
-                        {t.hero.deployCta}
                       </a>
                     </div>
                   </div>
@@ -529,216 +493,105 @@ export function App() {
                   />
                 </section>
 
-                {/* 2. Three Core Value Pillars (Human-Readable, Zero Jargon Overload) */}
-                <section id="value" className={`${CONTAINER} scroll-mt-16 pb-16 sm:pb-24`}>
-                  <div className="border-t border-[var(--tone-border-subtle)] pt-12 sm:pt-16">
-                    <div className="max-w-[740px]">
+                {/* 2. Three Plain-Language Value Pillars */}
+                <section className={`${CONTAINER} pb-16 sm:pb-24`}>
+                  <div className="border-t border-[var(--tone-border-subtle)] pt-14 sm:pt-20">
+                    <div className="max-w-[680px]">
                       <h2 className="text-[24px] leading-[1.24] font-semibold text-[var(--tone-ink)] sm:text-[28px]">
-                        {t.valuePillarsSection.title}
+                        {t.valueSection.title}
                       </h2>
                       <p className="mt-2.5 text-[15px] leading-relaxed text-[var(--tone-ink-secondary)]">
-                        {t.valuePillarsSection.subtitle}
+                        {t.valueSection.subtitle}
                       </p>
                     </div>
 
-                    <div className="mt-8 grid gap-x-8 gap-y-8 border-t border-b border-[var(--tone-border-subtle)] py-8 md:grid-cols-3">
-                      {t.valuePillarsSection.pillars.map((pillar) => (
-                        <div key={pillar.index} className="space-y-2">
-                          <div className="tone-tabular flex items-center gap-2 font-mono text-[12px] font-medium text-[var(--tone-ink-muted)]">
-                            <span>{pillar.index}</span>
-                            <span aria-hidden="true">·</span>
-                            <span>{pillar.tag}</span>
-                          </div>
+                    <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
+                      {t.valueSection.pillars.map((pillar) => (
+                        <div key={pillar.title} className="space-y-2">
                           <h3 className="text-[16px] font-semibold text-[var(--tone-ink)]">
                             {pillar.title}
                           </h3>
-                          <p className="text-[14px] leading-relaxed text-[var(--tone-ink-secondary)]">
+                          <p className="text-[14.5px] leading-[1.7] text-[var(--tone-ink-secondary)]">
                             {pillar.detail}
                           </p>
                         </div>
                       ))}
                     </div>
 
-                    <div className="mt-5">
+                    <div className="mt-8">
                       <a
                         href="/architecture"
                         onClick={handleInternalLink("/architecture")}
                         className="tone-focus tone-link-transition tone-touch-target inline-flex items-center gap-1.5 rounded-[var(--tone-radius-sm)] py-1 text-[14px] font-medium text-[var(--tone-ink)] hover:text-[var(--tone-ink-secondary)]"
                       >
-                        <span>{t.valuePillarsSection.architectureCta}</span>
+                        <span>{t.valueSection.moreLink}</span>
                         <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
                       </a>
                     </div>
                   </div>
                 </section>
 
-                {/* 3. Curated Flagship Extensions Showcase */}
+                {/* 3. Extensions & Templates Showcase */}
                 <FeaturedExtensions
                   locale={locale}
                   entries={registryEntries}
                   onNavigate={navigate}
                 />
 
-                {/* 4. Product Surfaces Showcase — Real Web Studio & Mobile PWA (2x3 Grid) */}
-                <section id="surfaces" className={`${CONTAINER} scroll-mt-16 pb-16 sm:pb-24`}>
-                  <div className="border-t border-[var(--tone-border-subtle)] pt-12 sm:pt-16">
-                    <div className="max-w-[740px]">
-                      <h2 className="text-[24px] leading-[1.24] font-semibold text-[var(--tone-ink)] sm:text-[28px]">
-                        {t.modulesSection.title}
-                      </h2>
-                      <p className="mt-2.5 text-[14.5px] leading-relaxed text-[var(--tone-ink-secondary)]">
-                        {t.modulesSection.subtitle}
-                      </p>
-                    </div>
+                {/* 4. Minimal Self-Host Closing CTA */}
+                <section className={`${CONTAINER} pb-20 sm:pb-28`}>
+                  <div className="border-t border-[var(--tone-border-subtle)] pt-14 sm:pt-20">
+                    <div className="grid gap-8 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+                      <div>
+                        <h2 className="text-[24px] leading-[1.24] font-semibold text-[var(--tone-ink)] sm:text-[28px]">
+                          {t.quickStartSection.title}
+                        </h2>
+                        <p className="mt-2.5 max-w-[440px] text-[15px] leading-relaxed text-[var(--tone-ink-secondary)]">
+                          {t.quickStartSection.subtitle}
+                        </p>
 
-                    <div className="mt-8 grid gap-6 md:grid-cols-2">
-                      {t.modulesSection.items.map((item) => {
-                        const asset = t.screenshots[item.screenshotId];
-                        const isMobile = asset.aspect === "mobile";
-                        const hasDarkVariant = Boolean(asset.darkSrc);
-                        const imgSrc = dark && asset.darkSrc ? asset.darkSrc : asset.lightSrc;
-                        const lightOnlyAttenuation = !hasDarkVariant
-                          ? "dark:brightness-[0.94] dark:contrast-[1.02]"
-                          : "";
-
-                        return (
-                          <article
-                            key={item.id}
-                            className="tone-card tone-pressable tone-press-card group flex flex-col overflow-hidden"
+                        <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+                          <a
+                            href="/download"
+                            onClick={handleInternalLink("/download")}
+                            className="tone-focus tone-link-transition tone-touch-target inline-flex items-center gap-1.5 rounded-[var(--tone-radius-sm)] text-[14px] font-medium text-[var(--tone-ink)] hover:text-[var(--tone-ink-secondary)]"
                           >
-                            <ToneButton
-                              variant="ghost"
-                              onClick={() => openLightbox(item.screenshotId, dark && hasDarkVariant)}
-                              aria-label={`${t.hero.inspectLabel}: ${item.title}`}
-                              className={`block aspect-[16/10] h-auto w-full cursor-zoom-in overflow-hidden rounded-none border-0 border-b border-[var(--tone-border-subtle)] p-0 text-left hover:bg-transparent active:scale-100 [&>.tone-btn-label]:block [&>.tone-btn-label]:h-full ${
-                                isMobile
-                                  ? "bg-[var(--tone-bg-subtle)] px-6 pt-5 hover:bg-[var(--tone-bg-subtle)]"
-                                  : "bg-[var(--tone-bg-stage)] hover:bg-[var(--tone-bg-stage)]"
-                              }`}
-                            >
-                              <img
-                                src={imgSrc}
-                                alt={item.title}
-                                width={isMobile ? 390 : 1440}
-                                height={isMobile ? 844 : 900}
-                                loading="lazy"
-                                decoding="async"
-                                className={
-                                  isMobile
-                                    ? `mx-auto block h-full w-auto rounded-t-[14px] object-cover object-top shadow-[var(--tone-shadow-card)] ${lightOnlyAttenuation}`
-                                    : `tone-img-zoom block h-full w-full object-cover object-top ${lightOnlyAttenuation}`
-                                }
-                              />
-                              <span
-                                aria-hidden="true"
-                                className="tone-glass-media tone-hover-reveal pointer-events-none absolute right-3 bottom-3 inline-flex h-8 w-8 items-center justify-center rounded-[var(--tone-radius-pill)]"
-                              >
-                                <Maximize2 className="h-3.5 w-3.5" strokeWidth={1.6} />
-                              </span>
-                            </ToneButton>
+                            <span>{t.quickStartSection.downloadCta}</span>
+                            <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
+                          </a>
 
-                            <div className="px-5 py-4">
-                              <h3 className="text-[15.5px] font-semibold text-[var(--tone-ink)]">
-                                {item.title}
-                              </h3>
-                              <p className="mt-1 text-[14px] leading-relaxed text-[var(--tone-ink-muted)]">
-                                {item.summary}
-                              </p>
-                            </div>
-                          </article>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </section>
-
-                {/* 5. Interactive Stack Configurator (#quick-deploy) */}
-                <section id="quick-deploy" className={`${CONTAINER} scroll-mt-16 pb-16 sm:pb-24`}>
-                  <div className="border-t border-[var(--tone-border-subtle)] pt-12 sm:pt-16">
-                    <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-                      <div className="max-w-[680px]">
-                        <h2 className="text-[24px] leading-[1.24] font-semibold text-[var(--tone-ink)] sm:text-[28px]">
-                          {t.quickDeploySection.title}
-                        </h2>
-                        <p className="mt-2 text-[14.5px] leading-relaxed text-[var(--tone-ink-secondary)]">
-                          {t.quickDeploySection.subtitle}
-                        </p>
+                          <a
+                            href={LINKS.liveDemo}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="tone-focus tone-link-transition tone-touch-target inline-flex items-center gap-1 rounded-[var(--tone-radius-sm)] text-[14px] font-medium text-[var(--tone-ink-muted)] hover:text-[var(--tone-ink)]"
+                          >
+                            <span>{t.quickStartSection.liveCta}</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
+                          </a>
+                        </div>
                       </div>
-                      <a
-                        href="/download"
-                        onClick={handleInternalLink("/download")}
-                        className="tone-focus tone-link-transition tone-touch-target inline-flex shrink-0 items-center gap-1.5 rounded-[var(--tone-radius-sm)] py-1 text-[14px] font-medium text-[var(--tone-ink)] hover:text-[var(--tone-ink-secondary)]"
-                      >
-                        <span>{t.quickDeploySection.downloadCta}</span>
-                        <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
-                      </a>
-                    </div>
 
-                    <div className="mt-8">
-                      <Suspense fallback={<div className="tone-card min-h-[320px]" aria-hidden="true" />}>
-                        <StackConfigurator
-                          locale={locale}
-                          entries={registryEntries}
-                          onNavigate={navigate}
-                        />
-                      </Suspense>
-                    </div>
-                  </div>
-                </section>
-
-                {/* 6. Live 7-Repo Open-Source Matrix (github.com/fdbase) */}
-                <section id="ecosystem" className={`${CONTAINER} scroll-mt-16 pb-20 sm:pb-24`}>
-                  <div className="border-t border-[var(--tone-border-subtle)] pt-12 sm:pt-16">
-                    <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-                      <div className="max-w-[680px]">
-                        <h2 className="text-[24px] leading-[1.24] font-semibold text-[var(--tone-ink)] sm:text-[28px]">
-                          {t.ecosystemSection.title}
-                        </h2>
-                        <p className="mt-2.5 text-[15px] leading-relaxed text-[var(--tone-ink-secondary)]">
-                          {t.ecosystemSection.subtitle}
-                        </p>
+                      <div className="tone-card overflow-hidden">
+                        <div className="flex items-center justify-between gap-3 border-b border-[var(--tone-border-subtle)] px-4 py-2.5">
+                          <span className="text-[12.5px] font-medium text-[var(--tone-ink-muted)]">
+                            {t.quickStartSection.commandLabel}
+                          </span>
+                          <ToneCopyButton
+                            value={t.quickStartSection.command}
+                            label={t.quickStartSection.copyLabel}
+                            copiedLabel={t.quickStartSection.copiedLabel}
+                            failedLabel={t.quickStartSection.copyFailedLabel}
+                            variant="secondary"
+                            size="sm"
+                          />
+                        </div>
+                        <div className="bg-[var(--tone-bg-subtle)] px-4 py-4">
+                          <pre className="overflow-x-auto font-mono text-[13px] leading-[1.75] text-[var(--tone-ink)]">
+                            <code>{t.quickStartSection.command}</code>
+                          </pre>
+                        </div>
                       </div>
-                      <span className="tone-tabular shrink-0 rounded-[var(--tone-radius-sm)] bg-[var(--tone-bg-subtle)] px-2.5 py-1 font-mono text-[12px] font-medium text-[var(--tone-ink-muted)]">
-                        {t.ecosystemSection.meta}
-                      </span>
-                    </div>
-
-                    <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                      {t.ecosystemSection.repos.map((repo, idx) => (
-                        <a
-                          key={repo.slug}
-                          href={repo.href}
-                          target="_blank"
-                          rel="noreferrer"
-                          className={`tone-card tone-focus tone-pressable tone-press-card tone-touch-target group flex flex-col justify-between gap-3 px-5 py-4 hover:border-[var(--tone-border-strong)] ${
-                            idx === t.ecosystemSection.repos.length - 1 &&
-                            t.ecosystemSection.repos.length % 3 === 1
-                              ? "sm:col-span-2 lg:col-span-3"
-                              : ""
-                          }`}
-                        >
-                          <div className="space-y-2">
-                            <div className="flex items-center justify-between gap-2">
-                              <span className="font-mono text-[14px] font-semibold text-[var(--tone-ink)]">
-                                {repo.name}
-                              </span>
-                              <ArrowUpRight
-                                className="tone-link-transition h-4 w-4 shrink-0 text-[var(--tone-ink-muted)] group-hover:text-[var(--tone-ink)]"
-                                strokeWidth={1.6}
-                              />
-                            </div>
-                            <p className="text-[13.5px] leading-relaxed text-[var(--tone-ink-secondary)]">
-                              {repo.summary}
-                            </p>
-                          </div>
-
-                          <div className="pt-1">
-                            <span className="tone-tabular inline-block rounded-[var(--tone-radius-sm)] bg-[var(--tone-bg-subtle)] px-2 py-0.5 font-mono text-[12px] text-[var(--tone-ink-muted)]">
-                              {repo.badge}
-                            </span>
-                          </div>
-                        </a>
-                      ))}
                     </div>
                   </div>
                 </section>
@@ -761,7 +614,6 @@ export function App() {
                 ) : route.name === "download" ? (
                   <DownloadPage
                     locale={locale}
-                    entries={registryEntries}
                     onNavigate={navigate}
                   />
                 ) : (
@@ -771,7 +623,7 @@ export function App() {
             )}
           </main>
 
-          {/* Swiss Minimalist Two-Tier Footer */}
+          {/* Clean Footer */}
           <footer className="mt-auto w-full border-t border-[var(--tone-border-subtle)]">
             <div
               className={`${CONTAINER} flex flex-col gap-5 py-8 md:flex-row md:items-center md:justify-between`}
@@ -811,70 +663,42 @@ export function App() {
                   >
                     {t.footer.links.architecture}
                   </a>
-                  <span aria-hidden="true" className="hidden h-3.5 w-px bg-[var(--tone-border)] sm:inline-block" />
                   <a
                     href={LINKS.liveDemo}
                     target="_blank"
                     rel="noreferrer"
-                    className="tone-focus tone-link-transition tone-touch-target inline-flex items-center gap-0.5 rounded-[var(--tone-radius-sm)] hover:text-[var(--tone-ink)]"
+                    className="tone-focus tone-link-transition tone-touch-target inline-flex items-center rounded-[var(--tone-radius-sm)] hover:text-[var(--tone-ink)]"
                   >
-                    <span>{t.footer.links.live}</span>
-                    <ArrowUpRight className="h-3 w-3 text-[var(--tone-ink-faint)]" strokeWidth={1.6} />
+                    {t.footer.links.live}
                   </a>
                   <a
                     href={LINKS.courses}
                     target="_blank"
                     rel="noreferrer"
-                    className="tone-focus tone-link-transition tone-touch-target inline-flex items-center gap-0.5 rounded-[var(--tone-radius-sm)] hover:text-[var(--tone-ink)]"
+                    className="tone-focus tone-link-transition tone-touch-target inline-flex items-center rounded-[var(--tone-radius-sm)] hover:text-[var(--tone-ink)]"
                   >
-                    <span>{t.footer.links.courses}</span>
-                    <ArrowUpRight className="h-3 w-3 text-[var(--tone-ink-faint)]" strokeWidth={1.6} />
+                    {t.footer.links.courses}
                   </a>
                   <a
                     href={LINKS.githubOrg}
                     target="_blank"
                     rel="noreferrer"
-                    className="tone-focus tone-link-transition tone-touch-target inline-flex items-center gap-0.5 rounded-[var(--tone-radius-sm)] hover:text-[var(--tone-ink)]"
+                    className="tone-focus tone-link-transition tone-touch-target inline-flex items-center rounded-[var(--tone-radius-sm)] hover:text-[var(--tone-ink)]"
                   >
-                    <span>{t.footer.links.github}</span>
-                    <ArrowUpRight className="h-3 w-3 text-[var(--tone-ink-faint)]" strokeWidth={1.6} />
+                    {t.footer.links.github}
                   </a>
                 </nav>
               </div>
 
-              <ToneButton
-                variant="ghost"
-                size="sm"
-                onClick={() => setLocale((prev) => (prev === "zh" ? "en" : "zh"))}
-                className="w-fit px-2.5"
-              >
-                {locale === "zh" ? "English" : "中文"}
-              </ToneButton>
-            </div>
-
-            <div className="border-t border-[var(--tone-border-subtle)]">
-              <div
-                className={`${CONTAINER} flex flex-wrap items-center justify-between gap-3 py-4 text-[13px] text-[var(--tone-ink-muted)]`}
-              >
-                <p>FDBase · {t.footer.license}</p>
-                <a
-                  href={LINKS.author}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="tone-focus tone-link-transition tone-touch-target inline-flex items-center gap-1 rounded-[var(--tone-radius-sm)] text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
-                >
-                  <span>chendahuang.com</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.5} />
-                </a>
-              </div>
+              <span className="text-[13px] text-[var(--tone-ink-muted)]">{t.footer.license}</span>
             </div>
           </footer>
 
-          {lightboxMounted ? (
+          {lightboxMounted && (
             <Suspense fallback={null}>
               <Lightbox
-                open={lightboxState.open}
                 items={galleryItems}
+                open={lightboxState.open}
                 currentIndex={lightboxState.index}
                 useDarkVariant={lightboxState.useDark}
                 labels={t.lightbox}
@@ -883,7 +707,7 @@ export function App() {
                 onToggleVariant={toggleLightboxVariant}
               />
             </Suspense>
-          ) : null}
+          )}
         </div>
       </ToneLocaleContext.Provider>
     </ToneMotionRoot>

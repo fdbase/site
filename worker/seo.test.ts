@@ -93,13 +93,13 @@ test("injects route-specific title, canonical URL, OG/Twitter tags, and Software
   const cases = [
     {
       path: "/",
-      expectedTitle: /FDBase — FDE 开源企业数据本体与行动基座/,
+      expectedTitle: /FDBase — 让 AI 安全接入企业真实业务/,
       expectedCanonical: "https://fdbase.com/",
       expectedJsonLdName: "FDBase",
     },
     {
       path: "/extensions",
-      expectedTitle: /生态目录 \(17 款认证扩展\) — FDBase Extensions Directory/,
+      expectedTitle: /扩展与模板 \(17\) — FDBase/,
       expectedCanonical: "https://fdbase.com/extensions",
       expectedJsonLdName: "FDBase Extensions Directory",
     },
@@ -111,13 +111,13 @@ test("injects route-specific title, canonical URL, OG/Twitter tags, and Software
     },
     {
       path: "/download",
-      expectedTitle: /客户端下载与服务端部署中心 — FDBase Download/,
+      expectedTitle: /下载与部署 — FDBase/,
       expectedCanonical: "https://fdbase.com/download",
       expectedJsonLdName: "FDBase Clients & Server Deployment",
     },
     {
       path: "/architecture",
-      expectedTitle: /五层架构与零信任安全白皮书 — FDBase Architecture/,
+      expectedTitle: /工作原理与安全保障 — FDBase/,
       expectedCanonical: "https://fdbase.com/architecture",
       expectedJsonLdName: "FDBase Architecture & Security Whitepaper",
     },

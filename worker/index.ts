@@ -132,12 +132,12 @@ export function resolveRouteSeo(rawPathname: string): RouteSeoMetadata | null {
   const pathname = normalizePathname(rawPathname);
 
   if (pathname === "/") {
-    const title = "FDBase — FDE 开源企业数据本体与行动基座";
+    const title = "FDBase — 让 AI 安全接入企业真实业务";
     const description =
-      "FDE 开源企业数据本体与行动基座：五层架构、ADR-0005 四大定制物种与七仓开源生态（fdbase / desktop / mobile / plugins / templates / registry / site），17 款 Ed25519 签名认证扩展，单静态 Go 二进制 + 标准 PostgreSQL 17，Apache-2.0 免费白标。";
-    const twitterTitle = "FDBase — Open-Source Enterprise Data & Action Foundation for FDEs";
+      "开源、可私有部署的企业 AI 业务底座：打通业务表、ERP 与合同文档，在严密权限与人工审批下，让 AI 真正帮你查数、干活、跑流程，支持免费白标定制。";
+    const twitterTitle = "FDBase — Connect AI safely to your real business";
     const twitterDescription =
-      "5-layer architecture, ADR-0005 four-species customization, 7-repo Apache-2.0 ecosystem, and 17 Ed25519-signed extensions (11 Gold plugins, 3 templates, 3 OKLCH themes) on standard PG17.";
+      "Open-source, self-hosted AI foundation that unifies tables, ERPs, and documents under strict permissions, human approvals, and free white-labeling.";
     return {
       title,
       description,
@@ -173,10 +173,10 @@ export function resolveRouteSeo(rawPathname: string): RouteSeoMetadata | null {
     const plugins = REGISTRY_SNAPSHOT.entries.filter((e) => e.species === "plugin").length;
     const templates = REGISTRY_SNAPSHOT.entries.filter((e) => e.species === "template").length;
     const themes = REGISTRY_SNAPSHOT.entries.filter((e) => e.species === "theme").length;
-    const title = `生态目录 (${total} 款认证扩展) — FDBase Extensions Directory`;
-    const description = `浏览 ${total} 款 Ed25519 签名认证的 FDBase Apache-2.0 扩展：${plugins} 款 Gold 级代码插件（IM 通道与企业知识库连接器）、${templates} 款零代码行业样板套件与 ${themes} 款 OKLCH 主题，完整透明展示网络出站白名单与 SHA-256 供应链校验。`;
-    const twitterTitle = `FDBase Extensions Directory — ${total} Ed25519-Signed Plugins, Templates & Themes`;
-    const twitterDescription = `Browse ${total} Apache-2.0 FDBase extensions (${plugins} Gold plugins, ${templates} zero-code templates, ${themes} OKLCH themes) with transparent egress allowlists and SHA-256 supply-chain ledgers.`;
+    const title = `扩展与模板 (${total}) — FDBase`;
+    const description = `接入飞书、Notion、钉钉、Slack 等常用工具，或直接套用外贸报价、销售管理等开箱模板与主题，全部开源免费。`;
+    const twitterTitle = `FDBase Extensions & Templates (${total})`;
+    const twitterDescription = `Connect chat apps and knowledge bases, or launch faster with ready-made business templates and themes.`;
     return {
       title,
       description,
@@ -263,12 +263,12 @@ export function resolveRouteSeo(rawPathname: string): RouteSeoMetadata | null {
   }
 
   if (pathname === "/download") {
-    const title = "客户端下载与服务端部署中心 — FDBase Download";
+    const title = "下载与部署 — FDBase";
     const description =
-      "下载 FDBase 跨平台桌面端（Electron 轻壳 + Rust edge 守护进程，macOS / Windows / Linux）、纯原生移动端（Android Kotlin + iOS Swift），并交互式生成 Docker Compose、Linux systemd、Kubernetes Helm OCI 与离线一体机部署命令。";
-    const twitterTitle = "FDBase Download — Desktop, Native Mobile & 4-Mode Server Deployment";
+      "下载 FDBase 桌面端（macOS / Windows / Linux）与手机端，或通过 Docker、Linux 服务器与 Kubernetes 将服务端私有部署到你自己的服务器上。";
+    const twitterTitle = "FDBase — Download & Self-Host";
     const twitterDescription =
-      "Download FDBase Desktop (Electron + Rust edge daemon) and pure-native Android/iOS clients, or generate copy-ready Docker, systemd, Helm OCI, and air-gapped server commands.";
+      "Download desktop and mobile apps or self-host FDBase on your own server with Docker, Linux, or Kubernetes.";
     return {
       title,
       description,
@@ -300,12 +300,12 @@ export function resolveRouteSeo(rawPathname: string): RouteSeoMetadata | null {
   }
 
   if (pathname === "/architecture") {
-    const title = "五层架构与零信任安全白皮书 — FDBase Architecture";
+    const title = "工作原理与安全保障 — FDBase";
     const description =
-      "深入解析 FDBase 五层洁净架构（L1 安全微核至 L5 租户 Overlay）、Open Enterprise Ontology、ADR-0005 四大定制物种与三级 .fdbpkg 封装、双 UID 10001/10002 隔离与 Ed25519 离线签名供应链安全矩阵。";
-    const twitterTitle = "FDBase Architecture — 5-Layer Stack, ADR-0005 & Zero-Trust Security";
+      "了解 FDBase 如何在标准 PostgreSQL 上轻量运行，如何在底层强制执行权限与人工审批，并保障自由定制后升级永不覆盖。";
+    const twitterTitle = "FDBase — How It Works & Security";
     const twitterDescription =
-      "Deep technical whitepaper covering FDBase's 5-layer stack, Open Enterprise Ontology on standard PG17, ADR-0005 four-species customization, dual-UID isolation, and Ed25519 supply-chain security.";
+      "Learn how FDBase runs lightly on standard PostgreSQL, enforces permissions and human approvals at the core, and preserves customizations across upgrades.";
     return {
       title,
       description,

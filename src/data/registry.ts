@@ -42,7 +42,7 @@ export interface RegistrySnapshot {
 }
 
 export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
-  "generatedAt": "2026-12-25T10:28:33+08:00",
+  "generatedAt": "2026-12-25T11:26:46+08:00",
   "source": "https://fdbase.com/registry/index.json",
   "entries": [
     {
@@ -64,12 +64,12 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
         "mobile"
       ],
       "name": {
-        "en": "DingTalk Channel Plugin",
-        "zh-CN": "钉钉官方通道插件"
+        "en": "DingTalk",
+        "zh-CN": "钉钉"
       },
       "description": {
-        "en": "Official out-of-process FDBase Channel Plugin for DingTalk Open Platform with ActionCard interactive approval cards, <=32B callback tokens, JSON-RPC 2.0 Reverse WebSocket transport, and Mode B HMAC webhook verification.",
-        "zh-CN": "FDBase 官方钉钉独立进程通道插件，对接钉钉开放平台，支持 ActionCard 交互审批卡片、<=32 字节回调 Token、JSON-RPC 2.0 Reverse WebSocket 双向通道与 Mode B HMAC 验签。"
+        "en": "Query data and approve actions directly inside DingTalk chats.",
+        "zh-CN": "在钉钉群里查数与审批。"
       },
       "egressDomains": [
         "oapi.dingtalk.com",
@@ -118,12 +118,12 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
         "mobile"
       ],
       "name": {
-        "en": "Discord Channel Plugin",
-        "zh-CN": "Discord 官方通道插件"
+        "en": "Discord",
+        "zh-CN": "Discord"
       },
       "description": {
-        "en": "Official out-of-process FDBase Channel Plugin for Discord Bot API and Interactions Webhooks with Embed + ActionRow Button approval cards, <=32B custom_id callback tokens, and JSON-RPC 2.0 Reverse WebSocket transport.",
-        "zh-CN": "FDBase 官方 Discord 独立进程通道插件，对接官方 Bot API 与 Interactions Webhook，支持 Embed + ActionRow 交互审批按钮、<=32 字节 custom_id 回调 Token 与 JSON-RPC 2.0 Reverse WebSocket 双向通道。"
+        "en": "Run AI queries and handle team approvals inside Discord channels.",
+        "zh-CN": "在 Discord 频道接入 AI 与审批。"
       },
       "egressDomains": [
         "discord.com",
@@ -173,12 +173,12 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
         "mobile"
       ],
       "name": {
-        "en": "Slack Channel Plugin",
-        "zh-CN": "Slack 官方通道插件"
+        "en": "Slack",
+        "zh-CN": "Slack"
       },
       "description": {
-        "en": "Official out-of-process FDBase Channel Plugin for Slack workspaces with Block Kit interactive approval cards, <=32B callback tokens, and JSON-RPC 2.0 Reverse WebSocket transport.",
-        "zh-CN": "FDBase 官方 Slack 独立进程通道插件，支持 Block Kit 交互审批卡片、<=32 字节回调 Token 与 JSON-RPC 2.0 Reverse WebSocket 双向通道。"
+        "en": "Query business data, run workflows, and approve requests in Slack.",
+        "zh-CN": "在 Slack 查数据、跑流程、批申请。"
       },
       "egressDomains": [
         "slack.com",
@@ -228,12 +228,12 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
         "mobile"
       ],
       "name": {
-        "en": "Microsoft Teams Channel Plugin",
-        "zh-CN": "Microsoft Teams 官方通道插件"
+        "en": "Microsoft Teams",
+        "zh-CN": "Microsoft Teams"
       },
       "description": {
-        "en": "Official out-of-process FDBase Channel Plugin for Microsoft Teams Bot Framework with Adaptive Cards 1.5 interactive approvals, <=32B Action.Submit callback tokens, and JSON-RPC 2.0 Reverse WebSocket transport.",
-        "zh-CN": "FDBase 官方 Microsoft Teams 独立进程通道插件，基于官方 Bot Framework 与 Adaptive Cards 1.5 交互审批卡片，支持 <=32 字节 Action.Submit 回调 Token 与 JSON-RPC 2.0 Reverse WebSocket 双向通道。"
+        "en": "Use your AI assistant and approval cards directly inside Microsoft Teams.",
+        "zh-CN": "在 Teams 中使用 AI 与审批流。"
       },
       "egressDomains": [
         "login.microsoftonline.com",
@@ -283,12 +283,12 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
         "mobile"
       ],
       "name": {
-        "en": "Telegram Channel Plugin",
-        "zh-CN": "Telegram 官方通道插件"
+        "en": "Telegram",
+        "zh-CN": "Telegram"
       },
       "description": {
-        "en": "Official out-of-process FDBase Channel Plugin for Telegram Bot API supporting InlineKeyboard approval buttons with strict <=32B callback_data tokens and JSON-RPC 2.0 Reverse WebSocket transport.",
-        "zh-CN": "FDBase 官方 Telegram 独立进程通道插件，基于官方 Bot API 支持 InlineKeyboard 交互审批按钮、严格 <=32 字节 callback_data 约束与 JSON-RPC 2.0 Reverse WebSocket 双向通道。"
+        "en": "Check data, get alerts, and approve requests through Telegram.",
+        "zh-CN": "在 Telegram 查数、收提醒、批流程。"
       },
       "egressDomains": [
         "api.telegram.org"
@@ -336,12 +336,12 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
         "mobile"
       ],
       "name": {
-        "en": "WeChat ClawBot Official 1v1 Channel Plugin",
-        "zh-CN": "微信 ClawBot 官方 1v1 合规通道插件"
+        "en": "WeChat",
+        "zh-CN": "微信"
       },
       "description": {
-        "en": "Official compliant out-of-process FDBase Channel Plugin for WeChat ClawBot 1v1 messaging. Uses official ClawBot bot APIs only (zero reverse-engineering or unofficial hooks), with 3-tier card degradation (/批准 /驳回 reply commands + signed mobile PWA links), <=32B callback tokens, and JSON-RPC 2.0 Reverse WebSocket transport.",
-        "zh-CN": "FDBase 官方合规微信 ClawBot 1v1 独立进程通道插件。仅对接官方 ClawBot 机器人接口（零逆向、零非官方 Hook），支持三级卡片优雅降级（/批准 /驳回 文本口令 + 签名移动端 PWA 审批直链）、<=32 字节回调 Token 守卫与 JSON-RPC 2.0 Reverse WebSocket 双向通道。"
+        "en": "Compliant 1-on-1 WeChat access for instant AI lookups and approvals.",
+        "zh-CN": "在微信单聊里查数与审批。"
       },
       "egressDomains": [
         "api.weixin.qq.com",
@@ -390,12 +390,12 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
         "mobile"
       ],
       "name": {
-        "en": "WhatsApp Business Cloud Channel Plugin",
-        "zh-CN": "WhatsApp Business Cloud 官方通道插件"
+        "en": "WhatsApp",
+        "zh-CN": "WhatsApp"
       },
       "description": {
-        "en": "Official compliant out-of-process FDBase Channel Plugin for the Meta WhatsApp Business Cloud API. Uses official Graph API endpoints only (zero unofficial or reverse-engineered libraries), with Interactive Reply Buttons carrying <=32B callback tokens and JSON-RPC 2.0 Reverse WebSocket transport.",
-        "zh-CN": "FDBase 官方合规 WhatsApp Business Cloud 独立进程通道插件。仅对接 Meta 官方 Graph API（零非官方逆向库），支持 Interactive Reply Buttons 交互审批按钮、严格 <=32 字节回调 Token 守卫与 JSON-RPC 2.0 Reverse WebSocket 双向通道。"
+        "en": "Receive alerts and handle customer approvals over WhatsApp.",
+        "zh-CN": "通过 WhatsApp 接收提醒并处理业务。"
       },
       "egressDomains": [
         "graph.facebook.com"
@@ -443,12 +443,12 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
         "mobile"
       ],
       "name": {
-        "en": "Confluence Cloud & Data Center Connector",
-        "zh-CN": "Confluence Cloud / Data Center 知识库连接器"
+        "en": "Confluence",
+        "zh-CN": "Confluence"
       },
       "description": {
-        "en": "Tier C ext/wire v2 enterprise KB connector for Confluence Cloud and Data Center with CQL incremental cursors, XHTML Storage Format to Markdown conversion, zero-Base64 attachments, and page restriction ACL mirroring.",
-        "zh-CN": "基于 ext/wire v2 协议的 Confluence Cloud / Data Center Tier C 连接器，支持 CQL 增量游标、XHTML 存储格式转 Markdown、零 Base64 附件流与页面权限限制镜像。"
+        "en": "Sync Confluence spaces and pages so AI answers from up-to-date docs.",
+        "zh-CN": "同步 Confluence 文档供检索。"
       },
       "egressDomains": [
         "*.atlassian.net",
@@ -497,12 +497,12 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
         "mobile"
       ],
       "name": {
-        "en": "Feishu Docs & Wiki Connector",
-        "zh-CN": "飞书云文档与知识库连接器"
+        "en": "Feishu Docs",
+        "zh-CN": "飞书文档"
       },
       "description": {
-        "en": "Tier C ext/wire v2 enterprise KB connector for Feishu/Lark Docs and Wiki spaces with incremental page-token cursors, zero-Base64 AttachmentRef streaming, and user/department ACL mirroring.",
-        "zh-CN": "基于 ext/wire v2 协议的飞书/Lark 云文档与知识库 Tier C 连接器，支持增量游标同步、零 Base64 附件流与成员/部门级 ACL 权限镜像。"
+        "en": "Sync Feishu docs and wikis with permissions intact for grounded AI answers.",
+        "zh-CN": "同步飞书文档与知识库，继承原权限。"
       },
       "egressDomains": [
         "open.feishu.cn",
@@ -551,12 +551,12 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
         "mobile"
       ],
       "name": {
-        "en": "Notion Pages & Databases Connector",
-        "zh-CN": "Notion 页面与数据库知识库连接器"
+        "en": "Notion",
+        "zh-CN": "Notion"
       },
       "description": {
-        "en": "Tier C ext/wire v2 enterprise KB connector for Notion Pages and Databases with recursive block-to-Markdown rendering, start_cursor incremental pagination, zero-Base64 file attachments, and member ACL mapping.",
-        "zh-CN": "基于 ext/wire v2 协议的 Notion 页面与数据库 Tier C 连接器，支持递归块树转 Markdown、游标增量分页、零 Base64 附件流与成员权限映射。"
+        "en": "Sync Notion pages and databases so team knowledge stays ready for AI.",
+        "zh-CN": "同步 Notion 页面与数据库。"
       },
       "egressDomains": [
         "api.notion.com",
@@ -604,12 +604,12 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
         "mobile"
       ],
       "name": {
-        "en": "Foreign Trade Ontology Fit-Out Starter",
-        "zh-CN": "外贸企业数据本体精装样板套件"
+        "en": "Foreign Trade",
+        "zh-CN": "外贸数据模板"
       },
       "description": {
-        "en": "Gold-certified Open Enterprise Ontology reference Fit-Out pack combining ERP Customer projections, native Sales Orders, VFS Contract PDFs, typed LinkTypes, OSP/PSP policies, HITL discount Actions, Tone IR ontology bindings, and sandboxed AI evals.",
-        "zh-CN": "Gold 级认证外贸企业数据本体精装参考套件，完整示范 ERP 客户物化投影、原生销售订单多维表、VFS 合同 PDF 资产、强类型关系图谱、OSP/PSP 动态安全策略、HITL 折扣审批动作、Tone IR 本体绑定与沙箱 AI 评测。"
+        "en": "Ready-made customers, products, orders, and contracts template for export teams.",
+        "zh-CN": "客户、商品、订单与合同数据模板。"
       },
       "requiresPlugins": [],
       "artifacts": {
@@ -639,12 +639,12 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
         "mobile"
       ],
       "name": {
-        "en": "SMB Sales Leads & Pipeline CRM Starter Pack",
-        "zh-CN": "SMB 销售线索与商机漏斗套件"
+        "en": "Sales CRM",
+        "zh-CN": "销售商机管理"
       },
       "description": {
-        "en": "Pure-declarative Tier 1 .fdbpkg starter pack for SMB sales teams featuring lead intake, Kanban deal pipeline, SVG funnel analytics, AI deal qualification, and HITL special-discount approval.",
-        "zh-CN": "纯声明式 SMB 销售线索与商机漏斗 Tier 1 .fdbpkg 套件，内置线索录入、多维表看板漏斗、SVG 转化分析、AI 商机评分与特价折扣 HITL 审批流程。"
+        "en": "Ready-to-use leads, deal pipeline board, and revenue tracking for sales teams.",
+        "zh-CN": "线索跟进、商机看板与成交统计。"
       },
       "requiresPlugins": [],
       "artifacts": {
@@ -674,12 +674,12 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
         "mobile"
       ],
       "name": {
-        "en": "Trade Quote & Export Docs Starter Pack",
-        "zh-CN": "外贸全链路报价与单证套件"
+        "en": "Trade Quotes",
+        "zh-CN": "外贸报价与单证"
       },
       "description": {
-        "en": "Pure-declarative Tier 1 .fdbpkg industry starter pack for export quotation, Incoterms 2020 margin guardrails, HS tariff lookup, Proforma Invoice generation, and HITL discount approval.",
-        "zh-CN": "纯声明式外贸行业 Tier 1 .fdbpkg 样板套件，涵盖询盘建档、Incoterms 2020 报价毛利测算、HS 编码台账、形式发票 (PI) 导出与低毛利 HITL 人工审批工作台。"
+        "en": "Built-in quoting, margin checks, and export paperwork templates.",
+        "zh-CN": "产品报价、利润核算与外贸单证。"
       },
       "requiresPlugins": [],
       "artifacts": {
@@ -710,12 +710,12 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
         "mobile"
       ],
       "name": {
-        "en": "Enterprise Slate (White-Label Base)",
-        "zh-CN": "企业冷灰白标基础主题"
+        "en": "Enterprise Slate",
+        "zh-CN": "企业冷灰"
       },
       "description": {
-        "en": "Neutral enterprise slate brand theme tailored for tenant white-labeling, customizable logos, and crisp tabular density with zero JS injection.",
-        "zh-CN": "面向企业租户白标定制的中性冷灰主题，支持安全 Logo 替换与紧凑数据表密度，严格零 JS 注入。"
+        "en": "Calm neutral enterprise palette crafted for white-label delivery.",
+        "zh-CN": "商务冷灰配色，适合换标交付。"
       },
       "artifacts": {
         "fdbpkg": {
@@ -745,12 +745,12 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
         "mobile"
       ],
       "name": {
-        "en": "Tone UI Dark",
-        "zh-CN": "Tone UI 深色主题"
+        "en": "Dark Theme",
+        "zh-CN": "深色主题"
       },
       "description": {
-        "en": "Official low-glare dark workspace theme built on Tone UI --tone-* CSS tokens for extended operator and FDE sessions.",
-        "zh-CN": "基于 Tone UI --tone-* 语义令牌构建的官方低眩光深色工作台主题，适合长时程 FDE 交付与数据操作场景。"
+        "en": "Low-glare dark interface tuned for long working sessions.",
+        "zh-CN": "低眩光深色界面。"
       },
       "artifacts": {
         "fdbpkg": {
@@ -780,12 +780,12 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
         "mobile"
       ],
       "name": {
-        "en": "Tone UI Light (Official Default)",
-        "zh-CN": "Tone UI 浅色默认主题"
+        "en": "Light Theme",
+        "zh-CN": "浅色主题"
       },
       "description": {
-        "en": "Official high-contrast light theme built strictly on Tone UI --tone-* semantic CSS tokens with zero executable JavaScript.",
-        "zh-CN": "基于 Tone UI --tone-* 语义设计令牌构建的官方高对比浅色主题，纯声明式 JSON，零可执行脚本。"
+        "en": "Clean, high-contrast light interface tuned for everyday readability.",
+        "zh-CN": "高对比纯白默认界面。"
       },
       "artifacts": {
         "fdbpkg": {

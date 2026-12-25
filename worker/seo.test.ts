@@ -105,9 +105,9 @@ test("injects route-specific title, canonical URL, OG/Twitter tags, and Software
     },
     {
       path: "/extensions/ext-conn-feishu-docs",
-      expectedTitle: /飞书云文档与知识库连接器 \(Feishu Docs &amp; Wiki Connector\)/,
+      expectedTitle: /飞书文档 \(Feishu Docs\)/,
       expectedCanonical: "https://fdbase.com/extensions/ext-conn-feishu-docs",
-      expectedJsonLdName: "Feishu Docs & Wiki Connector",
+      expectedJsonLdName: "Feishu Docs",
     },
     {
       path: "/download",

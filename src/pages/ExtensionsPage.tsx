@@ -16,6 +16,8 @@ type SpeciesFilter = "all" | RegistrySpecies;
 
 const CONTAINER = "mx-auto w-full max-w-[1040px] px-5 sm:px-8";
 const REGISTRY_PR_URL = "https://github.com/fdbase/registry";
+const EXTENSION_STANDARD_URL =
+  "https://github.com/fdbase/fdbase/blob/main/docs/EXTENSION_STANDARD.md";
 
 function handleInternalLinkClick(
   e: React.MouseEvent<HTMLAnchorElement>,
@@ -135,20 +137,32 @@ export function ExtensionsPage({ locale, entries, onNavigate }: ExtensionsPagePr
 
   return (
     <div className={`${CONTAINER} pt-10 pb-20 sm:pt-14 sm:pb-24`}>
-      <header className="flex items-baseline justify-between gap-4">
+      <header className="flex flex-wrap items-baseline justify-between gap-4">
         <h1 className="text-[clamp(1.9rem,3.6vw,2.65rem)] leading-[1.15] font-semibold text-[var(--tone-ink)]">
           {isZh ? "应用商店" : "Store"}
         </h1>
 
-        <a
-          href={REGISTRY_PR_URL}
-          target="_blank"
-          rel="noreferrer"
-          className="tone-focus tone-link-transition tone-touch-target inline-flex shrink-0 items-center gap-1 rounded-[var(--tone-radius-sm)] text-[14px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
-        >
-          <span>{isZh ? "提交应用" : "Submit"}</span>
-          <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
-        </a>
+        <div className="flex items-center gap-5">
+          <a
+            href={EXTENSION_STANDARD_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="tone-focus tone-link-transition tone-touch-target inline-flex shrink-0 items-center gap-1 rounded-[var(--tone-radius-sm)] text-[14px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
+          >
+            <span>{isZh ? "开发规范" : "Build Guide"}</span>
+            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
+          </a>
+
+          <a
+            href={REGISTRY_PR_URL}
+            target="_blank"
+            rel="noreferrer"
+            className="tone-focus tone-link-transition tone-touch-target inline-flex shrink-0 items-center gap-1 rounded-[var(--tone-radius-sm)] text-[14px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
+          >
+            <span>{isZh ? "提交应用" : "Submit"}</span>
+            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
+          </a>
+        </div>
       </header>
 
       <section

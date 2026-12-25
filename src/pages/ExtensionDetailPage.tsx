@@ -8,6 +8,7 @@ import {
 } from "lucide-react";
 import { useMemo } from "react";
 import { ExtensionIcon } from "../components/ExtensionIcon";
+import { ExtensionReadme } from "../components/ExtensionReadme";
 import type { Locale } from "../content";
 import { getExtensionSummary, getExtensionTitle } from "../data/extensionCopy";
 import {
@@ -240,6 +241,8 @@ export function ExtensionDetailPage({
           </ToneButton>
         </div>
       </header>
+
+      <ExtensionReadme slug={entry.slug} locale={locale} />
 
       <section className="mt-10 max-w-[720px]">
         <dl className="divide-y divide-[var(--tone-border-subtle)] border-y border-[var(--tone-border-subtle)]">

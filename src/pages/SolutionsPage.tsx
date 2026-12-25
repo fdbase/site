@@ -4,6 +4,7 @@ import {
   ArrowUpRight,
   BookOpenCheck,
   BriefcaseBusiness,
+  Building2,
   CheckCircle2,
   ChevronRight,
   Globe2,
@@ -25,6 +26,7 @@ import { getExtensionSummary, getExtensionTitle } from "../data/extensionCopy";
 import {
   COMMERCIAL_SHOWROOMS,
   type CommercialFitoutShowroom,
+  type CommercialShowroomSlug,
 } from "../data/fitoutShowrooms";
 import {
   getEntryInstallCommand,
@@ -45,7 +47,7 @@ export interface SolutionsPageProps {
   onNavigate: (path: string) => void;
 }
 
-type SolutionSlug = "trade" | "law-firm" | "sales-crm" | "enterprise-kb";
+type SolutionSlug = "trade" | "law-firm" | "interior-renovation" | "sales-crm" | "enterprise-kb";
 type SwitcherValue = "overview" | SolutionSlug;
 
 const CONTAINER = "mx-auto w-full max-w-[1040px] px-5 sm:px-8";
@@ -406,6 +408,152 @@ const SOLUTIONS: readonly SolutionDefinition[] = [
     },
   },
   {
+    slug: "interior-renovation",
+    commercial: true,
+    profileName: "fitout-interior-renovation",
+    tabLabel: { zh: "3 号装修/工装", en: "Interior Fit-Out" },
+    eyebrow: { zh: "商业精装 03 · 装修/工装", en: "Commercial Fit-Out 03 · Renovation" },
+    title: {
+      zh: "全案装修与工装多工地管控、增项防扯皮商业精装样板房",
+      en: "Interior Design & Build Multi-Site Gantt & Margin Control Fit-Out",
+    },
+    subtitle: {
+      zh: "专为 20–300 人全案家装与商业工装企业打造：完整激活 ext-pm 多工地施工甘特，死守现场增项核价与业主免登录签认（未签不动工）、图纸 vs 预算查漏、主材工厂底价物理剥敏、单工地动态真实毛利与设计师离职一键交接。",
+      en: "Built for 20–300 staff turnkey interior and commercial fit-out contractors: activates ext-pm multi-site Gantt scheduling alongside signed change-order portals, blueprint-vs-BOQ omission checks, supplier cost masking, per-site true net profit, and atomic handovers.",
+    },
+    cardSummary: {
+      zh: "内置 6 张强类型装企表、ext-pm 多工地甘特、4 个受控审批动作与 4 角色底价隔离，80% 装企骨架 + 20% L5 换皮 1–2 周私有化交付。",
+      en: "6 strongly-typed renovation tables, ext-pm multi-site Gantt, 4 governed actions, and 4-role cost isolation—80% universal backbone + 20% L5 overlay deployed privately in 1–2 weeks.",
+    },
+    audience: {
+      zh: "全案/工装公司老板 · 工程总监 · 预算采购与企业 IT",
+      en: "Contractor CEOs · Engineering Directors · Procurement & IT",
+    },
+    metrics: [
+      {
+        value: { zh: "未签不动工", en: "Signed first" },
+        label: { zh: "业主免登录增项电子签认存证", en: "Passwordless owner e-sign proof" },
+      },
+      {
+        value: { zh: "0 泄露", en: "0 leaks" },
+        label: { zh: "主材工厂底价与单工地净利剥敏", en: "Supplier cost & site margin PSP" },
+      },
+      {
+        value: { zh: "≥3 天红灯", en: "3-day alert" },
+        label: { zh: "ext-pm 多工地甘特与主材齐套预警", en: "Multi-site Gantt & material SLA" },
+      },
+    ],
+    painTitle: {
+      zh: "现场增项口头扯皮、图纸预算漏算、主材底价外泄与完工倒亏",
+      en: "Verbal change-order disputes, BOQ omissions, leaked supplier costs, and post-handover losses",
+    },
+    painSummary: {
+      zh: "决定装企能不能赚到钱的从来不是多买几条广告线索，而是多工地并发交付时管得住增项、漏项、工期窝工与单工地真实毛利。",
+      en: "Contractor profitability rarely hinges on ad volume—it depends on governing change orders, BOQ accuracy, multi-site trade schedules, and true site margins.",
+    },
+    painPoints: [
+      {
+        zh: "业主现场口头改拆飘窗或加无主灯，工长干完结账扯皮赖账；增项核价与主材采购缺少毛利红线审批，做一单亏一单。",
+        en: "Owners request verbal site changes and dispute final bills; ungoverned change orders and material swaps quietly erode margin.",
+      },
+      {
+        zh: "施工图纸清点表与对客预算单人工核对极易漏算强弱电点位或定制柜面积；主材工厂底价表在群里流转，设计师一走就带走客户飞单。",
+        en: "Manual blueprint-vs-budget checks miss electrical points or millwork sqm, while shared supplier price sheets invite poaching when designers leave.",
+      },
+      {
+        zh: "几十个在施工地同时推进水电、泥木、油漆、安装，主材延期导致工长窝工赔违约金；直到竣工 3 个月对完账才发现工地倒亏。",
+        en: "Dozens of concurrent sites clash over delayed materials and idle crews, and true site losses only appear months after handover.",
+      },
+    ],
+    failureCase: {
+      zh: "实机防线验证：城西翡翠城业主口头提出拆飘窗加无主灯增项 ¥26,800（CO-2026-018）。城西设计师赵凯在列表与 AI 中彻底看不到主材工厂底价、工地真实净利及滨江/工装工地；增项 ≥ ¥20,000 自动挂起经周总核价批复，推免登录页给业主陈女士签字落盘 SHA-256 指纹，图纸核验同步揪出漏算 26 个强弱电点位与 8.5 ㎡ 定制柜。",
+      en: "Live guardrail proof: when a Feicuicheng homeowner requests a CNY 26,800 change order (CO-2026-018), West designer Zhao Kai sees zero factory base costs or other-region sites; the >=CNY 20K request pauses for CEO margin sign-off before issuing a passwordless owner e-sign portal with SHA-256 proof, while BOQ audit catches 26 missing electrical points and 8.5 sqm millwork.",
+    },
+    ontologySummary: {
+      zh: "以 6 张不可变 fld_* 装企核心表 + 2 类 VFS 施工图纸与套打确认书构建装企多工地本体，深度融合 ext-pm 施工甘特与 6 款官方旗舰插件，4 个高危动作全经安全微核受控放行。",
+      en: "Six immutable fld_* contractor tables and two VFS drawing/template assets form a governed multi-site ontology pairing ext-pm Gantt scheduling with 6 flagship plugins and 4 Kinetic Actions.",
+    },
+    ontologyNodes: [
+      {
+        name: { zh: "量房线索与片区工地", en: "Leads & Regional Sites" },
+        detail: {
+          zh: "WEST / BINJIANG / COMM 三区 OSP · 客户电话与工地净利剥敏",
+          en: "3-region OSP · Masked client phones & site net margins",
+        },
+      },
+      {
+        name: { zh: "预算清单与主材底价", en: "BOQ & Supplier Floor Cost" },
+        detail: {
+          zh: "图纸 vs 预算查漏标红 · 工厂采购底价 PSP 物理屏蔽",
+          en: "BOQ omission flags · Confidential factory unit costs",
+        },
+      },
+      {
+        name: { zh: "增项签认与施工甘特", en: "Change Orders & Gantt" },
+        detail: {
+          zh: "≥¥2 万 HITL 核价 · 业主免登录签认 · ext-pm 3 天延期红灯",
+          en: ">=20K HITL · Passwordless e-sign · ext-pm 3-day alerts",
+        },
+      },
+      {
+        name: { zh: "工程款回款与单工地毛利", en: "30/30/30/10 AR & Margin" },
+        detail: {
+          zh: "业主收款/工长主材结算联动 · 60 秒单工地动态净利穿透",
+          en: "Owner AR & foreman AP · 60s per-site net profit cockpit",
+        },
+      },
+    ],
+    guardrails: [
+      {
+        mode: "mask",
+        trigger: {
+          zh: "设计师经表格或 AI 对话查询主材工厂底价、工地净利或跨片区工地",
+          en: "Designer queries factory base cost, site margin, or other regions",
+        },
+        policy: {
+          zh: "OSP 按 WEST_RES / BINJIANG_RES / COMM 三大片区行级隔离工地与图纸原件，PSP 物理剥离工厂主材底价、单工地真实成本/净毛利及非己方客户电话。",
+          en: "OSP isolates sites and VFS blueprints by region while PSP physically strips factory supplier costs, true site margins, and colleagues' client phones.",
+        },
+      },
+      {
+        mode: "hitl",
+        trigger: {
+          zh: "增项 ≥¥20,000、减项 >10%、毛利 <22%、采购超预算/换商或离职交接",
+          en: "CO >=CNY 20K, >10% deduction, <22% margin, over-budget PO, handover",
+        },
+        policy: {
+          zh: "所有高危核价、超预算主材采购、附带阶段验收的业主门户发布与设计师离职原子交接确定性暂停，经工程总监或老板审批后写入不可篡改审计账本。",
+          en: "Deterministically pauses high-risk change orders, over-budget or switched-supplier POs, stage acceptance portals, and handovers for director/CEO sign-off.",
+        },
+      },
+      {
+        mode: "acl",
+        trigger: {
+          zh: "业主手机免登录增项与水电/泥木阶段验收电子签认（External Portal）",
+          en: "Passwordless homeowner change-order & inspection portal",
+        },
+        policy: {
+          zh: "生成 7 天限时 HMAC-SHA256 链接与 SHA-256 防篡改指纹，严格按白名单仅展示己方工地增项明细与总价，彻底屏蔽主材底价、工长结算与内部备注。",
+          en: "Issues 7-day HMAC links with SHA-256 proof exposing strictly allowlisted homeowner items—zero exposure of supplier base prices or foreman payouts.",
+        },
+      },
+    ],
+    extensionSlugs: [
+      "ext-pm",
+      "ext-ambient-capture",
+      "ext-matrix-extractor",
+      "ext-external-portal",
+      "ext-atomic-handover",
+      "ext-ceo-cockpit",
+      "ext-office-tools",
+      "channel-wechat-clawbot",
+    ],
+    installNote: {
+      zh: "FDBase 底座与基础插件开源免费自托管；本 3 号全案装修与工装商业精装包以组织 Ed25519 签名 .fdbpkg 形式向付费装企与授权 FDE 交付。",
+      en: "FDBase core and base plugins are open-source; this commercial Interior Renovation Fit-Out is delivered as an Ed25519-signed .fdbpkg bundle under commercial license.",
+    },
+  },
+  {
     slug: "sales-crm",
     commercial: false,
     profileName: "sales-crm",
@@ -695,9 +843,11 @@ const SOLUTIONS: readonly SolutionDefinition[] = [
 function normalizeSolutionSlug(value?: string): SolutionSlug | null {
   if (!value) return null;
   if (value === "foreign-trade") return "trade";
+  if (value === "renovation") return "interior-renovation";
   if (
     value === "trade" ||
     value === "law-firm" ||
+    value === "interior-renovation" ||
     value === "sales-crm" ||
     value === "enterprise-kb"
   ) {
@@ -775,6 +925,8 @@ function SolutionIcon({ slug }: { slug: SolutionSlug }) {
       return <Globe2 className={cls} strokeWidth={1.6} />;
     case "law-firm":
       return <Scale className={cls} strokeWidth={1.6} />;
+    case "interior-renovation":
+      return <Building2 className={cls} strokeWidth={1.6} />;
     case "sales-crm":
       return <BriefcaseBusiness className={cls} strokeWidth={1.6} />;
     case "enterprise-kb":
@@ -912,7 +1064,10 @@ export function SolutionsPage({
   }
 
   const activeShowroom: CommercialFitoutShowroom | null =
-    activeSolution && (activeSolution.slug === "trade" || activeSolution.slug === "law-firm")
+    activeSolution &&
+    (activeSolution.slug === "trade" ||
+      activeSolution.slug === "law-firm" ||
+      activeSolution.slug === "interior-renovation")
       ? COMMERCIAL_SHOWROOMS[activeSolution.slug]
       : null;
 
@@ -1046,9 +1201,9 @@ export function SolutionsPage({
               </a>
             </div>
 
-            <div className="mt-6 grid gap-6 lg:grid-cols-2">
+            <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {commercialSolutions.map((sol) => {
-                const showroom = COMMERCIAL_SHOWROOMS[sol.slug as "trade" | "law-firm"];
+                const showroom = COMMERCIAL_SHOWROOMS[sol.slug as CommercialShowroomSlug];
                 const path = `/solutions/${sol.slug}`;
                 return (
                   <article
@@ -1071,19 +1226,19 @@ export function SolutionsPage({
                       />
                     </a>
 
-                    <div className="flex flex-1 flex-col justify-between p-6">
+                    <div className="flex flex-1 flex-col justify-between p-5">
                       <div>
                         <div className="flex flex-wrap items-center justify-between gap-2">
-                          <span className="inline-flex items-center gap-1.5 rounded-[var(--tone-radius-sm)] border border-[var(--tone-border)] bg-[var(--tone-bg-subtle)] px-2 py-0.5 font-mono text-[12px] font-medium text-[var(--tone-ink)]">
+                          <span className="inline-flex items-center gap-1.5 rounded-[var(--tone-radius-sm)] border border-[var(--tone-border)] bg-[var(--tone-bg-subtle)] px-2 py-0.5 font-mono text-[11.5px] font-medium text-[var(--tone-ink)]">
                             <Lock className="h-3 w-3" strokeWidth={1.8} />
                             <span>{pick(showroom.badge)}</span>
                           </span>
-                          <span className="tone-tabular font-mono text-[12px] text-[var(--tone-ink-muted)]">
-                            {isZh ? "6 张实机画面" : "6 live screens"}
+                          <span className="tone-tabular font-mono text-[11.5px] text-[var(--tone-ink-muted)]">
+                            {isZh ? "6 张实机" : "6 screens"}
                           </span>
                         </div>
 
-                        <h3 className="mt-3.5 text-[18.5px] leading-[1.32] font-semibold text-[var(--tone-ink)]">
+                        <h3 className="mt-3 text-[17px] leading-[1.34] font-semibold text-[var(--tone-ink)]">
                           <a
                             href={path}
                             onClick={(e) => handleInternalLinkClick(e, path, onNavigate)}
@@ -1093,19 +1248,19 @@ export function SolutionsPage({
                           </a>
                         </h3>
 
-                        <p className="mt-2 text-[14px] leading-[1.68] text-[var(--tone-ink-secondary)]">
+                        <p className="mt-2 text-[13.5px] leading-[1.64] text-[var(--tone-ink-secondary)]">
                           {pick(sol.cardSummary)}
                         </p>
 
                         {/* 5 Core Pain-Point Tags */}
                         <ul
                           aria-label={isZh ? "核心痛点与防线" : "Key capabilities"}
-                          className="mt-4 flex flex-wrap gap-1.5"
+                          className="mt-3.5 flex flex-wrap gap-1.5"
                         >
                           {showroom.painTags.map((tag) => (
                             <li
                               key={tag.en}
-                              className="rounded-[var(--tone-radius-sm)] border border-[var(--tone-border-subtle)] bg-[var(--tone-bg-subtle)] px-2.5 py-1 text-[12px] font-medium text-[var(--tone-ink-secondary)]"
+                              className="rounded-[var(--tone-radius-sm)] border border-[var(--tone-border-subtle)] bg-[var(--tone-bg-subtle)] px-2 py-0.5 text-[11.5px] font-medium text-[var(--tone-ink-secondary)]"
                             >
                               {pick(tag)}
                             </li>
@@ -1113,9 +1268,9 @@ export function SolutionsPage({
                         </ul>
                       </div>
 
-                      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--tone-border-subtle)] pt-4">
-                        <span className="text-[12.5px] text-[var(--tone-ink-muted)]">
-                          {isZh ? "1–2 周机房落地 · L5 永不覆盖" : "1–2 wk rollout · L5 safe"}
+                      <div className="mt-5 flex flex-wrap items-center justify-between gap-2 border-t border-[var(--tone-border-subtle)] pt-4">
+                        <span className="text-[12px] text-[var(--tone-ink-muted)]">
+                          {isZh ? "1–2 周落地 · L5 永不覆盖" : "1–2 wk · L5 safe"}
                         </span>
                         <ToneButton
                           variant="primary"
@@ -1127,7 +1282,7 @@ export function SolutionsPage({
                             />
                           }
                         >
-                          <span>{isZh ? "查看 6 张实机截图与方案" : "Inspect 6 Live Screens"}</span>
+                          <span>{isZh ? "查看实机方案" : "Inspect 6 Screens"}</span>
                           <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.7} />
                         </ToneButton>
                       </div>
@@ -1945,7 +2100,7 @@ function SolutionDetailView({
           </a>
         </div>
 
-        <div className="mt-4 grid gap-4 md:grid-cols-3">
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {otherSolutions.map((item) => {
             const itemPath = `/solutions/${item.slug}`;
             return (

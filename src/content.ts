@@ -28,7 +28,7 @@ export interface DeployTab {
 }
 
 export interface SolutionBridgeCard {
-  slug: "trade" | "law-firm" | "sales-crm" | "enterprise-kb";
+  slug: "trade" | "law-firm" | "interior-renovation" | "sales-crm" | "enterprise-kb";
   href: string;
   tag: string;
   title: string;
@@ -42,7 +42,10 @@ export interface SiteCopy {
     home: string;
     extensions: string;
     solutions: string;
-    solutionSlugs: Record<"trade" | "law-firm" | "sales-crm" | "enterprise-kb", string>;
+    solutionSlugs: Record<
+      "trade" | "law-firm" | "interior-renovation" | "sales-crm" | "enterprise-kb",
+      string
+    >;
     playground: string;
     compare: string;
     compareSlugs: Record<"foundry" | "workflow" | "im", string>;
@@ -180,6 +183,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       solutionSlugs: {
         trade: "B2B 外贸中后端经营与防飞单商业精装 — FDBase 行业样板房",
         "law-firm": "律所零信任智能办案与防串权商业精装 — FDBase 行业样板房",
+        "interior-renovation": "全案装修与工装多工地管控商业精装 — FDBase 行业样板房",
         "sales-crm": "全渠道 B2B 销售与 AI 售前 CRM — FDBase 行业样板",
         "enterprise-kb": "零泄密企业私有知识库与会议沉淀 — FDBase 行业样板",
       },
@@ -268,12 +272,12 @@ export const COPY: Record<Locale, SiteCopy> = {
           cta: "查看 6 张实机截图",
         },
         {
-          slug: "enterprise-kb",
-          href: "/solutions/enterprise-kb",
-          tag: "开源起步 · 零泄密知识库",
-          title: "零泄密企业私有知识库与会议沉淀",
-          detail: "同步飞书文档、Notion 与 Confluence 权限，公共群防越权检索，会议双轨本地转写。",
-          cta: "查看起步蓝图",
+          slug: "interior-renovation",
+          href: "/solutions/interior-renovation",
+          tag: "商业精装 03 · 装修/工装",
+          title: "全案装修与工装多工地管控样板房",
+          detail: "现场增项免登录签认、主材工厂底价剥敏、多工地施工甘特防窝工与单工地动态真实毛利穿透。",
+          cta: "查看 6 张实机截图",
         },
       ],
       playgroundBadge: "免登录 · 30 秒体验",
@@ -420,6 +424,7 @@ make dev-server`,
       solutionSlugs: {
         trade: "B2B Foreign Trade Operations & Anti-Leakage Fit-Out — FDBase",
         "law-firm": "Zero-Trust Law Firm Legal Operations Fit-Out — FDBase",
+        "interior-renovation": "Interior Design & Build Multi-Site Operations Fit-Out — FDBase",
         "sales-crm": "Omnichannel B2B Sales & AI Pre-Sales CRM — FDBase Solutions",
         "enterprise-kb": "Zero-Leak Enterprise Knowledge Base & Meetings — FDBase Solutions",
       },
@@ -508,12 +513,12 @@ make dev-server`,
           cta: "Inspect 6 live screens",
         },
         {
-          slug: "enterprise-kb",
-          href: "/solutions/enterprise-kb",
-          tag: "Starter · Zero-Leak KB",
-          title: "Zero-Leak Enterprise KB",
-          detail: "Mirror Feishu, Notion, and Confluence ACLs with public-channel RAG guards and meeting capture.",
-          cta: "Inspect blueprint",
+          slug: "interior-renovation",
+          href: "/solutions/interior-renovation",
+          tag: "Commercial Fit-Out 03 · Renovation",
+          title: "Interior Design & Build Ops",
+          detail: "Signed change-order portals, factory supplier cost masking, multi-site Gantt alerts, and per-site net profit.",
+          cta: "Inspect 6 live screens",
         },
       ],
       playgroundBadge: "Zero-Login · 30s",

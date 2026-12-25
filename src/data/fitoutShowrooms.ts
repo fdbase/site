@@ -27,8 +27,10 @@ export interface FitoutOverlayVariant {
   leadTime: BilingualCopy;
 }
 
+export type CommercialShowroomSlug = "trade" | "law-firm" | "interior-renovation";
+
 export interface CommercialFitoutShowroom {
-  slug: "trade" | "law-firm";
+  slug: CommercialShowroomSlug;
   badge: BilingualCopy;
   heroCoverSrc: string;
   demoCompany: BilingualCopy;
@@ -45,7 +47,7 @@ export interface CommercialFitoutShowroom {
   quoteMailSubject: BilingualCopy;
 }
 
-export const COMMERCIAL_SHOWROOMS: Readonly<Record<"trade" | "law-firm", CommercialFitoutShowroom>> = {
+export const COMMERCIAL_SHOWROOMS: Readonly<Record<CommercialShowroomSlug, CommercialFitoutShowroom>> = {
   trade: {
     slug: "trade",
     badge: {
@@ -463,6 +465,216 @@ export const COMMERCIAL_SHOWROOMS: Readonly<Record<"trade" | "law-firm", Commerc
     quoteMailSubject: {
       zh: "咨询商业授权与报价：FDBase 2 号律所精装包 (.fdbpkg)",
       en: "Commercial Licensing Inquiry: FDBase Law Firm Fit-Out (.fdbpkg)",
+    },
+  },
+
+  "interior-renovation": {
+    slug: "interior-renovation",
+    badge: {
+      zh: "商业精装样板房 03 · 签名 .fdbpkg",
+      en: "Commercial Fit-Out 03 · Signed .fdbpkg",
+    },
+    heroCoverSrc: "/screenshots/fitouts/interior-renovation/06-reno-ceo-cockpit.webp",
+    demoCompany: {
+      zh: "实机示范环境：杭州筑境空间装饰工程有限公司（虚构 65 人全案整装 & 工装 · WEST_RES / BINJIANG_RES / COMM 三片区隔离）",
+      en: "Live showcase dataset: Hangzhou Zhujing Space Interior Design & Build Co., Ltd. (fictional 65-staff firm · 3 regional walls)",
+    },
+    positioningLead: {
+      zh: "不是获客投流软件，也不是 3D 渲染工具——面向 20–300 人全案家装与商业工装企业的多工地管控商业精装样板房，把现场增项核价与业主免登录签认（未签不动工）、图纸 vs 预算查漏与主材底价剥敏、多工地施工甘特、单工地动态真实毛利与设计师离职交接全闭环锁死在自有服务器。",
+      en: "Not a lead-gen ad tool or 3D renderer—an on-premise multi-site operations Fit-Out for 20–300 staff residential turnkey and commercial fit-out contractors, enforcing signed change orders before work starts, blueprint-vs-BOQ omission checks, factory cost masking, multi-site Gantt scheduling, per-site true net profit, and atomic designer handovers.",
+    },
+    notList: [
+      { zh: "不做短视频投流或 3D 渲染，专攻多工地交付、主材毛利与防扯皮", en: "Focused strictly on multi-site execution, material margin, and dispute prevention" },
+      { zh: "不把主材工厂底价与客户资料传上公有云，100% 装企自有服务器私有化", en: "Factory supplier floor costs & owner records stay 100% on your own server" },
+    ],
+    painTags: [
+      { zh: "现场增项免登录签认", en: "Signed change orders" },
+      { zh: "主材工厂底价剥敏", en: "Supplier cost masking" },
+      { zh: "多工地施工甘特防窝工", en: "Multi-site Gantt" },
+      { zh: "图纸 vs 预算防漏项", en: "BOQ omission audit" },
+      { zh: "单工地真实毛利穿透", en: "Per-site net margin" },
+    ],
+    screenshots: [
+      {
+        id: "reno-projects-gantt",
+        src: "/screenshots/fitouts/interior-renovation/01-reno-projects-gantt.webp",
+        shortLabel: { zh: "多工地甘特排期", en: "Multi-Site Gantt" },
+        roleLabel: { zh: "老板全量视角 · zhouzong", en: "CEO Full View · zhouzong" },
+        title: {
+          zh: "多工地施工节点与甘特排期（18 个在施工地 · 延期与缺料红灯预警）",
+          en: "Multi-Site Construction Milestones & Gantt Schedule (18 Active Sites)",
+        },
+        caption: {
+          zh: "ext-pm 与多维表同源联动城西/滨江/商业工装三大片区水电、泥木、油漆、安装全工序，延期 ≥ 3 天或主材未齐套自动标红升级防窝工。",
+          en: "Synchronizes ext-pm Gantt schedules with material readiness across West, Binjiang, and Commercial sites—auto-escalating 3+ day delays in red.",
+        },
+        plugins: ["ext-pm", "ext-ambient-capture"],
+      },
+      {
+        id: "reno-osp-psp",
+        src: "/screenshots/fitouts/interior-renovation/02-reno-osp-psp-isolation.webp",
+        shortLabel: { zh: "片区隔离与底价剥敏", en: "OSP/PSP Isolation" },
+        roleLabel: { zh: "城西设计师视角 · zhaokai", en: "West Designer · zhaokai" },
+        title: {
+          zh: "片区工地物理隔离（OSP）+ 主材工厂底价与工地真实净利剥敏（PSP）",
+          en: "Regional Site Isolation (OSP) + Supplier Cost & Margin Masking (PSP)",
+        },
+        caption: {
+          zh: "切换至城西家装设计师赵凯后，台账实时收敛至 WEST_RES 6 个本片区工地；滨江/商业工装项目、工厂主材底价及单工地真实成本毛利彻底不可见。",
+          en: "Switching to West Residential designer Zhao Kai narrows views strictly to 6 WEST_RES sites while physically stripping factory base costs and net site margins.",
+        },
+        plugins: ["ext-pm"],
+      },
+      {
+        id: "reno-change-order-hitl",
+        src: "/screenshots/fitouts/interior-renovation/03-reno-change-order-hitl.webp",
+        shortLabel: { zh: "增项与采购 HITL", en: "Change-Order HITL" },
+        roleLabel: { zh: "老板审批台 · zhouzong", en: "Executive Queue · zhouzong" },
+        title: {
+          zh: "≥¥20,000 现场增项核价、超预算主材采购与离职交接 L1 审批工作台",
+          en: "L1 HITL Approval Gate for >=CNY 20K Change Orders, Procurement & Handovers",
+        },
+        caption: {
+          zh: "城西翡翠城 ¥26,800 增项单 CO-2026-018、爱格高定柜 ¥57,120 超预算采购与赵凯离职原子交接全部确定性挂起，周总先核毛利底线再批复放行。",
+          en: "Change order CO-2026-018 (CNY 26,800), over-budget Egger cabinetry PO (CNY 57,120), and designer departure handover pause for executive margin & risk sign-off.",
+        },
+        plugins: ["ext-atomic-handover", "channel-wechat-clawbot"],
+      },
+      {
+        id: "reno-kb-blueprints",
+        src: "/screenshots/fitouts/interior-renovation/04-reno-kb-blueprints.webp",
+        shortLabel: { zh: "装企活知识馆与图纸", en: "Craft KB & Blueprints" },
+        roleLabel: { zh: "图纸与工艺中枢", en: "Blueprints & Craft KB" },
+        title: {
+          zh: "3 本白盒施工工艺/防漏项活手册 + 8 份图纸/报价/消防规范原件",
+          en: "3 Living Craft & BOQ Handbooks + 8 Seeded Drawings, Budgets & Fire Specs",
+        },
+        caption: {
+          zh: "主材商合并单元格脏报价 Excel 一键入库即洗；图纸清单 vs 对客预算并发核对 10 秒揪出漏算 26 个强弱电点位与 8.5 ㎡ 定制柜，防施工倒贴钱。",
+          en: "Cleans messy supplier spreadsheets on ingest and audits drawings vs quotes in parallel—catching 26 missing electrical points and 8.5 sqm millwork omissions in seconds.",
+        },
+        plugins: ["ext-matrix-extractor", "ext-office-tools"],
+      },
+      {
+        id: "reno-owner-portal",
+        src: "/screenshots/fitouts/interior-renovation/05-reno-owner-portal.webp",
+        shortLabel: { zh: "业主免登录签认", en: "Owner E-Sign Portal" },
+        roleLabel: { zh: "无痕免登录 · 业主陈女士", en: "Passwordless · Homeowner" },
+        title: {
+          zh: "业主手机 7 天限时免登录增项与水电阶段验收电子签认页",
+          en: "7-Day Passwordless Homeowner Change-Order & Inspection E-Sign Portal",
+        },
+        caption: {
+          zh: "业主零注册核对 CO-2026-018 拆飘窗与无主灯 3 行明细及 ¥26,800 总价并电子签认（带 SHA-256 防篡改指纹），白名单彻底屏蔽主材底价与内部备注。",
+          en: "Homeowners verify itemized scope and CNY 26,800 total with SHA-256 tamper-evident proof without registering—factory base costs and internal notes never appear.",
+        },
+        plugins: ["ext-external-portal"],
+      },
+      {
+        id: "reno-ceo-cockpit",
+        src: "/screenshots/fitouts/interior-renovation/06-reno-ceo-cockpit.webp",
+        shortLabel: { zh: "单工地真实毛利驾驶舱", en: "Per-Site CEO Cockpit" },
+        roleLabel: { zh: "老板晨报 · zhouzong", en: "Executive Brief · zhouzong" },
+        title: {
+          zh: "60 秒穿透 18 个在施工地动态真实净毛利与 30/30/30/10 工程款逾期",
+          en: "60-Second Per-Site True Net Margin & 30/30/30/10 Receivables Cockpit",
+        },
+        caption: {
+          zh: "18 工地净收入 ¥1,712.14 万、真实净毛利 ¥494.09 万（28.86%）、逾期应收 ¥127.8 万与 3 项延期告警同屏穿透，终结竣工才算账的盲区。",
+          en: "Surfaces CNY 17.12M revenue, CNY 4.94M true net profit (28.86%), CNY 1.278M overdue milestones, and 3 delayed sites in real time.",
+        },
+        plugins: ["ext-ceo-cockpit"],
+      },
+    ],
+    roles: [
+      {
+        persona: { zh: "城西家装设计师 · 赵凯", en: "West Designer · Zhao Kai" },
+        attrs: "role: member · regions: [WEST_RES]",
+        visible: {
+          zh: "仅 WEST_RES 本片区工地与对客报价、自有客户电话、施工甘特与白盒工艺手册",
+          en: "WEST_RES sites, client quotes, own client phone, schedules, and craft handbooks only",
+        },
+        blocked: {
+          zh: "主材工厂底价、单工地真实成本与净毛利、增项内部成本、同事客户电话与滨江/工装全部工地",
+          en: "Factory supplier base costs, site true costs/margins, colleague client phones, and all BINJIANG_RES/COMM sites",
+        },
+      },
+      {
+        persona: { zh: "工程总监 · 吴工", en: "Engineering Director · Wu Gong" },
+        attrs: "role: engineering_director · regions: [WEST_RES, BINJIANG_RES, COMM]",
+        visible: {
+          zh: "全三大片区施工甘特、延期红灯升级、增项内部核价与采购变更初审",
+          en: "Firm-wide 3-region Gantt schedules, delay escalations, change-order & PO review",
+        },
+        blocked: {
+          zh: "单工地真实总成本与公司净毛利总账、主材工厂采购底价、设计师离职原子交接终审权",
+          en: "Firm-wide site net profit ledger, factory floor purchase prices, and final handover approval",
+        },
+      },
+      {
+        persona: { zh: "总经理 / 老板 · 周总", en: "CEO / Owner · Boss Zhou" },
+        attrs: "role: owner / admin · regions: [WEST_RES, BINJIANG_RES, COMM]",
+        visible: {
+          zh: "全量 6 表与全部主材底价/单工地真实净毛利、L1 审批终审、单工地驾驶舱与离职一键交接",
+          en: "All 6 tables, unmasked supplier costs & per-site margins, executive cockpit, and final HITL approvals",
+        },
+        blocked: {
+          zh: "无数据限制；全部高危增项、超预算采购与离职交接强制写入不可篡改审计账本",
+          en: "Unrestricted; every privileged change order, PO exception, and handover is immutably audited",
+        },
+      },
+      {
+        persona: { zh: "业主 · 陈女士（免登录）", en: "Homeowner · Ms. Chen" },
+        attrs: "HMAC-SHA256 7-Day Portal Token",
+        visible: {
+          zh: "仅己方工地 CO-2026-018 增项明细、水电/泥木阶段验收单与电子签认存证",
+          en: "Own site change-order line items, stage acceptance checklist, and SHA-256 e-sign receipt",
+        },
+        blocked: {
+          zh: "彻底隔离所有内部表、主材商采购底价、工长结算价与其他业主工地信息",
+          en: "Zero access to internal tables, factory supplier costs, foreman payouts, or other sites",
+        },
+      },
+    ],
+    overlaySummary: {
+      zh: "80% 为全案家装与商业工装通用骨架（6 表 + ext-pm 多工地甘特 + 4 受控动作 + OSP/PSP），餐饮连锁门店、医疗洁净室、办公精装等 20% 专有验收字段与合规红线经 L5 Tenant Overlay 1–2 天换皮，后续商业版本升级永不覆盖。",
+      en: "80% is a universal residential & commercial fit-out backbone (6 tables, ext-pm multi-site Gantt, 4 governed actions, OSP/PSP). The remaining 20% vertical compliance rules live in L5 Tenant Overlay—tailored in 1–2 days and preserved across every upgrade.",
+    },
+    overlayVariants: [
+      {
+        industry: { zh: "餐饮连锁门店", en: "Restaurant Chains" },
+        fields: { zh: "门店编码 · 隔油池/排烟规格 · 燃气验收状态 · 强制开业红线日", en: "Store code · Grease trap/exhaust · Gas permit · Opening date" },
+        rules: { zh: "排烟环保不达标阻断竣工；单店超预算 ≥8% 强触发总部审批", en: "Exhaust/gas compliance gate; >=8% store budget variance HITL" },
+        leadTime: { zh: "1–1.5 人天", en: "1–1.5 days" },
+      },
+      {
+        industry: { zh: "医疗洁净室 / 诊所", en: "Medical Cleanrooms" },
+        fields: { zh: "百级/万级洁净度 · 空调正负压差 · 铅防护验收 · 第三方检测 URI", en: "ISO cleanroom class · HVAC pressure · Shielding · Lab cert URI" },
+        rules: { zh: "洁净度/防辐射第三方报告缺失禁止进竣工结算；质保延长至 8 年", en: "Blocks closeout without lab report; extends hidden-works warranty to 8 yrs" },
+        leadTime: { zh: "1.5–2 人天", en: "1.5–2 days" },
+      },
+      {
+        industry: { zh: "写字楼办公精装", en: "Commercial Offices" },
+        fields: { zh: "写字楼物业 · 消防备案号 · 夜间静音施工窗 · LEED 环保等级", en: "Property mgmt · Fire permit no. · Quiet hours · LEED grade" },
+        rules: { zh: "强制 A 级不燃吊顶 + 22:00 夜间停噪；消防未备案禁止通电交付", en: "Class-A ceiling + 22:00 quiet cutoff; fire permit required before handover" },
+        leadTime: { zh: "1–1.5 人天", en: "1–1.5 days" },
+      },
+    ],
+    deliveryCycle: {
+      zh: "1–2 周原厂 FDE 装企私有化交付（含脏报价底价表入库即洗、在施工地甘特迁移与 4 角色红队评测）",
+      en: "1–2 week FDE on-premise contractor rollout (dirty supplier-quote ingest, active Gantt migration, and 4-role red-team eval)",
+    },
+    hardwareSpec: {
+      zh: "2 vCPU / 4 GiB RAM 起步即可稳定支撑 20–300 人装企并发，支持纯内网气隙验签部署",
+      en: "Starts on 2 vCPU / 4 GiB RAM for 20–300 staff contractors; supports air-gapped signed deployment",
+    },
+    demoMailSubject: {
+      zh: "预约 1 对 1 演示：FDBase 3 号全案装修与工装商业精装样板房",
+      en: "Book 1-on-1 Demo: FDBase Interior Design & Build Commercial Fit-Out",
+    },
+    quoteMailSubject: {
+      zh: "咨询商业授权与报价：FDBase 3 号装企精装包 (.fdbpkg)",
+      en: "Commercial Licensing Inquiry: FDBase Interior Renovation Fit-Out (.fdbpkg)",
     },
   },
 };

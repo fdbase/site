@@ -50,7 +50,12 @@ export function parseRoute(rawPathname: string): SiteRoute {
     const rest = pathname.slice("/solutions/".length);
     if (rest && !rest.includes("/")) {
       const decoded = decodeSlugSegment(rest);
-      const canonicalSlug = decoded === "foreign-trade" ? "trade" : decoded;
+      const canonicalSlug =
+        decoded === "foreign-trade"
+          ? "trade"
+          : decoded === "renovation"
+            ? "interior-renovation"
+            : decoded;
       return { name: "solutions", slug: canonicalSlug };
     }
   }

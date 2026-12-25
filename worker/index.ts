@@ -172,15 +172,15 @@ const SOLUTIONS_OVERVIEW_SEO: StaticRouteSeoConfig = {
   canonicalPath: "/solutions",
   title: "行业样板与解决方案 — FDBase",
   description:
-    "FDBase 商业行业精装样板房（1 号外贸中后端防飞单、2 号零信任律所办案，12 张 1440×900 实机界面可验）与开源起步蓝图（全渠道 B2B CRM、零泄密私有知识库）。",
+    "FDBase 商业行业精装样板房（1 号外贸中后端防飞单、2 号零信任律所办案、3 号全案装修与工装多工地管控，18 张 1440×900 实机界面可验）与开源起步蓝图（全渠道 B2B CRM、零泄密私有知识库）。",
   twitterTitle: "FDBase Industry Solutions — Commercial Fit-Out Showrooms & Starters",
   twitterDescription:
-    "Inspect live commercial Fit-Out showrooms for B2B Foreign Trade and Zero-Trust Law Firms (signed .fdbpkg) alongside open-source starter blueprints.",
+    "Inspect live commercial Fit-Out showrooms for B2B Foreign Trade, Zero-Trust Law Firms, and Interior Design & Build (signed .fdbpkg) alongside open-source starter blueprints.",
   jsonLd: {
     "@type": "CollectionPage",
     name: "FDBase Industry Solutions",
     description:
-      "Commercial vertical Fit-Out showrooms (B2B Foreign Trade, Zero-Trust Law Firm) and open-source starter blueprints built on FDBase.",
+      "Commercial vertical Fit-Out showrooms (B2B Foreign Trade, Zero-Trust Law Firm, Interior Design & Build) and open-source starter blueprints built on FDBase.",
     hasPart: [
       {
         "@type": "SoftwareApplication",
@@ -191,6 +191,11 @@ const SOLUTIONS_OVERVIEW_SEO: StaticRouteSeoConfig = {
         "@type": "SoftwareApplication",
         name: "Zero-Trust Law Firm Matter Governance & DD Audit Fit-Out",
         url: `${SITE_ORIGIN}/solutions/law-firm`,
+      },
+      {
+        "@type": "SoftwareApplication",
+        name: "Interior Design & Build Multi-Site Gantt & Margin Control Fit-Out",
+        url: `${SITE_ORIGIN}/solutions/interior-renovation`,
       },
       {
         "@type": "SoftwareApplication",
@@ -244,10 +249,31 @@ const LAW_FIRM_SOLUTION_SEO: StaticRouteSeoConfig = {
   },
 };
 
+const INTERIOR_RENOVATION_SOLUTION_SEO: StaticRouteSeoConfig = {
+  canonicalPath: "/solutions/interior-renovation",
+  title: "全案装修与工装多工地管控商业精装 — FDBase 行业样板房",
+  description:
+    "面向 20–300 人全案家装与商业工装企业的私有化商业精装样板房（签名 .fdbpkg 交付）：6 张 1440×900 实机画面展示多工地施工甘特、片区隔离与主材底价物理剥敏、≥¥2 万增项 L1 审批、图纸 vs 预算防漏项、业主免登录签认与单工地动态真实毛利驾驶舱。",
+  twitterTitle: "Interior Design & Build Multi-Site Operations Fit-Out — FDBase",
+  twitterDescription:
+    "Commercial Interior Renovation & Commercial Fit-Out (.fdbpkg): multi-site Gantt, supplier floor-cost masking, >=CNY 20K change-order HITL, BOQ omission checks, passwordless owner sign-off, and per-site net profit cockpit.",
+  jsonLd: {
+    "@type": "SoftwareApplication",
+    name: "FDBase Interior Design & Build Commercial Fit-Out",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Linux, macOS, Windows, Android, iOS, Web",
+    softwareVersion: "1.1.0",
+    description:
+      "Commercial Layer-4 Fit-Out (.fdbpkg) for interior design and build contractors on the open-source FDBase core: multi-site ext-pm Gantt scheduling, regional OSP isolation, supplier-cost and net-margin PSP masking, change-order and procurement HITL gates, passwordless owner e-sign portals, and executive true-margin cockpit.",
+  },
+};
+
 const SOLUTIONS_BY_SLUG = new Map<string, StaticRouteSeoConfig>([
   ["trade", TRADE_SOLUTION_SEO],
   ["foreign-trade", TRADE_SOLUTION_SEO],
   ["law-firm", LAW_FIRM_SOLUTION_SEO],
+  ["interior-renovation", INTERIOR_RENOVATION_SOLUTION_SEO],
+  ["renovation", INTERIOR_RENOVATION_SOLUTION_SEO],
   [
     "sales-crm",
     {

@@ -220,6 +220,7 @@ export function App() {
       if (
         route.slug === "trade" ||
         route.slug === "law-firm" ||
+        route.slug === "interior-renovation" ||
         route.slug === "sales-crm" ||
         route.slug === "enterprise-kb"
       ) {

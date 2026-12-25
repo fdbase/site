@@ -59,7 +59,6 @@ fdbase ext install <slug>
 
 ## Live Feeds & Resources
 
-- Live Workspace Demo: https://box.fdbase.com
 - FDE Academy: https://learn.fdbase.com
 - Signed Registry JSON Feed: https://fdbase.com/registry/index.json
 - Detached Ed25519 Signature: https://fdbase.com/registry/index.json.sig

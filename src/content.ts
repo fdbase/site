@@ -39,7 +39,6 @@ export interface SiteCopy {
     extensions: string;
     download: string;
     architecture: string;
-    liveDemo: string;
     courses: string;
     menuOpen: string;
     menuClose: string;
@@ -74,7 +73,6 @@ export interface SiteCopy {
       extensions: string;
       download: string;
       architecture: string;
-      live: string;
       courses: string;
       github: string;
     };
@@ -96,7 +94,6 @@ export const LINKS = {
   desktopReleases: "https://github.com/fdbase/desktop/releases",
   mobile: "https://github.com/fdbase/mobile",
   registry: "https://github.com/fdbase/registry",
-  liveDemo: "https://box.fdbase.com",
   courses: "https://learn.fdbase.com",
   author: "https://chendahuang.com",
 } as const;
@@ -124,15 +121,14 @@ export const COPY: Record<Locale, SiteCopy> = {
       extensions: "应用商店",
       download: "下载",
       architecture: "安全",
-      liveDemo: "在线体验",
       courses: "实战营",
       menuOpen: "打开菜单",
       menuClose: "关闭菜单",
     },
     hero: {
       title: "让 AI 真正帮公司干活",
-      primaryCta: "免费在线体验",
-      secondaryCta: "下载客户端",
+      primaryCta: "下载客户端",
+      secondaryCta: "浏览应用商店",
       inspectLabel: "全屏查看",
       stageTabs: [
         { id: "hub-ai", label: "AI 助手", screenshotId: "hub-ai" },
@@ -165,8 +161,8 @@ export const COPY: Record<Locale, SiteCopy> = {
     },
     closingSection: {
       title: "几分钟，给团队用上专属 AI 工作台",
-      primaryCta: "免费在线体验",
-      secondaryCta: "下载客户端",
+      primaryCta: "下载客户端",
+      secondaryCta: "浏览应用商店",
       securityCta: "了解安全保障",
     },
     deploySection: {
@@ -210,7 +206,6 @@ make dev-server`,
         extensions: "应用商店",
         download: "下载",
         architecture: "安全",
-        live: "在线体验",
         courses: "实战营",
         github: "GitHub",
       },
@@ -282,15 +277,14 @@ make dev-server`,
       extensions: "Store",
       download: "Download",
       architecture: "Security",
-      liveDemo: "Live Demo",
       courses: "Courses",
       menuOpen: "Open menu",
       menuClose: "Close menu",
     },
     hero: {
       title: "Put AI to work on your real business",
-      primaryCta: "Try Live Demo",
-      secondaryCta: "Download App",
+      primaryCta: "Download App",
+      secondaryCta: "Browse Store",
       inspectLabel: "View full screen",
       stageTabs: [
         { id: "hub-ai", label: "AI Assistant", screenshotId: "hub-ai" },
@@ -323,8 +317,8 @@ make dev-server`,
     },
     closingSection: {
       title: "Give your team a private AI workspace in minutes",
-      primaryCta: "Try Live Demo",
-      secondaryCta: "Download App",
+      primaryCta: "Download App",
+      secondaryCta: "Browse Store",
       securityCta: "Security & Trust",
     },
     deploySection: {
@@ -368,7 +362,6 @@ make dev-server`,
         extensions: "Store",
         download: "Download",
         architecture: "Security",
-        live: "Live Demo",
         courses: "Courses",
         github: "GitHub",
       },

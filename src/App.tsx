@@ -275,11 +275,6 @@ export function App() {
       },
       {
         kind: "external",
-        href: LINKS.liveDemo,
-        label: t.nav.liveDemo,
-      },
-      {
-        kind: "external",
         href: LINKS.courses,
         label: t.nav.courses,
       },
@@ -464,15 +459,15 @@ export function App() {
                         variant="primary"
                         size="md"
                         className="h-10"
-                        render={<a href={LINKS.liveDemo} target="_blank" rel="noreferrer" />}
+                        render={<a href="/download" onClick={handleInternalLink("/download")} />}
                       >
                         <span>{t.hero.primaryCta}</span>
-                        <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
+                        <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
                       </ToneButton>
 
                       <a
-                        href="/download"
-                        onClick={handleInternalLink("/download")}
+                        href="/extensions"
+                        onClick={handleInternalLink("/extensions")}
                         className="tone-focus tone-link-transition tone-touch-target inline-flex min-h-10 items-center gap-1 rounded-[var(--tone-radius-sm)] px-1 text-[14.5px] font-medium text-[var(--tone-ink)] hover:text-[var(--tone-ink-secondary)]"
                       >
                         <span>{t.hero.secondaryCta}</span>
@@ -606,15 +601,15 @@ export function App() {
                         variant="primary"
                         size="md"
                         className="h-10"
-                        render={<a href={LINKS.liveDemo} target="_blank" rel="noreferrer" />}
+                        render={<a href="/download" onClick={handleInternalLink("/download")} />}
                       >
                         <span>{t.closingSection.primaryCta}</span>
-                        <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
+                        <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
                       </ToneButton>
 
                       <a
-                        href="/download"
-                        onClick={handleInternalLink("/download")}
+                        href="/extensions"
+                        onClick={handleInternalLink("/extensions")}
                         className="tone-focus tone-link-transition tone-touch-target inline-flex min-h-10 items-center gap-1 rounded-[var(--tone-radius-sm)] px-1 text-[14.5px] font-medium text-[var(--tone-ink)] hover:text-[var(--tone-ink-secondary)]"
                       >
                         <span>{t.closingSection.secondaryCta}</span>
@@ -698,14 +693,6 @@ export function App() {
                     className="tone-focus tone-link-transition tone-touch-target inline-flex items-center rounded-[var(--tone-radius-sm)] hover:text-[var(--tone-ink)]"
                   >
                     {t.footer.links.architecture}
-                  </a>
-                  <a
-                    href={LINKS.liveDemo}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="tone-focus tone-link-transition tone-touch-target inline-flex items-center rounded-[var(--tone-radius-sm)] hover:text-[var(--tone-ink)]"
-                  >
-                    {t.footer.links.live}
                   </a>
                   <a
                     href={LINKS.courses}

@@ -73,7 +73,6 @@ const PAGE_COPY = {
         ],
       },
     ],
-    primaryCta: "免费在线体验",
     downloadCta: "下载客户端",
     githubCta: "查看开源代码",
   },
@@ -113,7 +112,6 @@ const PAGE_COPY = {
         ],
       },
     ],
-    primaryCta: "Try Live Demo",
     downloadCta: "Download App",
     githubCta: "Open Source on GitHub",
   },
@@ -176,20 +174,16 @@ export function ArchitecturePage({ locale, onNavigate }: ArchitecturePageProps) 
             variant="primary"
             size="md"
             className="h-10"
-            render={<a href={LINKS.liveDemo} target="_blank" rel="noreferrer" />}
-          >
-            <span>{t.primaryCta}</span>
-            <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
-          </ToneButton>
-
-          <a
-            href="/download"
-            onClick={(e) => handleInternalLinkClick(e, "/download", onNavigate)}
-            className="tone-focus tone-link-transition tone-touch-target inline-flex items-center gap-1 rounded-[var(--tone-radius-sm)] text-[14px] font-medium text-[var(--tone-ink)] hover:text-[var(--tone-ink-secondary)]"
+            render={
+              <a
+                href="/download"
+                onClick={(e) => handleInternalLinkClick(e, "/download", onNavigate)}
+              />
+            }
           >
             <span>{t.downloadCta}</span>
-            <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
-          </a>
+            <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
+          </ToneButton>
 
           <a
             href={LINKS.github}

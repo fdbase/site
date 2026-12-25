@@ -41,7 +41,6 @@ const PAGE_COPY = {
   zh: {
     title: "下载 FDBase",
     primaryCta: "下载电脑客户端",
-    liveCta: "网页版直接用",
     desktop: {
       title: "电脑端",
       allReleases: "历史版本",
@@ -65,7 +64,6 @@ const PAGE_COPY = {
   en: {
     title: "Download FDBase",
     primaryCta: "Download Desktop",
-    liveCta: "Open Web App",
     desktop: {
       title: "Desktop",
       allReleases: "All releases",
@@ -156,16 +154,6 @@ export function DownloadPage({ locale }: DownloadPageProps) {
               {t.primaryCta} ({versionBadge})
             </span>
           </ToneButton>
-
-          <a
-            href={LINKS.liveDemo}
-            target="_blank"
-            rel="noreferrer"
-            className="tone-focus tone-link-transition tone-touch-target inline-flex min-h-10 items-center gap-1 rounded-[var(--tone-radius-sm)] px-1 text-[14.5px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
-          >
-            <span>{t.liveCta}</span>
-            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
-          </a>
         </div>
       </section>
 

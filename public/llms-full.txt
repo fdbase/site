@@ -5,7 +5,6 @@
 ## 1. Platform Overview
 
 - **Website**: https://fdbase.com
-- **Live Demo**: https://box.fdbase.com
 - **FDE Academy**: https://learn.fdbase.com
 - **Signed Registry Feed**: https://fdbase.com/registry/index.json
 - **Detached Ed25519 Signature**: https://fdbase.com/registry/index.json.sig

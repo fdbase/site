@@ -8,7 +8,7 @@ import {
 } from "lucide-react";
 import { useMemo } from "react";
 import { ExtensionIcon } from "../components/ExtensionIcon";
-import { LINKS, type Locale } from "../content";
+import type { Locale } from "../content";
 import { getExtensionSummary, getExtensionTitle } from "../data/extensionCopy";
 import {
   formatBytes,
@@ -228,10 +228,15 @@ export function ExtensionDetailPage({
             variant="primary"
             size="md"
             className="h-10 w-fit shrink-0"
-            render={<a href={LINKS.liveDemo} target="_blank" rel="noreferrer" />}
+            render={
+              <a
+                href="/download"
+                onClick={(e) => handleInternalLinkClick(e, "/download", onNavigate)}
+              />
+            }
           >
-            <span>{isZh ? "在线体验" : "Try Live"}</span>
-            <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
+            <span>{isZh ? "下载 FDBase" : "Download FDBase"}</span>
+            <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
           </ToneButton>
         </div>
       </header>

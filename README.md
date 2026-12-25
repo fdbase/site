@@ -35,15 +35,17 @@ pnpm run deploy
 (cd releases-worker && wrangler deploy)
 ```
 
-## FDBase Open-Source Ecosystem
+## FDBase Open-Source Ecosystem (7-Repo Topology)
 
-- [`fdbase/fdbase`](https://github.com/fdbase/fdbase) — Core Go microkernel, L1/L2 open protocols, 17 built-in bricks, Web Studio, `extsdk` & `fdbase-conformance`
-- [`fdbase/desktop`](https://github.com/fdbase/desktop) — Cross-platform Electron thin shell + native Rust `edge/` daemon
-- [`fdbase/mobile`](https://github.com/fdbase/mobile) — Pure-native Android (Kotlin 2 + Compose) & iOS (Swift 6 + SwiftUI) clients
-- [`fdbase/plugins`](https://github.com/fdbase/plugins) — Official Gold-certified cloud code plugins
-- [`fdbase/templates`](https://github.com/fdbase/templates) — Official zero-code industry templates & Tone UI v1.3 themes
-- [`fdbase/registry`](https://github.com/fdbase/registry) — Ed25519-signed ecosystem catalog (`https://fdbase.com/registry/index.json`)
-- [`fdbase/site`](https://github.com/fdbase/site) — Official website (`https://fdbase.com`) & Cloudflare R2 edge gateway (this repository)
+| Repository | Role |
+| :--- | :--- |
+| [`fdbase/fdbase`](https://github.com/fdbase/fdbase) | Core Go control plane, L1/L2 open protocols, 19 built-in L3 modules, Web Studio, `extsdk` & `fdbase-conformance` |
+| [`fdbase/desktop`](https://github.com/fdbase/desktop) | Cross-platform Electron thin shell (`< 3,000 LOC`) + native Rust `edge/` daemon (zero embedded PG17/Docker) |
+| [`fdbase/mobile`](https://github.com/fdbase/mobile) | Pure-native Android (Kotlin 2 + Compose) & iOS (Swift 6 + SwiftUI) clients with native 14+9 L1 Tone IR |
+| [`fdbase/plugins`](https://github.com/fdbase/plugins) | Official Gold-certified cloud code plugins (7 IM channels & 3 enterprise KB connectors) |
+| [`fdbase/templates`](https://github.com/fdbase/templates) | Official zero-code industry templates & pure-JSON OKLCH Tone UI v1.3 themes |
+| [`fdbase/registry`](https://github.com/fdbase/registry) | Ed25519-signed ecosystem catalog (`https://fdbase.com/registry/index.json`) |
+| **`fdbase/site`** *(this repo)* | Official website (`https://fdbase.com`) & Cloudflare R2 edge gateway (`/releases/*` & `/registry/*`) |
 
 ## License
 

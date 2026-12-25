@@ -163,6 +163,7 @@ export const LINKS = {
   plugins: "https://github.com/fdbase/plugins",
   templates: "https://github.com/fdbase/templates",
   registry: "https://github.com/fdbase/registry",
+  site: "https://github.com/fdbase/site",
   registryFeed: "https://fdbase.com/registry/index.json",
   liveDemo: "https://box.fdbase.com",
   courses: "https://learn.fdbase.com",
@@ -196,7 +197,7 @@ export const COPY: Record<Locale, SiteCopy> = {
       menuClose: "关闭菜单",
     },
     hero: {
-      eyebrowPrefix: "v0.8.0 六仓开源矩阵 · ",
+      eyebrowPrefix: "v0.8.0 七仓开源矩阵 · ",
       eyebrowLicense: "Apache-2.0",
       eyebrowSuffix: " · 单二进制 + PostgreSQL 17",
       title: "开源企业级数据本体与行动基座，跑在自己的 PostgreSQL 17 上",
@@ -432,9 +433,9 @@ export const COPY: Record<Locale, SiteCopy> = {
       ],
     },
     ecosystemSection: {
-      title: "六仓开源生态矩阵",
+      title: "七仓开源生态矩阵",
       subtitle: "全部以 Apache\u20112.0 托管于 github.com/fdbase，共享 L2 协议与签名供应链。",
-      meta: "6 公开仓库 · v0.8.0 正式签发 · 17/17 Registry 已发布",
+      meta: "7 公开仓库 · v0.8.0 正式签发 · 17/17 Registry 已发布",
       repos: [
         {
           slug: "fdbase",
@@ -442,7 +443,7 @@ export const COPY: Record<Locale, SiteCopy> = {
           badge: "extsdk@v0.8.0",
           href: LINKS.github,
           summary:
-            "核心服务端、L1/L2 协议、17 块内置积木、Web Studio、零依赖 Go extsdk（含 TS / Python SDK）与 fdbase-conformance 认证器。",
+            "核心服务端、L1/L2 协议、19 块内置 L3 模块、Web Studio、零依赖 Go extsdk（含 TS / Python SDK）与 fdbase-conformance 认证器。",
         },
         {
           slug: "desktop",
@@ -483,6 +484,14 @@ export const COPY: Record<Locale, SiteCopy> = {
           href: LINKS.registry,
           summary:
             "17/17 已签发目录（11 插件项 + 3 模板 + 3 主题），发布 Ed25519 签名 fdbase.com/registry/index.json 与 .sig，支持私有镜像与气隙离线。",
+        },
+        {
+          slug: "site",
+          name: "fdbase/site",
+          badge: "fdbase.com · R2 Gateway",
+          href: LINKS.site,
+          summary:
+            "官方网站（fdbase.com）与 Cloudflare R2 零遥测边缘分发网关（/releases/* 与 /registry/*），Service Binding 协同托管。",
         },
       ],
     },
@@ -642,7 +651,7 @@ helm upgrade --install fdbase deploy/helm/fdbase --set ha.enabled=true --set rep
       menuClose: "Close menu",
     },
     hero: {
-      eyebrowPrefix: "v0.8.0 6-Repo Ecosystem · ",
+      eyebrowPrefix: "v0.8.0 7-Repo Ecosystem · ",
       eyebrowLicense: "Apache-2.0",
       eyebrowSuffix: " · Single Go Binary + PostgreSQL 17",
       title: "Open enterprise data & action foundation on standard PostgreSQL 17",
@@ -879,10 +888,10 @@ helm upgrade --install fdbase deploy/helm/fdbase --set ha.enabled=true --set rep
       ],
     },
     ecosystemSection: {
-      title: "Six-repository open-source matrix",
+      title: "Seven-repository open-source matrix",
       subtitle:
-        "All six Apache\u20112.0 repos at github.com/fdbase, sharing L2 open protocols and Ed25519 signing.",
-      meta: "6 Public Repos · v0.8.0 Live · 17/17 Registry Published",
+        "All seven Apache\u20112.0 repos at github.com/fdbase, sharing L2 open protocols and Ed25519 signing.",
+      meta: "7 Public Repos · v0.8.0 Live · 17/17 Registry Published",
       repos: [
         {
           slug: "fdbase",
@@ -890,7 +899,7 @@ helm upgrade --install fdbase deploy/helm/fdbase --set ha.enabled=true --set rep
           badge: "extsdk@v0.8.0",
           href: LINKS.github,
           summary:
-            "Core server, L1/L2 protocols, 17 built-in bricks, Web Studio, zero-dep Go extsdk (plus TS/Python SDKs), and fdbase-conformance.",
+            "Core server, L1/L2 protocols, 19 built-in L3 modules, Web Studio, zero-dep Go extsdk (plus TS/Python SDKs), and fdbase-conformance.",
         },
         {
           slug: "desktop",
@@ -931,6 +940,14 @@ helm upgrade --install fdbase deploy/helm/fdbase --set ha.enabled=true --set rep
           href: LINKS.registry,
           summary:
             "17/17 published catalog entries (11 plugins + 3 templates + 3 themes), Ed25519-signed fdbase.com/registry/index.json & .sig, private mirror & air-gap support.",
+        },
+        {
+          slug: "site",
+          name: "fdbase/site",
+          badge: "fdbase.com · R2 Gateway",
+          href: LINKS.site,
+          summary:
+            "Official marketing website (fdbase.com) and Cloudflare R2 zero-telemetry edge gateway serving /releases/* and /registry/*.",
         },
       ],
     },

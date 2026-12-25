@@ -579,7 +579,7 @@ export function App() {
               </div>
             </section>
 
-            {/* Live 6-Repo Open-Source Matrix (github.com/fdbase) */}
+            {/* Live 7-Repo Open-Source Matrix (github.com/fdbase) */}
             <section id="ecosystem" className={`${CONTAINER} scroll-mt-16 pb-16 sm:pb-24`}>
               <div className="border-t border-[var(--tone-border-subtle)] pt-12 sm:pt-16">
                 <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
@@ -597,13 +597,18 @@ export function App() {
                 </div>
 
                 <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
-                  {t.ecosystemSection.repos.map((repo) => (
+                  {t.ecosystemSection.repos.map((repo, idx) => (
                     <a
                       key={repo.slug}
                       href={repo.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="tone-card tone-focus tone-pressable tone-press-card tone-touch-target group flex flex-col justify-between gap-3 px-5 py-4 hover:border-[var(--tone-border-strong)]"
+                      className={`tone-card tone-focus tone-pressable tone-press-card tone-touch-target group flex flex-col justify-between gap-3 px-5 py-4 hover:border-[var(--tone-border-strong)] ${
+                        idx === t.ecosystemSection.repos.length - 1 &&
+                        t.ecosystemSection.repos.length % 3 === 1
+                          ? "sm:col-span-2 lg:col-span-3"
+                          : ""
+                      }`}
                     >
                       <div className="space-y-2">
                         <div className="flex items-center justify-between gap-2">

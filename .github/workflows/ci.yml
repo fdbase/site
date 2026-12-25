@@ -21,6 +21,8 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          fetch-depth: 1
 
       - uses: pnpm/action-setup@b906affcce14559ad1aafd4ab0e942779e9f58b1 # v4
         with:
@@ -32,26 +34,38 @@ jobs:
           cache: pnpm
           cache-dependency-path: pnpm-lock.yaml
 
-      - run: pnpm install --frozen-lockfile
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile --prefer-offline
 
-      - name: Site typecheck, production build & releases-worker gates
+      - name: Parallel typecheck, worker tests & public-repo hygiene
         run: |
           set -euo pipefail
-          pnpm run typecheck
-          pnpm run build
-          ./node_modules/.bin/tsc -p releases-worker/tsconfig.json --noEmit
-          (cd releases-worker && node --test test/worker.test.ts)
-          node --test worker/seo.test.ts
+          pids=()
+          names=()
 
-      - name: Public-repo hygiene & zero-secret check
-        run: |
-          python3 - <<'PY'
-          import pathlib, re, subprocess, sys
+          run_bg() {
+            local name="$1"
+            shift
+            "$@" &
+            pids+=("$!")
+            names+=("$name")
+          }
+
+          run_bg "site-typecheck" pnpm run typecheck
+          run_bg "releases-worker-typecheck" ./node_modules/.bin/tsc -p releases-worker/tsconfig.json --noEmit
+          run_bg "releases-worker-tests" bash -c 'cd releases-worker && node --test test/worker.test.ts'
+          run_bg "seo-tests" node --test worker/seo.test.ts
+          python3 - <<'PY' &
+          import pathlib, re, subprocess, sys, yaml
+
           root = pathlib.Path(".")
           files = subprocess.check_output(["git", "ls-files", "-z"]).decode("utf-8").split("\0")
           local_path = re.compile(r"(?:/Users/[A-Za-z0-9._-]{2,}/|C:\\Users\\[A-Za-z0-9._-]{2,}\\)")
           priv_key = re.compile(r"-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----")
+          uses_re = re.compile(r"^\s*(?:-\s*)?uses:\s*['\"]?([^'\"#\s]+)['\"]?(?:\s+#.*)?$")
+          sha_re = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_./-]+)?@[0-9a-f]{40}$")
           errors = []
+
           for rel in files:
               if not rel:
                   continue
@@ -67,8 +81,39 @@ jobs:
                       errors.append(f"{rel}:{idx} contains local workstation path")
                   if priv_key.search(line):
                       errors.append(f"{rel}:{idx} contains private key header")
+
+          for wf in sorted((root / ".github" / "workflows").glob("*.yml")):
+              text = wf.read_text(encoding="utf-8")
+              data = yaml.safe_load(text)
+              if not isinstance(data, dict) or not data:
+                  errors.append(f"{wf}: invalid or empty YAML")
+              elif "permissions" not in data:
+                  errors.append(f"{wf}: missing top-level permissions")
+              for idx, line in enumerate(text.splitlines(), 1):
+                  s = line.strip()
+                  if not s or s.startswith("#"):
+                      continue
+                  m = uses_re.match(line)
+                  if m and not m.group(1).startswith(("./", "docker://")) and not sha_re.match(m.group(1)):
+                      errors.append(f"{wf}:{idx} action not 40-char SHA-pinned: {m.group(1)}")
+
           if errors:
               print("HYGIENE_FAIL:", *errors, sep="\n  - ", file=sys.stderr)
               sys.exit(1)
-          print("HYGIENE_PASS: zero local paths or private keys detected.")
+          print("HYGIENE_PASS: zero local paths/private keys, workflows YAML & SHA-pin verified.")
           PY
+          pids+=("$!")
+          names+=("repo-hygiene")
+
+          fail=0
+          for i in "${!pids[@]}"; do
+            if ! wait "${pids[$i]}"; then
+              echo "FAILED: ${names[$i]}" >&2
+              fail=1
+            fi
+          done
+          exit "$fail"
+
+      - name: Production build
+        # Typecheck already passed in the parallel gate above; build production bundle directly.
+        run: pnpm exec vite build

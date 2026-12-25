@@ -31,11 +31,12 @@ FDBase unifies Semantic enterprise data ontology, Kinetic HITL writeback actions
 - [FDBase vs Dify / n8n / Coze](https://fdbase.com/compare/workflow): Prompt and workflow orchestrators vs OS-grade enterprise data ontology, Dual-UID security microkernel, native clients, and upgradeable `.fdbpkg` Fit-Outs.
 - [FDBase with Feishu / DingTalk / Slack](https://fdbase.com/compare/im): How FDBase complements workplace IM as thin chat front-ends and knowledge sources while keeping ontology, approvals, and audit trails sovereign in your PostgreSQL 17.
 
-## 7-Repository Open-Source Matrix (Apache-2.0)
+## Open-Source Repository Matrix
 
 - [fdbase/fdbase](https://github.com/fdbase/fdbase): Core Go control plane, L1/L2 open protocols, 19 built-in L3 modules, Web Studio, `extsdk`, and `fdbase-conformance`.
 - [fdbase/desktop](https://github.com/fdbase/desktop): Cross-platform Electron thin shell (`< 3,000 LOC`) + native Rust `edge/` daemon (`~9.1 MiB`, zero embedded PG17/Docker).
-- [fdbase/mobile](https://github.com/fdbase/mobile): Pure-native Android (Kotlin 2 + Jetpack Compose) and iOS (Swift 6 + SwiftUI) clients implementing native 14+9 L1 Tone IR.
+- [fdbase/ios](https://github.com/fdbase/ios): Pure-native iOS (Swift 6 + SwiftUI) client implementing native 14+9 L1 Tone IR.
+- [fdbase/android](https://github.com/fdbase/android): Pure-native Android (Kotlin 2 + Jetpack Compose) client implementing native 14+9 L1 Tone IR.
 - [fdbase/plugins](https://github.com/fdbase/plugins): Official Gold-certified Tier 2 out-of-process plugins (7 standalone IM channel drivers + 3 enterprise KB connectors).
 - [fdbase/templates](https://github.com/fdbase/templates): Official zero-code Tier 1 industry starter templates and pure-JSON OKLCH Tone UI v1.3 themes.
 - [fdbase/registry](https://github.com/fdbase/registry): Ed25519-signed ecosystem catalog feeding `https://fdbase.com/registry/index.json`.

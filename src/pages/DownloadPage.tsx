@@ -216,7 +216,7 @@ export function DownloadPage({ locale }: DownloadPageProps) {
             {t.mobile.clients.map((client) => (
               <a
                 key={client.id}
-                href={LINKS.mobile}
+                href={client.id === "ios" ? LINKS.ios : LINKS.android}
                 target="_blank"
                 rel="noreferrer"
                 className="tone-card tone-pressable tone-press-card tone-focus flex items-center justify-between gap-4 p-5 hover:border-[var(--tone-border-strong)]"

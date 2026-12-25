@@ -12,7 +12,8 @@ Notice (All Rights Reserved):
   without prior written authorization from Ningbo Xinghe Chuangzhi Technology
   Co., Ltd.
 - For the open-source FDBase platform repositories, see:
-  - Core & Clients (`fdbase/fdbase`, `fdbase/desktop`, `fdbase/mobile`):
+  - Core & Clients (`fdbase/fdbase`, `fdbase/desktop`, `fdbase/ios`,
+    `fdbase/android`):
     FDBase Open Source License (Apache-2.0 with Additional Conditions)
   - SDKs & Ecosystem (`server/pkg/extsdk`, `sdk/*`, `fdbase/plugins`,
     `fdbase/templates`, `fdbase/registry`): Apache License 2.0

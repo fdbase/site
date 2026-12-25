@@ -35,13 +35,14 @@
 - **Species 3 — Themes (`tier1`)**: Pure-JSON OKLCH Tone UI v1.3 `--tone-*` token packs (`<= 16 MiB`, strictly zero JavaScript or CSS injection).
 - **Species 4 — Headless Clients**: External web/desktop/mobile/agent apps consuming OSDK and MCP with full OSP/PSP policy enforcement.
 
-## 4. 7-Repository Open-Source Matrix
+## 4. Open-Source Repository Matrix
 
 | Repository | URL | Role |
 | :--- | :--- | :--- |
 | `fdbase/fdbase` | https://github.com/fdbase/fdbase | Core Go control plane, L1/L2 open protocols, 19 L3 modules, Web Studio, `extsdk`, `fdbase-conformance` |
 | `fdbase/desktop` | https://github.com/fdbase/desktop | Cross-platform Electron thin shell (`< 3,000 LOC`) + native Rust `edge/` daemon (`~9.1 MiB`, CoreAudio dual-track recording, Watch Folder VFS sync, `Option+Space` Quick Capture, Ed25519 OTA) |
-| `fdbase/mobile` | https://github.com/fdbase/mobile | Pure-native Android (Kotlin 2 + Jetpack Compose, API 36, 14-module DAG, Tink+Keystore, SPKI pinning, Room WAL) & iOS (Swift 6 + SwiftUI, Keychain) with native 14+9 L1 Tone IR |
+| `fdbase/ios` | https://github.com/fdbase/ios | Pure-native iOS (Swift 6 + SwiftUI, Keychain) client with native 14+9 L1 Tone IR |
+| `fdbase/android` | https://github.com/fdbase/android | Pure-native Android (Kotlin 2 + Jetpack Compose, API 36, 14-module DAG, Tink+Keystore, SPKI pinning, Room WAL) client with native 14+9 L1 Tone IR |
 | `fdbase/plugins` | https://github.com/fdbase/plugins | Official Gold-certified cloud code plugins (7 standalone IM channel drivers + 3 enterprise KB connectors) |
 | `fdbase/templates` | https://github.com/fdbase/templates | Official zero-code Tier 1 industry starter templates & pure-JSON OKLCH Tone UI v1.3 themes |
 | `fdbase/registry` | https://github.com/fdbase/registry | Ed25519-signed ecosystem catalog (`https://fdbase.com/registry/index.json`) |

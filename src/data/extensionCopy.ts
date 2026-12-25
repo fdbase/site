@@ -7,16 +7,6 @@ interface PlainCopy {
 }
 
 const PLAIN_EXTENSION_COPY: Record<string, PlainCopy> = {
-  "channel-bundle": {
-    zh: {
-      name: "消息通道合集（七合一）",
-      summary: "一次接入钉钉、微信、Slack、Telegram、Discord、Teams 与 WhatsApp，在聊天工具里直接查数和审批。",
-    },
-    en: {
-      name: "All-in-One Messaging Bundle",
-      summary: "Connect Slack, Teams, DingTalk, WeChat, Telegram, Discord, and WhatsApp in one install.",
-    },
-  },
   "channel-dingtalk": {
     zh: {
       name: "钉钉",

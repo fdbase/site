@@ -212,27 +212,6 @@ function WhatsAppLogo({ className }: { className: string }) {
   );
 }
 
-function ChannelBundleGlyph({ size }: { size: ExtensionIconSize }) {
-  const tile = size === "lg" ? "h-4.5 w-4.5 rounded-[4px]" : size === "md" ? "h-3.5 w-3.5 rounded-[3.5px]" : "h-3 w-3 rounded-[3px]";
-  const inner = size === "lg" ? "h-3 w-3" : "h-2.5 w-2.5";
-  return (
-    <div className="grid grid-cols-2 gap-1">
-      <span className={`inline-flex items-center justify-center bg-[#0089FF] ${tile}`}>
-        <DingTalkLogo className={inner} />
-      </span>
-      <span className={`inline-flex items-center justify-center bg-[#07C160] ${tile}`}>
-        <WeChatLogo className={inner} />
-      </span>
-      <span className={`inline-flex items-center justify-center border border-black/8 bg-[#ffffff] ${tile}`}>
-        <SlackLogo className={inner} />
-      </span>
-      <span className={`inline-flex items-center justify-center bg-[#26A5E4] ${tile}`}>
-        <TelegramLogo className={inner} />
-      </span>
-    </div>
-  );
-}
-
 function ThemeSwatchGlyph({
   variant,
   size,
@@ -355,16 +334,6 @@ export function ExtensionIcon({
       return (
         <span aria-hidden="true" className={`${base} ${SOLID_TILE} bg-[#25D366]`}>
           <WhatsAppLogo className={glyph} />
-        </span>
-      );
-
-    case "channel-bundle":
-      return (
-        <span
-          aria-hidden="true"
-          className={`${base} border border-[var(--tone-border)] bg-[var(--tone-bg-subtle)] shadow-[var(--tone-shadow-xs)]`}
-        >
-          <ChannelBundleGlyph size={size} />
         </span>
       );
 

@@ -99,7 +99,7 @@ test("injects route-specific title, canonical URL, OG/Twitter tags, and Software
     },
     {
       path: "/extensions",
-      expectedTitle: /扩展与模板 \(17\) — FDBase/,
+      expectedTitle: /扩展与模板 \(16\) — FDBase/,
       expectedCanonical: "https://fdbase.com/extensions",
       expectedJsonLdName: "FDBase Extensions Directory",
     },

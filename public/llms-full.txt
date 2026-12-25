@@ -35,7 +35,7 @@
 | `fdbase/fdbase` | https://github.com/fdbase/fdbase | Core Go control plane, L1/L2 open protocols, 19 L3 modules, Web Studio, `extsdk`, `fdbase-conformance` |
 | `fdbase/desktop` | https://github.com/fdbase/desktop | Cross-platform Electron thin shell (`< 3,000 LOC`) + native Rust `edge/` daemon (`~9.1 MiB`, CoreAudio dual-track recording, Watch Folder VFS sync, `Option+Space` Quick Capture, Ed25519 OTA) |
 | `fdbase/mobile` | https://github.com/fdbase/mobile | Pure-native Android (Kotlin 2 + Jetpack Compose, API 36, 14-module DAG, Tink+Keystore, SPKI pinning, Room WAL) & iOS (Swift 6 + SwiftUI, Keychain) with native 14+9 L1 Tone IR |
-| `fdbase/plugins` | https://github.com/fdbase/plugins | Official Gold-certified cloud code plugins (7 IM channel drivers + 7-in-1 bundle + 3 enterprise KB connectors) |
+| `fdbase/plugins` | https://github.com/fdbase/plugins | Official Gold-certified cloud code plugins (7 standalone IM channel drivers + 3 enterprise KB connectors) |
 | `fdbase/templates` | https://github.com/fdbase/templates | Official zero-code Tier 1 industry starter templates & pure-JSON OKLCH Tone UI v1.3 themes |
 | `fdbase/registry` | https://github.com/fdbase/registry | Ed25519-signed ecosystem catalog (`https://fdbase.com/registry/index.json`) |
 | `fdbase/site` | https://github.com/fdbase/site | Official marketing website (`https://fdbase.com`) & Cloudflare R2 edge gateway (`/releases/*`, `/registry/*`) |
@@ -59,22 +59,13 @@ curl -fsSL https://fdbase.com/releases/install.sh | FDBASE_PROFILE=fde sh
 FDBASE_REGISTRY_OFFLINE=true fdbased
 ```
 
-## 6. Official Signed Registry Catalog (17 Verified Extensions)
+## 6. Official Signed Registry Catalog (16 Verified Extensions)
 
-All 17 entries below are `published`, `gold`-certified, Apache-2.0 licensed, cross-platform (`web`, `desktop`, `mobile`), and verified in `https://fdbase.com/registry/index.json`.
+All 16 entries below are `published`, `gold`-certified, Apache-2.0 licensed, cross-platform (`web`, `desktop`, `mobile`), and verified in `https://fdbase.com/registry/index.json`.
 
-### Plugins (11 — Tier 2 Static Binaries + Pinned OCI)
+### Plugins (10 — Tier 2 Static Binaries + Pinned OCI)
 
-#### 1. `channel-bundle` — FDBase Official IM Channel Bundle (7-in-1) / FDBase 官方 IM 通道合集插件（七合一）
-- **ID**: `fdbase.channel-bundle` | **Version**: `0.8.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Category**: `channel` | **Certification**: `gold`
-- **URL**: https://fdbase.com/extensions/channel-bundle
-- **Repository**: https://github.com/fdbase/plugins
-- **Install**: `fdbase ext install channel-bundle`
-- **Description**: Official all-in-one out-of-process IM channel plugin bundling Slack, Telegram, DingTalk, WeChat ClawBot, Discord, WhatsApp Cloud, and Microsoft Teams drivers over ext/wire v2 Reverse WebSocket.
-- **Egress Allowlist**: `slack.com`, `hooks.slack.com`, `files.slack.com`, `api.telegram.org`, `oapi.dingtalk.com`, `api.dingtalk.com`, `api.weixin.qq.com`, `qyapi.weixin.qq.com`, `discord.com`, `gateway.discord.gg`, `cdn.discordapp.com`, `graph.facebook.com`, `login.microsoftonline.com`, `smba.trafficmanager.net`, `api.botframework.com`
-- **OCI**: `ghcr.io/fdbase/channel-plugin:0.8.0@sha256:6e1e42698564bff97db80a0a85b1f7e803181d733e6d96e4d66e73690de10d3d`
-
-#### 2. `channel-dingtalk` — DingTalk Channel Plugin / 钉钉官方通道插件
+#### 1. `channel-dingtalk` — DingTalk Channel Plugin / 钉钉官方通道插件
 - **ID**: `fdbase.channel-dingtalk` | **Version**: `0.8.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Category**: `channel` | **Certification**: `gold`
 - **URL**: https://fdbase.com/extensions/channel-dingtalk
 - **Repository**: https://github.com/fdbase/plugins

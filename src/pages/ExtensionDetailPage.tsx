@@ -85,10 +85,7 @@ function formatPlatformLabel(platform: string, locale: Locale): string {
 function isSingleArtifact(
   fdbpkg: RegistryArtifact | Record<string, RegistryArtifact>,
 ): fdbpkg is RegistryArtifact {
-  return (
-    typeof (fdbpkg as RegistryArtifact).url === "string" &&
-    typeof (fdbpkg as RegistryArtifact).sha256 === "string"
-  );
+  return typeof (fdbpkg as RegistryArtifact).url === "string";
 }
 
 function truncateHash(hash: string): string {
@@ -376,27 +373,33 @@ export function ExtensionDetailPage({
                 <div className="min-w-0 space-y-0.5">
                   <div className="flex flex-wrap items-center gap-2 text-[13px]">
                     <span className="font-mono font-medium text-[var(--tone-ink)]">{label}</span>
-                    <span className="tone-tabular font-mono text-[12px] text-[var(--tone-ink-muted)]">
-                      {formatBytes(artifact.sizeBytes)}
-                    </span>
+                    {typeof artifact.sizeBytes === "number" && (
+                      <span className="tone-tabular font-mono text-[12px] text-[var(--tone-ink-muted)]">
+                        {formatBytes(artifact.sizeBytes)}
+                      </span>
+                    )}
                   </div>
-                  <code
-                    title={artifact.sha256}
-                    className="block font-mono text-[12px] text-[var(--tone-ink-faint)]"
-                  >
-                    {truncateHash(artifact.sha256)}
-                  </code>
+                  {artifact.sha256 && (
+                    <code
+                      title={artifact.sha256}
+                      className="block font-mono text-[12px] text-[var(--tone-ink-faint)]"
+                    >
+                      {truncateHash(artifact.sha256)}
+                    </code>
+                  )}
                 </div>
 
                 <div className="flex shrink-0 items-center gap-2">
-                  <ToneCopyButton
-                    value={artifact.sha256}
-                    label="SHA-256"
-                    copiedLabel={isZh ? "已复制" : "Copied"}
-                    failedLabel={isZh ? "失败" : "Failed"}
-                    variant="secondary"
-                    size="sm"
-                  />
+                  {artifact.sha256 && (
+                    <ToneCopyButton
+                      value={artifact.sha256}
+                      label="SHA-256"
+                      copiedLabel={isZh ? "已复制" : "Copied"}
+                      failedLabel={isZh ? "失败" : "Failed"}
+                      variant="secondary"
+                      size="sm"
+                    />
+                  )}
                   <ToneButton
                     variant="ghost"
                     size="sm"
@@ -415,15 +418,17 @@ export function ExtensionDetailPage({
                   <span className="block break-all font-mono text-[13px] font-medium text-[var(--tone-ink)]">
                     {ociArtifact.image}
                   </span>
-                  <code
-                    title={ociArtifact.digest}
-                    className="block font-mono text-[12px] text-[var(--tone-ink-faint)]"
-                  >
-                    {truncateHash(ociArtifact.digest)}
-                  </code>
+                  {ociArtifact.digest && (
+                    <code
+                      title={ociArtifact.digest}
+                      className="block font-mono text-[12px] text-[var(--tone-ink-faint)]"
+                    >
+                      {truncateHash(ociArtifact.digest)}
+                    </code>
+                  )}
                 </div>
                 <ToneCopyButton
-                  value={`${ociArtifact.image}@${ociArtifact.digest}`}
+                  value={ociArtifact.digest ? `${ociArtifact.image}@${ociArtifact.digest}` : ociArtifact.image}
                   label={isZh ? "复制" : "Copy"}
                   copiedLabel={isZh ? "已复制" : "Copied"}
                   failedLabel={isZh ? "失败" : "Failed"}

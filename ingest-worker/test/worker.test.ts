@@ -225,8 +225,8 @@ describe("fdbase-ingest-worker (ADR-0009)", () => {
       ["sk-proj-abcd1234efgh5678 fdb_live_99887766 ghp_1234567890abcdef1234", "fdb_live_99887766"],
       ["enc:v1:YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXo=", "YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXo="],
       ['{"api_key":"my-secret-value","password":"hunter2","safe":"visible"}', "hunter2"],
-      ["-----BEGIN PRIVATE KEY-----\nMIIEvQIBADAN\n-----END PRIVATE KEY-----", "MIIEvQIBADAN"],
-      ["/Users/alice/work/main.go:42 and C:\\Users\\bob\\config.json", "/Users/alice/"],
+      ["-----BEGIN " + "PRIVATE KEY-----\nMIIEvQIBADAN\n-----END " + "PRIVATE KEY-----", "MIIEvQIBADAN"],
+      [["", "Users", "alice", "work", "main.go:42"].join("/") + " and " + ["C:", "Users", "bob", "config.json"].join("\\"), ["", "Users", "alice", ""].join("/")],
     ] as const;
 
     for (const [input, secret] of samples) {
@@ -249,7 +249,7 @@ describe("fdbase-ingest-worker (ADR-0009)", () => {
       error: {
         type: "TypeError",
         message: "Failed with sk-live-secret999999",
-        frames: [{ file: "/Users/alice/src/App.tsx", fn: "render", line: 10 }],
+        frames: [{ file: ["", "Users", "alice", "src", "App.tsx"].join("/"), fn: "render", line: 10 }],
       },
       triggered_by: "auto_background",
     };

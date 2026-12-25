@@ -24,9 +24,17 @@
       "preview_bucket_name": "fdbase-ingest-artifacts-preview"
     }
   ],
+  "send_email": [
+    {
+      "name": "EMAIL"
+    }
+  ],
   "vars": {
     "INGEST_PAUSE_ATTACHMENTS": "false",
-    "MAX_FEEDBACK_ATTACHMENT_BYTES": "8388608"
+    "MAX_FEEDBACK_ATTACHMENT_BYTES": "8388608",
+    "ALERT_EMAIL_FROM": "noreply@fdbase.com",
+    "ALERT_EMAIL_FROM_NAME": "FDBase 诊断与反馈中心",
+    "ALERT_EMAIL_TO": "support@fdbase.com"
   },
   "observability": {
     "enabled": true

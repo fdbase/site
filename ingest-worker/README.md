@@ -21,7 +21,11 @@ wrangler r2 bucket lifecycle add fdbase-ingest-artifacts expire-90d --expire-day
 # 3. Configure required & optional secrets (never commit secrets)
 wrangler secret put INGEST_ADMIN_TOKEN
 wrangler secret put RATE_LIMIT_SALT
-# Optional real-time triage alerts:
+# Native Cloudflare Email Sending (`send_email` binding `EMAIL`) is enabled by default:
+# - Sends feedback & crash alerts from `noreply@fdbase.com` to `support@fdbase.com` (routed to `mail.fdbase.com`)
+# - Sends a safe confirmation receipt when a user provides an email contact
+# - Override recipients anytime via `ALERT_EMAIL_TO` (comma-separated)
+# Optional extra alert channels:
 wrangler secret put FEISHU_WEBHOOK_URL
 wrangler secret put SUPPORT_EMAIL_WEBHOOK_URL
 wrangler secret put GITHUB_TRIAGE_TOKEN

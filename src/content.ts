@@ -331,7 +331,7 @@ make dev-server`,
     footer: {
       taglinePrefix: "开源企业级 AI 业务底座 · 7 仓矩阵 · ",
       taglineSuffix: " 项签名生态",
-      license: "Apache-2.0",
+      license: "FDBase 开源协议",
       columns: {
         product: "产品",
         engineering: "工程与信任",
@@ -570,7 +570,7 @@ make dev-server`,
     footer: {
       taglinePrefix: "Open-source enterprise AI operating base · 7-repo matrix · ",
       taglineSuffix: " signed entries",
-      license: "Apache-2.0",
+      license: "FDBase Open Source License",
       columns: {
         product: "Product",
         engineering: "Engineering & Trust",

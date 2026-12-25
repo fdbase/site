@@ -92,11 +92,11 @@ const COMPARISONS: readonly ComparisonDefinition[] = [
     },
     subtitle: {
       zh: "Palantir Foundry 定义了企业数据本体与前线交付工程师 (FDE) 的行业标杆。我们用单二进制 Go + 标准 PostgreSQL 17，把这套核心范式开源带给不需要百节点 Spark 集群的成长型企业与独立 FDE。",
-      en: "Palantir Foundry set the industry gold standard for enterprise ontology and Forward-Deployed Engineers. FDBase brings that operational model in an Apache-2.0 single Go binary + standard PostgreSQL 17 for teams that don't need Spark clusters or multi-year enterprise contracts.",
+      en: "Palantir Foundry set the industry gold standard for enterprise ontology and Forward-Deployed Engineers. FDBase brings that operational model in an open-source single Go binary + standard PostgreSQL 17 for teams that don't need Spark clusters or multi-year enterprise contracts.",
     },
     cardSummary: {
       zh: "世界 500 强超大规模工业/国防数据湖选 Foundry；中小与中大型团队、独立 FDE 需要 512 MB 内存跑起来的开源本体底座选 FDBase。",
-      en: "Global Fortune 500 petabyte pipelines belong on Foundry; lean teams and FDEs who want an Apache-2.0 ontology core on 512 MB RAM choose FDBase.",
+      en: "Global Fortune 500 petabyte pipelines belong on Foundry; lean teams and FDEs who want an open-source ontology core on 512 MB RAM choose FDBase.",
     },
     rows: [
       {
@@ -106,8 +106,8 @@ const COMPARISONS: readonly ComparisonDefinition[] = [
           en: "Proprietary hyperscale data integration, Spark compute, and enterprise ontology built for petabyte-scale conglomerates and defense.",
         },
         fdbase: {
-          zh: "Apache-2.0 开源单 Go 二进制 + 标准 PostgreSQL 17，聚焦业务对象本体、受控 AI 动作与行业精装交付。",
-          en: "Apache-2.0 single Go binary + standard PostgreSQL 17 focused on operational ontology, guarded AI actions, and turnkey industry Fit-Outs.",
+          zh: "开源单 Go 二进制 + 标准 PostgreSQL 17，聚焦业务对象本体、受控 AI 动作与行业精装交付。",
+          en: "Open-source single Go binary + standard PostgreSQL 17 focused on operational ontology, guarded AI actions, and turnkey industry Fit-Outs.",
         },
       },
       {
@@ -150,8 +150,8 @@ const COMPARISONS: readonly ComparisonDefinition[] = [
           en: "Fortune 500 organizations with $1M+ platform budgets needing PB-scale distributed compute and global supply-chain simulations.",
         },
         fdbase: {
-          zh: "希望用可控成本落地本体与 AI 审批的成长型/中大型企业，以及需要白标换标、复用行业精装包的独立 FDE 与交付团队。",
-          en: "Growing and mid-market companies, plus independent FDEs and integrators who need white-label delivery and reusable .fdbpkg industry Fit-Outs.",
+          zh: "希望用可控成本落地本体与 AI 审批的成长型/中大型企业，以及需要复用 `.fdbpkg` 行业精装包的独立 FDE 与交付团队。",
+          en: "Growing and mid-market companies, plus independent FDEs and integrators shipping reusable .fdbpkg industry Fit-Outs.",
         },
       },
     ],
@@ -179,12 +179,12 @@ const COMPARISONS: readonly ComparisonDefinition[] = [
     },
     chooseFdbasePoints: [
       {
-        zh: "你需要数据本体、权限掩码和人工审批，但更看重 Apache-2.0 开源自主、标准 PG17 零锁定与极低硬件门槛（512 MB RAM）。",
-        en: "You want operational ontology, field masking, and HITL guardrails with Apache-2.0 freedom, standard PG17, and a 512 MB RAM footprint.",
+        zh: "你需要数据本体、权限掩码和人工审批，但更看重开源自主可控、标准 PG17 零锁定与极低硬件门槛（512 MB RAM）。",
+        en: "You want operational ontology, field masking, and HITL guardrails with open-source sovereignty, standard PG17, and a 512 MB RAM footprint.",
       },
       {
-        zh: "你是前线交付工程师 (FDE) 或软件服务商，想免费换标成自己的品牌，用 `.fdbpkg` 精装包把交付周期从几个月压缩到几天。",
-        en: "You are an FDE or agency shipping white-label workspaces to clients with reusable .fdbpkg industry Fit-Outs in days instead of quarters.",
+        zh: "你是前线交付工程师 (FDE) 或软件服务商，想用 `.fdbpkg` 精装包把行业交付周期从几个月压缩到几天（商业去标白标亦提供官方授权）。",
+        en: "You are an FDE or agency shipping reusable .fdbpkg industry Fit-Outs to clients in days instead of quarters (commercial white-label licensing available).",
       },
       {
         zh: "客户要求业务数据 100% 留在自有机房或断网内网，且随时能用标准 PostgreSQL 工具审计与备份。",
@@ -477,7 +477,7 @@ const OVERVIEW_MATRIX = [
     tool: { zh: "FDBase（开源底座）", en: "FDBase (Open Core)" },
     role: { zh: "企业数据本体 + AI 审批工作台", en: "Enterprise ontology + AI workspace" },
     footprint: { zh: "单 Go 二进制 + PG17 (512 MB)", en: "Single Go binary + PG17 (512 MB)" },
-    sovereignty: { zh: "100% 自有标准 PG17 · Apache-2.0", en: "100% standard PG17 · Apache-2.0" },
+    sovereignty: { zh: "100% 自有标准 PG17 · 开源自部署", en: "100% standard PG17 · Open Source" },
     bestFor: { zh: "中大/成长企业与 FDE 精装交付", en: "Mid-market teams & FDE delivery" },
     slug: null,
   },

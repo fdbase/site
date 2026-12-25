@@ -68,7 +68,7 @@ const PAGE_COPY = {
         id: "brand",
         title: "自由定制，升级无忧",
         points: [
-          "免费换成你自己的品牌名称、Logo 与配色，没有按人头锁功能。",
+          "支持自定义工作空间名称与配色主题，无按人头付费墙（开源版保留 FDBase 标识，完全去标白标可购商业授权）。",
           "自己加的字段与审批规则独立保存，系统升级永不覆盖。",
         ],
       },
@@ -107,7 +107,7 @@ const PAGE_COPY = {
         id: "brand",
         title: "Yours to brand, safe to upgrade",
         points: [
-          "Free to white-label with your name, logo, and colors — no seat paywalls.",
+          "Customize workspace names and color themes with zero seat paywalls (commercial white-label licensing available for full brand removal).",
           "Custom fields and rules stay untouched whenever the platform updates.",
         ],
       },

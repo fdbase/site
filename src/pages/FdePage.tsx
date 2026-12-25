@@ -105,7 +105,7 @@ const FDE_COPY: Record<Locale, FdeCopy> = {
     eyebrow: "FDE 生态与交付网络",
     title: "做一次行业精装包，零分叉交付每一家企业",
     subtitle:
-      "FDBase 将 Apache-2.0 开源底座与可复用的 .fdbpkg 行业精装包彻底解耦：前置部署工程师（FDE）与行业顾问一次沉淀业务本体即可批量交付 10+ 客户；企业客户始终拥有完整数据、代码与 L5 定制主权。",
+      "FDBase 将开源底座与可复用的 .fdbpkg 行业精装包彻底解耦：前置部署工程师（FDE）与行业顾问一次沉淀业务本体即可批量交付 10+ 客户；企业客户始终拥有完整数据、代码与 L5 定制主权。",
     heroPrimaryCta: "前往 FDE 实战营 (learn.fdbase.com)",
     heroSecondaryCta: "阅读快速开始文档",
     track1: {
@@ -136,7 +136,7 @@ const FDE_COPY: Record<Locale, FdeCopy> = {
           step: "04",
           title: "批量交付并保留客户 L5 主权",
           detail:
-            "免费换标为客户自有品牌，客户后续新增的 L5 字段与审批规则独立存放，上游升级永不覆盖。",
+            "按客户场景定制工作空间主题（完全去标白标支持商业授权），客户后续新增的 L5 字段与审批规则独立存放，上游升级永不覆盖。",
         },
       ],
       academyCta: "进入 learn.fdbase.com 实战营",
@@ -146,15 +146,15 @@ const FDE_COPY: Record<Locale, FdeCopy> = {
       eyebrow: "Track 2 · 面向企业团队与 CIO / IT 负责人",
       heading: "完全免费开源自部署，或对接认证 FDE 加速行业落地",
       summary:
-        "开源核心绝不设付费墙——所有安全能力、白标换标与 16 个签名扩展均在 Apache-2.0 协议下免费开放。你可以完全自主运行，也可以按需引入 FDE 协助梳理行业本体与私有化集成。",
+        "单企业私有化自用与全部安全微核能力永久免费开放，官方 SDK 与 16 个签名扩展均采用纯 Apache-2.0 协议。你可以完全自主运行，也可以按需引入 FDE 协助梳理行业本体，或按需获取商业白标与多租户授权。",
       selfHosted: {
-        badge: "永久免费 · Apache-2.0",
-        title: "100% 免费私有自部署",
-        subtitle: "适合具备基础 IT / 研发能力的团队直接上线使用。",
+        badge: "单企业自用永久免费",
+        title: "免费私有化自部署",
+        subtitle: "适合具备基础 IT / 研发能力的企业内部直接上线使用。",
         points: [
           "零按人头收费墙、零企业级安全功能锁（双 UID 隔离、OSP/PSP、HITL 全部开源）",
-          "免费白标换标：自由替换企业名称、Logo 与配色主题",
-          "全量包含 16/16 官方签名扩展（10 Gold 插件 + 3 模板 + 3 主题）",
+          "支持单企业自用及保留官方标识的单客户定制交付；完全去标白标与多租户 SaaS 支持商业授权",
+          "全量包含 16/16 官方纯 Apache-2.0 签名扩展（10 Gold 插件 + 3 模板 + 3 主题）",
           "支持 Docker、Linux systemd、Kubernetes Helm 及完全断网气隙部署",
         ],
         primaryCta: "立即免费部署",
@@ -209,7 +209,7 @@ const FDE_COPY: Record<Locale, FdeCopy> = {
     eyebrow: "FDE Ecosystem & Delivery Hub",
     title: "Build industry fit-outs once. Deliver to every client without core forks.",
     subtitle:
-      "FDBase cleanly separates the Apache-2.0 open core from reusable .fdbpkg Fit-Out packs. Forward-Deployed Engineers (FDEs) package vertical expertise once to serve 10+ enterprise clients, while every customer retains full data and L5 customization sovereignty.",
+      "FDBase cleanly separates the open-source core from reusable .fdbpkg Fit-Out packs. Forward-Deployed Engineers (FDEs) package vertical expertise once to serve 10+ enterprise clients, while every customer retains full data and L5 customization sovereignty.",
     heroPrimaryCta: "Visit FDE Academy (learn.fdbase.com)",
     heroSecondaryCta: "Read Quickstart Docs",
     track1: {
@@ -240,7 +240,7 @@ const FDE_COPY: Record<Locale, FdeCopy> = {
           step: "04",
           title: "Deploy & Retain L5 Sovereignty",
           detail:
-            "White-label freely for each client; tenant-specific L5 fields and rules stay untouched across every upstream upgrade.",
+            "Customize workspace themes per client (commercial white-label licenses available for full brand removal); tenant-specific L5 fields and rules stay untouched across every upstream upgrade.",
         },
       ],
       academyCta: "Explore learn.fdbase.com",
@@ -248,17 +248,17 @@ const FDE_COPY: Record<Locale, FdeCopy> = {
     },
     track2: {
       eyebrow: "Track 2 · For Enterprise Teams & IT Leaders",
-      heading: "100% free Apache-2.0 self-hosting — or FDE-assisted turnkey delivery",
+      heading: "Free single-tenant open-source self-hosting — or FDE-assisted turnkey delivery",
       summary:
-        "Zero paywalls on the core platform. Security controls, white-labeling, and all 16 signed registry packages are free forever under Apache-2.0. Self-host independently, or work with certified FDEs for vertical ontology modeling and private rollout.",
+        "Zero seat paywalls on the core platform. Security controls are free for single-organization self-hosting, and official SDKs plus all 16 signed registry packages are pure Apache-2.0. Commercial licensing is available for full white-labeling and multi-tenant SaaS.",
       selfHosted: {
-        badge: "Free Forever · Apache-2.0",
-        title: "100% Free Self-Hosted",
+        badge: "Free Single-Tenant Self-Hosting",
+        title: "Free Self-Hosted Open Source",
         subtitle: "Built for teams with in-house engineering or IT ready to deploy directly.",
         points: [
           "Zero seat paywalls and zero security feature locks (Dual-UID, OSP/PSP, HITL included)",
-          "Free white-label branding: swap in your own name, logo, and color palette",
-          "All 16/16 signed registry packages included (10 Gold plugins + 3 templates + 3 themes)",
+          "Free for internal use and single-client delivery with FDBase attribution; commercial licenses available for full white-labeling & multi-tenant SaaS",
+          "All 16/16 pure Apache-2.0 signed registry packages included (10 Gold plugins + 3 templates + 3 themes)",
           "Deploy via Docker, Linux systemd, Kubernetes Helm, or fully air-gapped bundles",
         ],
         primaryCta: "Deploy Self-Hosted",

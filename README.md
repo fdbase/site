@@ -49,4 +49,4 @@ pnpm run deploy
 
 ## License
 
-Apache License 2.0 — see [LICENSE](LICENSE).
+**All Rights Reserved** — Copyright © 2026 **Ningbo Xinghe Chuangzhi Technology Co., Ltd. (宁波星核创智科技有限公司)**. See [LICENSE](LICENSE). This repository hosts the official FDBase website and brand assets and is not licensed for third-party cloning or commercial redistribution.

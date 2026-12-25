@@ -105,7 +105,7 @@ interface SecurityCopy {
 const SECURITY_COPY: Record<Locale, SecurityCopy> = {
   zh: {
     eyebrow: "企业信息安全与 CTO 审阅简报",
-    versionTag: "FDBase v0.8.0 · Apache-2.0",
+    versionTag: "FDBase v0.8.0 · Open Source",
     title: "安全架构与独立核验",
     subtitle:
       "面向安全团队与架构师的单页审查包。不堆砌虚构合规徽章——每一项隔离边界、权限约束与签名链路均可直接从源码与制品独立复核。",
@@ -265,7 +265,7 @@ fdbase-conformance verify ./ext-conn-feishu-docs-0.8.0-linux-amd64.fdbpkg \\
   },
   en: {
     eyebrow: "Enterprise InfoSec & CTO Review Packet",
-    versionTag: "FDBase v0.8.0 · Apache-2.0",
+    versionTag: "FDBase v0.8.0 · Open Source",
     title: "Security Architecture & Verification",
     subtitle:
       "A single-page review packet for InfoSec and architecture teams. Zero fabricated compliance badges — every isolation boundary, access rule, and signature chain can be independently verified from source and signed artifacts.",

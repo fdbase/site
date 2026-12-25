@@ -400,4 +400,55 @@ describe("fdbase-ingest-worker (ADR-0009)", () => {
     assert.equal(delRes.status, 200);
     assert.equal(db.telemetryDaily.size, 0);
   });
+
+  it("dispatches native Cloudflare email alerts for feedback/crashes, sends user receipt, and supports /admin/api/test-email", async () => {
+    const sent: Array<{ to: string | string[]; subject: string }> = [];
+    const mailEnv: Env = {
+      ...env,
+      ALERT_EMAIL_TO: "support@fdbase.com",
+      EMAIL: {
+        async send(msg) {
+          sent.push({ to: msg.to, subject: msg.subject });
+          return { messageId: `msg-${sent.length}` };
+        },
+      },
+    };
+
+    const fbRes = await worker.fetch(
+      new Request("https://ingest.fdbase.com/v1/feedback", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "CF-Connecting-IP": "4.4.4.4" },
+        body: JSON.stringify({
+          schema_version: 1,
+          install_id: "install-mail-0001",
+          client: "web",
+          category: "bug",
+          description: "Export button unresponsive",
+          contact: "user@example.com",
+        }),
+      }),
+      mailEnv,
+    );
+    assert.equal(fbRes.status, 201);
+    assert.equal(sent.length, 2);
+    assert.equal(sent[0]?.to, "support@fdbase.com");
+    assert.equal(sent[1]?.to, "user@example.com");
+
+    const testRes = await worker.fetch(
+      new Request("https://ingest.fdbase.com/admin/api/test-email", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: "Bearer super-secret-admin-token-for-tests",
+        },
+        body: JSON.stringify({}),
+      }),
+      mailEnv,
+    );
+    assert.equal(testRes.status, 200);
+    const body = (await testRes.json()) as { ok: boolean; to: string; messageId?: string };
+    assert.equal(body.ok, true);
+    assert.equal(body.to, "support@fdbase.com");
+    assert.equal(body.messageId, "msg-3");
+  });
 });

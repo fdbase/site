@@ -1,8 +1,13 @@
-import { ArrowRight, ArrowUpRight, Moon, Sun } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Maximize2, Moon, Sun } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { lazy, type MouseEvent, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { FdbaseMark } from "./components/FdbaseMark";
 import { FeaturedExtensions } from "./components/FeaturedExtensions";
+import {
+  ApprovalGuardVisual,
+  BrandOwnVisual,
+  DataUnifyVisual,
+} from "./components/FeatureVisuals";
 import { HeroStage } from "./components/HeroStage";
 import { COPY, GALLERY_ORDER, LINKS, type Locale } from "./content";
 import { getExtensionTitle } from "./data/extensionCopy";
@@ -14,7 +19,6 @@ import {
   TONE_SPRING_SNAPPY,
   ToneButton,
   ToneCollapse,
-  ToneCopyButton,
   ToneIconMenu,
   ToneLocaleContext,
   ToneMotionRoot,
@@ -283,6 +287,9 @@ export function App() {
     [route.name, t.nav],
   );
 
+  const execShot = t.screenshots["dashboard-exec"];
+  const mobileShot = t.screenshots["mobile-showcase"];
+
   return (
     <ToneMotionRoot>
       <ToneLocaleContext.Provider value={locale}>
@@ -439,20 +446,20 @@ export function App() {
           <main className="flex-1">
             {route.name === "home" ? (
               <>
-                {/* 1. Hero + Product Stage */}
-                <section className={`${CONTAINER} pt-10 pb-16 sm:pt-14 sm:pb-24`}>
-                  <div className="max-w-[720px]">
+                {/* 1. Hero + Live Product Stage */}
+                <section className={`${CONTAINER} pt-10 pb-16 sm:pt-16 sm:pb-24`}>
+                  <div className="max-w-[740px]">
                     <h1
                       className={
                         locale === "zh"
-                          ? "text-[clamp(2rem,4.4vw,3.2rem)] leading-[1.16] font-semibold tracking-tight text-[var(--tone-ink)]"
-                          : "text-[clamp(2.2rem,4.6vw,3.5rem)] leading-[1.08] font-semibold tracking-tight text-[var(--tone-ink)]"
+                          ? "text-[clamp(2.15rem,4.8vw,3.45rem)] leading-[1.14] font-semibold tracking-tight text-[var(--tone-ink)]"
+                          : "text-[clamp(2.3rem,5vw,3.7rem)] leading-[1.06] font-semibold tracking-tight text-[var(--tone-ink)]"
                       }
                     >
                       {t.hero.title}
                     </h1>
 
-                    <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+                    <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
                       <ToneButton
                         variant="primary"
                         size="md"
@@ -483,81 +490,145 @@ export function App() {
                   />
                 </section>
 
-                {/* 2. Three Core Pillars */}
+                {/* 2. Three Visual Value Cards (Custom SVG Diagrams) */}
                 <section className={`${CONTAINER} pb-16 sm:pb-24`}>
-                  <div className="border-t border-[var(--tone-border-subtle)] pt-14 sm:pt-20">
-                    <div className="flex items-baseline justify-between gap-4">
-                      <h2 className="text-[24px] leading-[1.24] font-semibold text-[var(--tone-ink)] sm:text-[28px]">
-                        {t.valueSection.title}
-                      </h2>
+                  <div className="grid gap-5 md:grid-cols-3">
+                    {t.valueCards.map((card) => (
+                      <article key={card.id} className="tone-card flex flex-col overflow-hidden">
+                        {card.id === "unify" ? (
+                          <DataUnifyVisual />
+                        ) : card.id === "guard" ? (
+                          <ApprovalGuardVisual locale={locale} />
+                        ) : (
+                          <BrandOwnVisual locale={locale} />
+                        )}
 
-                      <a
-                        href="/architecture"
-                        onClick={handleInternalLink("/architecture")}
-                        className="tone-focus tone-link-transition tone-touch-target inline-flex shrink-0 items-center gap-1.5 rounded-[var(--tone-radius-sm)] py-1 text-[14px] font-medium text-[var(--tone-ink)] hover:text-[var(--tone-ink-secondary)]"
-                      >
-                        <span>{t.valueSection.moreLink}</span>
-                        <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
-                      </a>
-                    </div>
-
-                    <div className="mt-8 grid gap-x-10 gap-y-8 md:grid-cols-3">
-                      {t.valueSection.pillars.map((pillar) => (
-                        <div key={pillar.title} className="space-y-2">
-                          <h3 className="text-[16px] font-semibold text-[var(--tone-ink)]">
-                            {pillar.title}
-                          </h3>
-                          <p className="text-[14.5px] leading-[1.68] text-[var(--tone-ink-secondary)]">
-                            {pillar.detail}
+                        <div className="p-5">
+                          <h2 className="text-[16.5px] leading-[1.35] font-semibold text-[var(--tone-ink)]">
+                            {card.title}
+                          </h2>
+                          <p className="mt-2 text-[14px] leading-[1.65] text-[var(--tone-ink-secondary)]">
+                            {card.detail}
                           </p>
                         </div>
-                      ))}
-                    </div>
+                      </article>
+                    ))}
                   </div>
                 </section>
 
-                {/* 3. Extension Store */}
+                {/* 3. Real Surfaces Bento: Executive Overview + Mobile Approvals */}
+                <section className={`${CONTAINER} pb-16 sm:pb-24`}>
+                  <div className="grid gap-5 lg:grid-cols-[1.45fr_1fr]">
+                    <article className="tone-card tone-pressable tone-press-card group flex flex-col overflow-hidden">
+                      <ToneButton
+                        variant="ghost"
+                        onClick={() => openLightbox("dashboard-exec", false)}
+                        aria-label={`${t.hero.inspectLabel}: ${execShot.title}`}
+                        className="block aspect-[16/10] h-auto w-full cursor-zoom-in overflow-hidden rounded-none border-0 border-b border-[var(--tone-border-subtle)] bg-[var(--tone-bg-stage)] p-0 text-left hover:bg-[var(--tone-bg-stage)] active:scale-100 [&>.tone-btn-label]:block [&>.tone-btn-label]:h-full"
+                      >
+                        <img
+                          src={execShot.lightSrc}
+                          alt={execShot.title}
+                          width={1440}
+                          height={900}
+                          loading="lazy"
+                          decoding="async"
+                          className="tone-img-zoom block h-full w-full object-cover object-top dark:brightness-[0.94] dark:contrast-[1.02]"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="tone-glass-media tone-hover-reveal pointer-events-none absolute right-3 bottom-3 inline-flex h-8 w-8 items-center justify-center rounded-[var(--tone-radius-pill)]"
+                        >
+                          <Maximize2 className="h-3.5 w-3.5" strokeWidth={1.6} />
+                        </span>
+                      </ToneButton>
+
+                      <div className="px-5 py-4">
+                        <h2 className="text-[16px] font-semibold text-[var(--tone-ink)]">
+                          {t.surfacesSection.execTitle}
+                        </h2>
+                      </div>
+                    </article>
+
+                    <article className="tone-card tone-pressable tone-press-card group flex flex-col overflow-hidden">
+                      <ToneButton
+                        variant="ghost"
+                        onClick={() => openLightbox("mobile-showcase", false)}
+                        aria-label={`${t.hero.inspectLabel}: ${mobileShot.title}`}
+                        className="block aspect-[16/10] h-auto w-full cursor-zoom-in overflow-hidden rounded-none border-0 border-b border-[var(--tone-border-subtle)] bg-[var(--tone-bg-subtle)] px-8 pt-6 p-0 text-left hover:bg-[var(--tone-bg-subtle)] active:scale-100 lg:aspect-auto lg:flex-1 [&>.tone-btn-label]:block [&>.tone-btn-label]:h-full"
+                      >
+                        <img
+                          src={mobileShot.lightSrc}
+                          alt={mobileShot.title}
+                          width={390}
+                          height={844}
+                          loading="lazy"
+                          decoding="async"
+                          className="mx-auto block h-full max-h-[340px] w-auto rounded-t-[16px] object-cover object-top shadow-[var(--tone-shadow-card)] dark:brightness-[0.94] dark:contrast-[1.02]"
+                        />
+                        <span
+                          aria-hidden="true"
+                          className="tone-glass-media tone-hover-reveal pointer-events-none absolute right-3 bottom-3 inline-flex h-8 w-8 items-center justify-center rounded-[var(--tone-radius-pill)]"
+                        >
+                          <Maximize2 className="h-3.5 w-3.5" strokeWidth={1.6} />
+                        </span>
+                      </ToneButton>
+
+                      <div className="px-5 py-4">
+                        <h2 className="text-[16px] font-semibold text-[var(--tone-ink)]">
+                          {t.surfacesSection.mobileTitle}
+                        </h2>
+                      </div>
+                    </article>
+                  </div>
+                </section>
+
+                {/* 4. App Store Grid (8 Curated Branded Apps) */}
                 <FeaturedExtensions
                   locale={locale}
                   entries={registryEntries}
                   onNavigate={navigate}
                 />
 
-                {/* 4. Minimal Self-Host */}
+                {/* 5. Clean Non-Technical Closing CTA */}
                 <section className={`${CONTAINER} pb-20 sm:pb-28`}>
-                  <div className="border-t border-[var(--tone-border-subtle)] pt-14 sm:pt-20">
-                    <div className="grid gap-8 lg:grid-cols-[1fr_1.15fr] lg:items-center">
-                      <div>
-                        <h2 className="text-[24px] leading-[1.24] font-semibold text-[var(--tone-ink)] sm:text-[28px]">
-                          {t.quickStartSection.title}
-                        </h2>
+                  <div className="rounded-[var(--tone-radius-xl)] border border-[var(--tone-border-subtle)] bg-[var(--tone-bg-subtle)] px-6 py-12 text-center sm:px-12 sm:py-16">
+                    <div className="flex justify-center">
+                      <FdbaseMark size={34} />
+                    </div>
 
-                        <div className="mt-5">
-                          <a
-                            href="/download"
-                            onClick={handleInternalLink("/download")}
-                            className="tone-focus tone-link-transition tone-touch-target inline-flex items-center gap-1.5 rounded-[var(--tone-radius-sm)] text-[14px] font-medium text-[var(--tone-ink)] hover:text-[var(--tone-ink-secondary)]"
-                          >
-                            <span>{t.quickStartSection.downloadCta}</span>
-                            <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
-                          </a>
-                        </div>
-                      </div>
+                    <h2 className="mx-auto mt-5 max-w-[540px] text-[24px] leading-[1.24] font-semibold text-[var(--tone-ink)] sm:text-[30px]">
+                      {t.closingSection.title}
+                    </h2>
 
-                      <div className="tone-card flex items-start justify-between gap-3 overflow-hidden bg-[var(--tone-bg-subtle)] px-4 py-4">
-                        <pre className="min-w-0 flex-1 overflow-x-auto font-mono text-[13px] leading-[1.75] text-[var(--tone-ink)]">
-                          <code>{t.quickStartSection.command}</code>
-                        </pre>
-                        <ToneCopyButton
-                          value={t.quickStartSection.command}
-                          label={t.quickStartSection.copyLabel}
-                          copiedLabel={t.quickStartSection.copiedLabel}
-                          failedLabel={t.quickStartSection.copyFailedLabel}
-                          variant="secondary"
-                          size="sm"
-                          className="shrink-0"
-                        />
-                      </div>
+                    <div className="mt-7 flex flex-wrap items-center justify-center gap-x-5 gap-y-3">
+                      <ToneButton
+                        variant="primary"
+                        size="md"
+                        className="h-10"
+                        render={<a href={LINKS.liveDemo} target="_blank" rel="noreferrer" />}
+                      >
+                        <span>{t.closingSection.primaryCta}</span>
+                        <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
+                      </ToneButton>
+
+                      <a
+                        href="/download"
+                        onClick={handleInternalLink("/download")}
+                        className="tone-focus tone-link-transition tone-touch-target inline-flex min-h-10 items-center gap-1 rounded-[var(--tone-radius-sm)] px-1 text-[14.5px] font-medium text-[var(--tone-ink)] hover:text-[var(--tone-ink-secondary)]"
+                      >
+                        <span>{t.closingSection.secondaryCta}</span>
+                        <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.7} />
+                      </a>
+
+                      <a
+                        href="/architecture"
+                        onClick={handleInternalLink("/architecture")}
+                        className="tone-focus tone-link-transition tone-touch-target inline-flex min-h-10 items-center gap-1 rounded-[var(--tone-radius-sm)] px-1 text-[14.5px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
+                      >
+                        <span>{t.closingSection.securityCta}</span>
+                        <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.7} />
+                      </a>
                     </div>
                   </div>
                 </section>

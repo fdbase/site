@@ -137,7 +137,7 @@ export function ExtensionsPage({ locale, entries, onNavigate }: ExtensionsPagePr
     <div className={`${CONTAINER} pt-10 pb-20 sm:pt-14 sm:pb-24`}>
       <header className="flex items-baseline justify-between gap-4">
         <h1 className="text-[clamp(1.9rem,3.6vw,2.65rem)] leading-[1.15] font-semibold text-[var(--tone-ink)]">
-          {isZh ? "扩展商店" : "Store"}
+          {isZh ? "应用商店" : "Store"}
         </h1>
 
         <a
@@ -146,7 +146,7 @@ export function ExtensionsPage({ locale, entries, onNavigate }: ExtensionsPagePr
           rel="noreferrer"
           className="tone-focus tone-link-transition tone-touch-target inline-flex shrink-0 items-center gap-1 rounded-[var(--tone-radius-sm)] text-[14px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
         >
-          <span>{isZh ? "提交扩展" : "Submit"}</span>
+          <span>{isZh ? "提交应用" : "Submit"}</span>
           <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
         </a>
       </header>

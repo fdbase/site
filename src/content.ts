@@ -15,7 +15,8 @@ export interface StageTab {
   screenshotId: string;
 }
 
-export interface ValuePillar {
+export interface ValueCard {
+  id: "unify" | "guard" | "own";
   title: string;
   detail: string;
 }
@@ -50,18 +51,16 @@ export interface SiteCopy {
     inspectLabel: string;
     stageTabs: StageTab[];
   };
-  valueSection: {
-    title: string;
-    moreLink: string;
-    pillars: ValuePillar[];
+  valueCards: ValueCard[];
+  surfacesSection: {
+    execTitle: string;
+    mobileTitle: string;
   };
-  quickStartSection: {
+  closingSection: {
     title: string;
-    command: string;
-    copyLabel: string;
-    copiedLabel: string;
-    copyFailedLabel: string;
-    downloadCta: string;
+    primaryCta: string;
+    secondaryCta: string;
+    securityCta: string;
   };
   deploySection: {
     copyLabel: string;
@@ -108,65 +107,67 @@ export const GALLERY_ORDER: readonly string[] = [
   "approvals-workbench",
   "workflows-canvas",
   "meetings-sync",
+  "dashboard-exec",
+  "mobile-showcase",
 ];
 
 export const COPY: Record<Locale, SiteCopy> = {
   zh: {
-    metaTitle: "FDBase — 让 AI 安全接入企业真实业务",
+    metaTitle: "FDBase — 让 AI 真正帮公司干活",
     routeTitles: {
-      home: "FDBase — 让 AI 安全接入企业真实业务",
-      extensions: "扩展商店 — FDBase",
-      download: "下载与部署 — FDBase",
-      architecture: "安全与原理 — FDBase",
+      home: "FDBase — 让 AI 真正帮公司干活",
+      extensions: "应用商店 — FDBase",
+      download: "下载 — FDBase",
+      architecture: "安全 — FDBase",
     },
     nav: {
-      extensions: "扩展商店",
-      download: "下载与部署",
-      architecture: "安全与原理",
+      extensions: "应用商店",
+      download: "下载",
+      architecture: "安全",
       liveDemo: "在线体验",
       courses: "实战营",
       menuOpen: "打开菜单",
       menuClose: "关闭菜单",
     },
     hero: {
-      title: "让 AI 安全接入企业真实业务",
-      primaryCta: "在线体验",
-      secondaryCta: "下载与部署",
+      title: "让 AI 真正帮公司干活",
+      primaryCta: "免费在线体验",
+      secondaryCta: "下载客户端",
       inspectLabel: "全屏查看",
       stageTabs: [
         { id: "hub-ai", label: "AI 助手", screenshotId: "hub-ai" },
-        { id: "tables-grid", label: "业务数据", screenshotId: "tables-grid" },
+        { id: "tables-grid", label: "业务表", screenshotId: "tables-grid" },
         { id: "approvals-workbench", label: "人工审批", screenshotId: "approvals-workbench" },
         { id: "workflows-canvas", label: "自动化", screenshotId: "workflows-canvas" },
         { id: "meetings-sync", label: "AI 会议", screenshotId: "meetings-sync" },
       ],
     },
-    valueSection: {
-      title: "核心能力",
-      moreLink: "安全与原理",
-      pillars: [
-        {
-          title: "接通真实数据",
-          detail: "统一接入业务表、ERP 与合同文档，AI 基于实时数据干活。",
-        },
-        {
-          title: "权限与审批兜底",
-          detail: "按角色隐藏敏感字段，关键修改必须先经人工确认。",
-        },
-        {
-          title: "私有部署，免费白标",
-          detail: "跑在自己的服务器，自由替换品牌名称、Logo 与配色。",
-        },
-      ],
+    valueCards: [
+      {
+        id: "unify",
+        title: "公司资料全接通",
+        detail: "连接飞书、表格、合同与 ERP，AI 查数和写方案有据可查。",
+      },
+      {
+        id: "guard",
+        title: "谁能看、谁能改，你说了算",
+        detail: "成本价按岗位自动隐藏，改价、付款先经人工同意再执行。",
+      },
+      {
+        id: "own",
+        title: "留在自己家，换成自己牌",
+        detail: "数据完全归你掌控，免费替换成你自己的品牌、Logo 和配色。",
+      },
+    ],
+    surfacesSection: {
+      execTitle: "全局进度与 AI 花费，一目了然",
+      mobileTitle: "出门在外，手机也能批单",
     },
-    quickStartSection: {
-      title: "部署到自己的服务器",
-      command: `git clone https://github.com/fdbase/fdbase.git && cd fdbase
-cp .env.example .env && make docker-up`,
-      copyLabel: "复制",
-      copiedLabel: "已复制",
-      copyFailedLabel: "失败",
-      downloadCta: "桌面端与更多部署方式",
+    closingSection: {
+      title: "几分钟，给团队用上专属 AI 工作台",
+      primaryCta: "免费在线体验",
+      secondaryCta: "下载客户端",
+      securityCta: "了解安全保障",
     },
     deploySection: {
       copyLabel: "复制",
@@ -206,9 +207,9 @@ make dev-server`,
     footer: {
       license: "Apache-2.0",
       links: {
-        extensions: "扩展商店",
-        download: "下载与部署",
-        architecture: "安全与原理",
+        extensions: "应用商店",
+        download: "下载",
+        architecture: "安全",
         live: "在线体验",
         courses: "实战营",
         github: "GitHub",
@@ -232,7 +233,7 @@ make dev-server`,
       "tables-grid": {
         id: "tables-grid",
         lightSrc: "/screenshots/tables-grid-light.webp",
-        title: "业务数据",
+        title: "业务表",
         aspect: "desktop",
       },
       "approvals-workbench": {
@@ -254,13 +255,25 @@ make dev-server`,
         title: "AI 会议",
         aspect: "desktop",
       },
+      "dashboard-exec": {
+        id: "dashboard-exec",
+        lightSrc: "/screenshots/dashboard-exec-light.webp",
+        title: "经营看板",
+        aspect: "desktop",
+      },
+      "mobile-showcase": {
+        id: "mobile-showcase",
+        lightSrc: "/screenshots/mobile-showcase-390.webp",
+        title: "手机端",
+        aspect: "mobile",
+      },
     },
   },
 
   en: {
-    metaTitle: "FDBase — Connect AI safely to your real business",
+    metaTitle: "FDBase — Put AI to work on your real business",
     routeTitles: {
-      home: "FDBase — Connect AI safely to your real business",
+      home: "FDBase — Put AI to work on your real business",
       extensions: "Store — FDBase",
       download: "Download — FDBase",
       architecture: "Security — FDBase",
@@ -275,44 +288,44 @@ make dev-server`,
       menuClose: "Close menu",
     },
     hero: {
-      title: "Connect AI safely to your real business",
+      title: "Put AI to work on your real business",
       primaryCta: "Try Live Demo",
-      secondaryCta: "Download & Deploy",
+      secondaryCta: "Download App",
       inspectLabel: "View full screen",
       stageTabs: [
         { id: "hub-ai", label: "AI Assistant", screenshotId: "hub-ai" },
-        { id: "tables-grid", label: "Business Data", screenshotId: "tables-grid" },
+        { id: "tables-grid", label: "Tables", screenshotId: "tables-grid" },
         { id: "approvals-workbench", label: "Approvals", screenshotId: "approvals-workbench" },
         { id: "workflows-canvas", label: "Automation", screenshotId: "workflows-canvas" },
         { id: "meetings-sync", label: "AI Meetings", screenshotId: "meetings-sync" },
       ],
     },
-    valueSection: {
-      title: "Core capabilities",
-      moreLink: "Security",
-      pillars: [
-        {
-          title: "Grounded in live data",
-          detail: "Unify tables, ERPs, and documents so AI works from live records.",
-        },
-        {
-          title: "Permissions & approvals",
-          detail: "Hide sensitive fields by role and pause key edits for human sign-off.",
-        },
-        {
-          title: "Self-hosted & white-label",
-          detail: "Run on your own server with your own brand, logo, and colors.",
-        },
-      ],
+    valueCards: [
+      {
+        id: "unify",
+        title: "All your business data, connected",
+        detail: "Link docs, spreadsheets, contracts, and ERPs so AI answers from real records.",
+      },
+      {
+        id: "guard",
+        title: "Clear permissions, human approval",
+        detail: "Hide cost prices by role and require human sign-off before key changes run.",
+      },
+      {
+        id: "own",
+        title: "Owned by you, under your brand",
+        detail: "Keep data on your own server and swap in your own name, logo, and colors.",
+      },
+    ],
+    surfacesSection: {
+      execTitle: "Track progress and AI spend at a glance",
+      mobileTitle: "Approve requests from your phone anywhere",
     },
-    quickStartSection: {
-      title: "Run on your own server",
-      command: `git clone https://github.com/fdbase/fdbase.git && cd fdbase
-cp .env.example .env && make docker-up`,
-      copyLabel: "Copy",
-      copiedLabel: "Copied",
-      copyFailedLabel: "Failed",
-      downloadCta: "Desktop apps & more options",
+    closingSection: {
+      title: "Give your team a private AI workspace in minutes",
+      primaryCta: "Try Live Demo",
+      secondaryCta: "Download App",
+      securityCta: "Security & Trust",
     },
     deploySection: {
       copyLabel: "Copy",
@@ -378,7 +391,7 @@ make dev-server`,
       "tables-grid": {
         id: "tables-grid",
         lightSrc: "/screenshots/tables-grid-light.webp",
-        title: "Business Data",
+        title: "Tables",
         aspect: "desktop",
       },
       "approvals-workbench": {
@@ -399,6 +412,18 @@ make dev-server`,
         darkSrc: "/screenshots/meetings-sync-dark.webp",
         title: "AI Meetings",
         aspect: "desktop",
+      },
+      "dashboard-exec": {
+        id: "dashboard-exec",
+        lightSrc: "/screenshots/dashboard-exec-light.webp",
+        title: "Overview",
+        aspect: "desktop",
+      },
+      "mobile-showcase": {
+        id: "mobile-showcase",
+        lightSrc: "/screenshots/mobile-showcase-390.webp",
+        title: "Mobile",
+        aspect: "mobile",
       },
     },
   },

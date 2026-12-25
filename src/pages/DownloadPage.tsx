@@ -1,13 +1,12 @@
-import {
-  ArrowUpRight,
-  Download,
-  Laptop,
-  Monitor,
-  Smartphone,
-  Terminal,
-} from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { useEffect, useState } from "react";
 import { DeployTerminal } from "../components/DeployTerminal";
+import {
+  AndroidLogo,
+  AppleLogo,
+  LinuxLogo,
+  WindowsLogo,
+} from "../components/PlatformIcons";
 import { COPY, LINKS, type Locale } from "../content";
 import { ToneButton } from "../tone";
 
@@ -40,59 +39,66 @@ function compareSemver(a: string, b: string): number {
 
 const PAGE_COPY = {
   zh: {
-    title: "下载与部署",
-    primaryCta: "下载桌面端",
-    serverJump: "服务器部署",
+    title: "下载 FDBase",
+    primaryCta: "下载电脑客户端",
+    liveCta: "网页版直接用",
     desktop: {
-      title: "桌面端",
-      allReleases: "全部版本",
+      title: "电脑端",
+      allReleases: "历史版本",
       platforms: [
-        { id: "macos", name: "macOS", spec: "Apple Silicon · macOS 13+", cta: "下载 .dmg" },
-        { id: "windows", name: "Windows", spec: "Windows 10 / 11 (64 位)", cta: "下载 .exe" },
+        { id: "macos", name: "macOS", spec: "Apple Silicon", cta: "下载 macOS 版" },
+        { id: "windows", name: "Windows", spec: "Windows 10 / 11", cta: "下载 Windows 版" },
         { id: "linux", name: "Linux", spec: "AppImage · .deb", cta: "下载 Linux 版" },
       ],
     },
     mobile: {
       title: "手机端",
       clients: [
-        { id: "android", name: "Android", cta: "GitHub" },
-        { id: "ios", name: "iOS", cta: "GitHub" },
+        { id: "ios", name: "iOS", cta: "前往获取" },
+        { id: "android", name: "Android", cta: "前往获取" },
       ],
     },
     server: {
-      title: "服务器部署",
+      summary: "企业私有部署（供 IT 团队使用）",
     },
   },
   en: {
-    title: "Download & Deploy",
+    title: "Download FDBase",
     primaryCta: "Download Desktop",
-    serverJump: "Server deploy",
+    liveCta: "Open Web App",
     desktop: {
       title: "Desktop",
       allReleases: "All releases",
       platforms: [
-        { id: "macos", name: "macOS", spec: "Apple Silicon · macOS 13+", cta: "Download .dmg" },
-        { id: "windows", name: "Windows", spec: "Windows 10 / 11 (64-bit)", cta: "Download .exe" },
-        { id: "linux", name: "Linux", spec: "AppImage · .deb", cta: "Download Linux" },
+        { id: "macos", name: "macOS", spec: "Apple Silicon", cta: "Download for macOS" },
+        { id: "windows", name: "Windows", spec: "Windows 10 / 11", cta: "Download for Windows" },
+        { id: "linux", name: "Linux", spec: "AppImage · .deb", cta: "Download for Linux" },
       ],
     },
     mobile: {
       title: "Mobile",
       clients: [
-        { id: "android", name: "Android", cta: "GitHub" },
-        { id: "ios", name: "iOS", cta: "GitHub" },
+        { id: "ios", name: "iOS", cta: "Get App" },
+        { id: "android", name: "Android", cta: "Get App" },
       ],
     },
     server: {
-      title: "Server",
+      summary: "Self-host on your company server (for IT)",
     },
   },
 } as const;
 
-function PlatformIcon({ id }: { id: string }) {
-  if (id === "macos") return <Laptop className="h-4 w-4 text-[var(--tone-ink-secondary)]" strokeWidth={1.6} />;
-  if (id === "windows") return <Monitor className="h-4 w-4 text-[var(--tone-ink-secondary)]" strokeWidth={1.6} />;
-  return <Terminal className="h-4 w-4 text-[var(--tone-ink-secondary)]" strokeWidth={1.6} />;
+function OsBrandIcon({ id }: { id: string }) {
+  if (id === "macos" || id === "ios") {
+    return <AppleLogo className="h-5 w-5 text-[var(--tone-ink)]" />;
+  }
+  if (id === "windows") {
+    return <WindowsLogo className="h-4.5 w-4.5 text-[var(--tone-accent)]" />;
+  }
+  if (id === "android") {
+    return <AndroidLogo className="h-5 w-5 text-[#3DDC84]" />;
+  }
+  return <LinuxLogo className="h-5 w-5 text-[var(--tone-ink)]" />;
 }
 
 export function DownloadPage({ locale }: DownloadPageProps) {
@@ -152,10 +158,13 @@ export function DownloadPage({ locale }: DownloadPageProps) {
           </ToneButton>
 
           <a
-            href="#server-deploy"
-            className="tone-focus tone-link-transition tone-touch-target inline-flex min-h-10 items-center rounded-[var(--tone-radius-sm)] px-1 text-[14.5px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
+            href={LINKS.liveDemo}
+            target="_blank"
+            rel="noreferrer"
+            className="tone-focus tone-link-transition tone-touch-target inline-flex min-h-10 items-center gap-1 rounded-[var(--tone-radius-sm)] px-1 text-[14.5px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
           >
-            {t.serverJump}
+            <span>{t.liveCta}</span>
+            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
           </a>
         </div>
       </section>
@@ -182,21 +191,16 @@ export function DownloadPage({ locale }: DownloadPageProps) {
             {t.desktop.platforms.map((platform) => (
               <article
                 key={platform.id}
-                className="tone-card flex flex-col justify-between gap-5 p-5"
+                className="tone-card flex flex-col justify-between gap-6 p-5"
               >
-                <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="inline-flex items-center gap-2">
-                      <PlatformIcon id={platform.id} />
-                      <h3 className="text-[15.5px] font-semibold text-[var(--tone-ink)]">
-                        {platform.name}
-                      </h3>
-                    </div>
-                    <span className="tone-tabular font-mono text-[12px] text-[var(--tone-ink-faint)]">
-                      {versionBadge}
-                    </span>
+                <div className="flex items-center gap-3">
+                  <OsBrandIcon id={platform.id} />
+                  <div>
+                    <h3 className="text-[16px] font-semibold text-[var(--tone-ink)]">
+                      {platform.name}
+                    </h3>
+                    <p className="text-[12.5px] text-[var(--tone-ink-muted)]">{platform.spec}</p>
                   </div>
-                  <p className="mt-1.5 text-[13px] text-[var(--tone-ink-muted)]">{platform.spec}</p>
                 </div>
 
                 <ToneButton
@@ -227,11 +231,11 @@ export function DownloadPage({ locale }: DownloadPageProps) {
                 href={LINKS.mobile}
                 target="_blank"
                 rel="noreferrer"
-                className="tone-card tone-pressable tone-press-card tone-focus flex items-center justify-between gap-4 px-5 py-4 hover:border-[var(--tone-border-strong)]"
+                className="tone-card tone-pressable tone-press-card tone-focus flex items-center justify-between gap-4 p-5 hover:border-[var(--tone-border-strong)]"
               >
-                <div className="inline-flex items-center gap-2.5">
-                  <Smartphone className="h-4 w-4 text-[var(--tone-ink-secondary)]" strokeWidth={1.6} />
-                  <span className="text-[15.5px] font-semibold text-[var(--tone-ink)]">
+                <div className="flex items-center gap-3">
+                  <OsBrandIcon id={client.id} />
+                  <span className="text-[16px] font-semibold text-[var(--tone-ink)]">
                     {client.name}
                   </span>
                 </div>
@@ -246,19 +250,22 @@ export function DownloadPage({ locale }: DownloadPageProps) {
         </div>
       </section>
 
+      {/* Progressive disclosure (P0-03): Server CLI deployment tucked for IT teams */}
       <section id="server-deploy" className={`${CONTAINER} scroll-mt-16`}>
-        <div className="border-t border-[var(--tone-border-subtle)] pt-10 sm:pt-12">
-          <h2 className="text-[22px] leading-[1.25] font-semibold text-[var(--tone-ink)]">
-            {t.server.title}
-          </h2>
+        <details className="rounded-[var(--tone-radius-lg)] border border-[var(--tone-border)] bg-[var(--tone-bg-surface)]">
+          <summary className="tone-focus cursor-pointer list-none px-5 py-4 text-[15px] font-semibold text-[var(--tone-ink)] sm:px-6">
+            {t.server.summary}
+          </summary>
 
-          <DeployTerminal
-            tabs={deployCopy.tabs}
-            copyLabel={deployCopy.copyLabel}
-            copiedLabel={deployCopy.copiedLabel}
-            copyFailedLabel={deployCopy.copyFailedLabel}
-          />
-        </div>
+          <div className="border-t border-[var(--tone-border-subtle)] px-5 pt-1 pb-6 sm:px-6">
+            <DeployTerminal
+              tabs={deployCopy.tabs}
+              copyLabel={deployCopy.copyLabel}
+              copiedLabel={deployCopy.copiedLabel}
+              copyFailedLabel={deployCopy.copyFailedLabel}
+            />
+          </div>
+        </details>
       </section>
     </div>
   );

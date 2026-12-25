@@ -1,4 +1,11 @@
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import {
+  ArrowRight,
+  ArrowUpRight,
+  Building2,
+  EyeOff,
+  Lock,
+  Palette,
+} from "lucide-react";
 import type { MouseEvent } from "react";
 import { LINKS, type Locale } from "../content";
 import { ToneButton } from "../tone";
@@ -31,84 +38,100 @@ function handleInternalLinkClick(
 
 const PAGE_COPY = {
   zh: {
-    title: "安全与原理",
-    sections: [
+    title: "安全与信任",
+    cards: [
       {
-        title: "轻量部署，无需重集群",
+        id: "private",
+        title: "数据留在你自己手里",
         points: [
-          "仅依赖标准 PostgreSQL 与对象存储，512 MB 内存即可运行。",
-          "统一接入业务表、ERP 与合同文件，不替换现有系统。",
-          "支持云服务器、本地机房与完全断网内网。",
+          "装在公司自己的服务器或内网，不经过第三方云端。",
+          "不采集使用数据，支持完全断网环境运行。",
         ],
       },
       {
-        title: "权限与审批锁在底层",
+        id: "mask",
+        title: "敏感信息自动隐身",
         points: [
-          "按角色过滤可见数据，成本价等敏感字段在进入 AI 前自动隐藏。",
-          "群聊中仅检索全体成员共有的可见权限，防止私人资料泄漏。",
-          "改价、付款、写回 ERP 等操作先展示差异并挂起人工审批，全程留痕。",
+          "按岗位区分可见范围，成本价、底价在发给 AI 前已被隐藏。",
+          "多人工作群里只查大家都能看的内容，防止私人文件串味。",
         ],
       },
       {
-        title: "自由定制，升级不覆盖",
+        id: "approval",
+        title: "关键操作必须人拍板",
         points: [
-          "核心底座、插件、行业模板、主题与客户配置完全分层隔离。",
-          "客户自定义字段、审批门槛与偏好在系统升级或回滚时原样保留。",
-          "免费支持商用白标，一键替换品牌名称、Logo 与配色。",
+          "改报价、批付款、写回系统先停下展示改动对比，人工同意才生效。",
+          "谁查过、谁改过、谁批过，全程留痕可追溯。",
         ],
       },
       {
-        title: "开源透明，离线可验",
+        id: "brand",
+        title: "自由定制，升级无忧",
         points: [
-          "Apache-2.0 全量开源，零遥测、无按人头收费锁。",
-          "扩展包经数字签名，明确公开联网范围。",
-          "支持离线导入安装包与私有镜像源。",
+          "免费换成你自己的品牌名称、Logo 与配色，没有按人头锁功能。",
+          "自己加的字段与审批规则独立保存，系统升级永不覆盖。",
         ],
       },
     ],
-    primaryCta: "下载与部署",
-    githubCta: "GitHub 文档",
+    primaryCta: "免费在线体验",
+    downloadCta: "下载客户端",
+    githubCta: "查看开源代码",
   },
   en: {
-    title: "Security & How It Works",
-    sections: [
+    title: "Security & Trust",
+    cards: [
       {
-        title: "Lightweight on standard PostgreSQL",
+        id: "private",
+        title: "Your data stays yours",
         points: [
-          "Requires only standard PostgreSQL and object storage — starts in 512 MB RAM.",
-          "Unifies tables, ERPs, and contract files without replacing existing systems.",
-          "Runs on cloud VMs, on-premise servers, or air-gapped networks.",
+          "Runs on your own server or private network — never routed through third-party clouds.",
+          "Zero telemetry, works even in fully offline environments.",
         ],
       },
       {
-        title: "Permissions & approvals at the core",
+        id: "mask",
+        title: "Sensitive details stay hidden",
         points: [
-          "Rows filter by role and sensitive fields are stripped before reaching AI.",
-          "Shared chat retrieval intersects every participant's permissions.",
-          "Key writes pause with a clear diff for human approval and full audit logs.",
+          "Access follows company roles; cost prices and margins are removed before AI sees them.",
+          "In shared team chats, AI only searches what everyone in the room can view.",
         ],
       },
       {
-        title: "Customize without breaking upgrades",
+        id: "approval",
+        title: "Humans sign off on key edits",
         points: [
-          "Core platform, plugins, templates, themes, and tenant overrides stay cleanly separated.",
-          "Custom fields, thresholds, and preferences survive upgrades and rollbacks.",
-          "Free white-labeling for your own brand, logo, and colors.",
+          "Price changes, payouts, and system updates pause with a clear before-and-after view.",
+          "Every lookup, edit, and approval leaves a clear history.",
         ],
       },
       {
-        title: "Open source & offline-ready",
+        id: "brand",
+        title: "Yours to brand, safe to upgrade",
         points: [
-          "100% Apache-2.0 licensed with zero telemetry or seat lock-in.",
-          "Extensions are cryptographically signed with explicit network permissions.",
-          "Supports offline package installs and private mirrors.",
+          "Free to white-label with your name, logo, and colors — no seat paywalls.",
+          "Custom fields and rules stay untouched whenever the platform updates.",
         ],
       },
     ],
-    primaryCta: "Download & Deploy",
-    githubCta: "GitHub Docs",
+    primaryCta: "Try Live Demo",
+    downloadCta: "Download App",
+    githubCta: "Open Source on GitHub",
   },
 } as const;
+
+function CardIcon({ id }: { id: string }) {
+  const cls = "h-5 w-5 text-[var(--tone-ink)]";
+  switch (id) {
+    case "private":
+      return <Building2 className={cls} strokeWidth={1.6} />;
+    case "mask":
+      return <EyeOff className={cls} strokeWidth={1.6} />;
+    case "approval":
+      return <Lock className={cls} strokeWidth={1.6} />;
+    default:
+      return <Palette className={cls} strokeWidth={1.6} />;
+  }
+}
 
 export function ArchitecturePage({ locale, onNavigate }: ArchitecturePageProps) {
   const t = PAGE_COPY[locale];
@@ -122,18 +145,17 @@ export function ArchitecturePage({ locale, onNavigate }: ArchitecturePageProps) 
       </section>
 
       <section className={`${CONTAINER}`}>
-        <div className="divide-y divide-[var(--tone-border-subtle)] border-t border-b border-[var(--tone-border-subtle)]">
-          {t.sections.map((section) => (
-            <article
-              key={section.title}
-              className="grid gap-5 py-9 sm:py-11 lg:grid-cols-[300px_1fr] lg:gap-12"
-            >
-              <h2 className="text-[18.5px] leading-[1.3] font-semibold text-[var(--tone-ink)]">
-                {section.title}
+        <div className="grid gap-5 md:grid-cols-2">
+          {t.cards.map((card) => (
+            <article key={card.id} className="tone-card flex flex-col gap-3.5 p-6">
+              <CardIcon id={card.id} />
+
+              <h2 className="text-[17.5px] leading-[1.3] font-semibold text-[var(--tone-ink)]">
+                {card.title}
               </h2>
 
-              <ul className="space-y-2.5 text-[15px] leading-[1.68] text-[var(--tone-ink-secondary)]">
-                {section.points.map((point) => (
+              <ul className="space-y-2 text-[14.5px] leading-[1.68] text-[var(--tone-ink-secondary)]">
+                {card.points.map((point) => (
                   <li key={point} className="flex items-start gap-2.5">
                     <span
                       aria-hidden="true"
@@ -148,21 +170,26 @@ export function ArchitecturePage({ locale, onNavigate }: ArchitecturePageProps) 
         </div>
       </section>
 
-      <section className={`${CONTAINER} pt-10`}>
+      <section className={`${CONTAINER} pt-12`}>
         <div className="flex flex-wrap items-center gap-x-5 gap-y-3">
           <ToneButton
             variant="primary"
             size="md"
-            render={
-              <a
-                href="/download"
-                onClick={(e) => handleInternalLinkClick(e, "/download", onNavigate)}
-              />
-            }
+            className="h-10"
+            render={<a href={LINKS.liveDemo} target="_blank" rel="noreferrer" />}
           >
             <span>{t.primaryCta}</span>
-            <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
+            <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
           </ToneButton>
+
+          <a
+            href="/download"
+            onClick={(e) => handleInternalLinkClick(e, "/download", onNavigate)}
+            className="tone-focus tone-link-transition tone-touch-target inline-flex items-center gap-1 rounded-[var(--tone-radius-sm)] text-[14px] font-medium text-[var(--tone-ink)] hover:text-[var(--tone-ink-secondary)]"
+          >
+            <span>{t.downloadCta}</span>
+            <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
+          </a>
 
           <a
             href={LINKS.github}

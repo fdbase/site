@@ -16,10 +16,12 @@ const CONTAINER = "mx-auto w-full max-w-[1040px] px-5 sm:px-8";
 const CURATED_SLUGS = [
   "ext-conn-feishu-docs",
   "channel-dingtalk",
+  "channel-wechat-clawbot",
   "ext-conn-notion",
   "channel-slack",
-  "channel-wechat-clawbot",
+  "channel-teams",
   "trade-quote-starter",
+  "sales-crm-starter",
 ] as const;
 
 function handleInternalLinkClick(
@@ -55,9 +57,9 @@ export function FeaturedExtensions({
       const match = bySlug.get(slug);
       if (match) picked.push(match);
     }
-    if (picked.length < 6) {
+    if (picked.length < 8) {
       for (const item of entries) {
-        if (picked.length >= 6) break;
+        if (picked.length >= 8) break;
         if (!picked.some((existing) => existing.slug === item.slug)) {
           picked.push(item);
         }
@@ -80,7 +82,7 @@ export function FeaturedExtensions({
             id="featured-extensions-heading"
             className="text-[24px] leading-[1.24] font-semibold text-[var(--tone-ink)] sm:text-[28px]"
           >
-            {isZh ? "扩展商店" : "Store"}
+            {isZh ? "连接你每天在用的工具" : "Works with the tools you use daily"}
           </h2>
 
           <a
@@ -89,13 +91,13 @@ export function FeaturedExtensions({
             className="tone-focus tone-link-transition tone-touch-target inline-flex shrink-0 items-center gap-1.5 rounded-[var(--tone-radius-sm)] py-1 text-[14px] font-medium text-[var(--tone-ink)] hover:text-[var(--tone-ink-secondary)]"
           >
             <span className="tone-tabular">
-              {isZh ? `全部 ${totalCount} 项` : `All ${totalCount}`}
+              {isZh ? `全部 ${totalCount} 款` : `All ${totalCount}`}
             </span>
             <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
           </a>
         </div>
 
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-8 grid gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
           {featured.map((entry) => {
             const detailPath = `/extensions/${entry.slug}`;
 
@@ -104,17 +106,17 @@ export function FeaturedExtensions({
                 key={entry.slug}
                 href={detailPath}
                 onClick={(e) => handleInternalLinkClick(e, detailPath, onNavigate)}
-                className="tone-card tone-pressable tone-press-card tone-focus group flex items-center gap-3.5 p-4 hover:border-[var(--tone-border-strong)]"
+                className="tone-card tone-pressable tone-press-card tone-focus group flex flex-col gap-3 p-4 hover:border-[var(--tone-border-strong)]"
               >
-                <ExtensionIcon slug={entry.slug} species={entry.species} size="md" />
-                <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-3">
+                  <ExtensionIcon slug={entry.slug} species={entry.species} size="md" />
                   <h3 className="truncate text-[15px] leading-[1.3] font-semibold text-[var(--tone-ink)]">
                     {getExtensionTitle(entry, locale)}
                   </h3>
-                  <p className="mt-1 truncate text-[13.5px] text-[var(--tone-ink-secondary)]">
-                    {getExtensionSummary(entry, locale)}
-                  </p>
                 </div>
+                <p className="line-clamp-2 text-[13.5px] leading-relaxed text-[var(--tone-ink-secondary)]">
+                  {getExtensionSummary(entry, locale)}
+                </p>
               </a>
             );
           })}

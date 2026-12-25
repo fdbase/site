@@ -3,6 +3,7 @@ import { useMemo } from "react";
 import type { Locale } from "../content";
 import { getExtensionSummary, getExtensionTitle } from "../data/extensionCopy";
 import type { RegistryEntry } from "../data/registry";
+import { ExtensionIcon } from "./ExtensionIcon";
 
 export interface FeaturedExtensionsProps {
   locale: Locale;
@@ -14,11 +15,11 @@ const CONTAINER = "mx-auto w-full max-w-[1040px] px-5 sm:px-8";
 
 const CURATED_SLUGS = [
   "ext-conn-feishu-docs",
-  "ext-conn-notion",
   "channel-dingtalk",
+  "ext-conn-notion",
   "channel-slack",
+  "channel-wechat-clawbot",
   "trade-quote-starter",
-  "sales-crm-starter",
 ] as const;
 
 function handleInternalLinkClick(
@@ -99,8 +100,8 @@ export function FeaturedExtensions({
             </h2>
             <p className="mt-2.5 text-[15px] leading-relaxed text-[var(--tone-ink-secondary)]">
               {isZh
-                ? "直接打通飞书、Notion、钉钉、Slack，或者一键套用外贸报价、销售管理等现成模板。"
-                : "Plug in Feishu, Notion, Slack, or DingTalk, or launch faster with ready-made business templates."}
+                ? "像应用商店一样按需安装——接通飞书、钉钉、Notion、微信，或者直接套用现成行业模板。"
+                : "Install like an app store — plug in Feishu, DingTalk, Notion, Slack, or launch with ready-made templates."}
             </p>
           </div>
 
@@ -110,7 +111,7 @@ export function FeaturedExtensions({
             className="tone-focus tone-link-transition tone-touch-target inline-flex w-fit shrink-0 items-center gap-1.5 rounded-[var(--tone-radius-sm)] py-1 text-[14px] font-medium text-[var(--tone-ink)] hover:text-[var(--tone-ink-secondary)]"
           >
             <span className="tone-tabular">
-              {isZh ? `查看全部 ${totalCount} 项` : `View all ${totalCount}`}
+              {isZh ? `进入扩展商店（${totalCount}）` : `Open store (${totalCount})`}
             </span>
             <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
           </a>
@@ -128,22 +129,25 @@ export function FeaturedExtensions({
                 className="tone-card tone-pressable tone-press-card tone-focus group flex flex-col justify-between p-5 hover:border-[var(--tone-border-strong)]"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[12px] font-medium text-[var(--tone-ink-muted)]">
-                      {getKindLabel(entry, locale)}
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-3.5">
+                      <ExtensionIcon slug={entry.slug} species={entry.species} size="md" />
+                      <div className="min-w-0">
+                        <h3 className="truncate text-[15.5px] leading-[1.3] font-semibold text-[var(--tone-ink)]">
+                          {getExtensionTitle(entry, locale)}
+                        </h3>
+                        <p className="mt-0.5 text-[12.5px] text-[var(--tone-ink-muted)]">
+                          {getKindLabel(entry, locale)}
+                        </p>
+                      </div>
+                    </div>
+
+                    <span className="mt-0.5 inline-flex shrink-0 items-center rounded-[var(--tone-radius-pill)] bg-[var(--tone-bg-subtle)] px-2.5 py-1 text-[12px] font-medium text-[var(--tone-ink-secondary)] transition-colors duration-[160ms] group-hover:bg-[var(--tone-ink)] group-hover:text-[var(--tone-ink-on-primary)]">
+                      {isZh ? "获取" : "Get"}
                     </span>
-                    <ArrowRight
-                      aria-hidden="true"
-                      className="h-3.5 w-3.5 shrink-0 text-[var(--tone-ink-faint)] transition-transform duration-[160ms] group-hover:translate-x-0.5 group-hover:text-[var(--tone-ink)] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
-                      strokeWidth={1.6}
-                    />
                   </div>
 
-                  <h3 className="mt-2.5 text-[15.5px] leading-[1.35] font-semibold text-[var(--tone-ink)]">
-                    {getExtensionTitle(entry, locale)}
-                  </h3>
-
-                  <p className="mt-2 line-clamp-2 text-[14px] leading-relaxed text-[var(--tone-ink-secondary)]">
+                  <p className="mt-3.5 line-clamp-2 text-[13.5px] leading-relaxed text-[var(--tone-ink-secondary)]">
                     {getExtensionSummary(entry, locale)}
                   </p>
                 </div>

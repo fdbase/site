@@ -7,6 +7,7 @@ import {
   ShieldCheck,
 } from "lucide-react";
 import { useMemo } from "react";
+import { ExtensionIcon } from "../components/ExtensionIcon";
 import type { Locale } from "../content";
 import { getExtensionSummary, getExtensionTitle } from "../data/extensionCopy";
 import {
@@ -239,21 +240,27 @@ export function ExtensionDetailPage({
         </span>
       </nav>
 
-      {/* Header */}
+      {/* App Store Style Header */}
       <header className="mt-6 max-w-[740px]">
-        <div className="flex flex-wrap items-center gap-2 text-[12.5px] text-[var(--tone-ink-muted)]">
-          <span>{getKindLabel(entry, locale)}</span>
-          <span aria-hidden="true">·</span>
-          <span className="tone-tabular font-mono">v{entry.version}</span>
-          <span aria-hidden="true">·</span>
-          <span>{entry.license}</span>
+        <div className="flex items-start gap-4 sm:gap-5">
+          <ExtensionIcon slug={entry.slug} species={entry.species} size="lg" className="mt-0.5" />
+
+          <div className="min-w-0 flex-1">
+            <h1 className="text-[clamp(1.65rem,3.2vw,2.3rem)] leading-[1.16] font-semibold text-[var(--tone-ink)]">
+              {title}
+            </h1>
+
+            <div className="mt-1.5 flex flex-wrap items-center gap-2 text-[13px] text-[var(--tone-ink-muted)]">
+              <span>{getKindLabel(entry, locale)}</span>
+              <span aria-hidden="true">·</span>
+              <span className="tone-tabular font-mono">v{entry.version}</span>
+              <span aria-hidden="true">·</span>
+              <span>{isZh ? "免费开源" : "Free & Open Source"}</span>
+            </div>
+          </div>
         </div>
 
-        <h1 className="mt-2.5 text-[clamp(1.75rem,3.3vw,2.4rem)] leading-[1.16] font-semibold text-[var(--tone-ink)]">
-          {title}
-        </h1>
-
-        <p className="mt-3 text-[15.5px] leading-[1.7] text-[var(--tone-ink-secondary)]">
+        <p className="mt-4 text-[15.5px] leading-[1.7] text-[var(--tone-ink-secondary)]">
           {summary}
         </p>
 
@@ -496,13 +503,18 @@ export function ExtensionDetailPage({
                   className="tone-card tone-pressable tone-press-card tone-focus group flex flex-col justify-between p-4 hover:border-[var(--tone-border-strong)]"
                 >
                   <div>
-                    <span className="text-[12px] font-medium text-[var(--tone-ink-muted)]">
-                      {getKindLabel(item, locale)}
-                    </span>
-                    <h3 className="mt-2 text-[15px] font-semibold text-[var(--tone-ink)]">
-                      {getExtensionTitle(item, locale)}
-                    </h3>
-                    <p className="mt-1.5 line-clamp-2 text-[13.5px] leading-relaxed text-[var(--tone-ink-secondary)]">
+                    <div className="flex items-center gap-3">
+                      <ExtensionIcon slug={item.slug} species={item.species} size="sm" />
+                      <div className="min-w-0">
+                        <h3 className="truncate text-[14.5px] font-semibold text-[var(--tone-ink)]">
+                          {getExtensionTitle(item, locale)}
+                        </h3>
+                        <span className="text-[12px] text-[var(--tone-ink-muted)]">
+                          {getKindLabel(item, locale)}
+                        </span>
+                      </div>
+                    </div>
+                    <p className="mt-2.5 line-clamp-2 text-[13.5px] leading-relaxed text-[var(--tone-ink-secondary)]">
                       {getExtensionSummary(item, locale)}
                     </p>
                   </div>

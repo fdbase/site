@@ -1,5 +1,6 @@
-import { ArrowRight, ArrowUpRight, Search, X } from "lucide-react";
+import { ArrowUpRight, Search, X } from "lucide-react";
 import { useCallback, useMemo, useRef, useState } from "react";
+import { ExtensionIcon } from "../components/ExtensionIcon";
 import type { Locale } from "../content";
 import { getExtensionSummary, getExtensionTitle } from "../data/extensionCopy";
 import type { RegistryEntry, RegistrySpecies } from "../data/registry";
@@ -37,7 +38,7 @@ function handleInternalLinkClick(
 
 function getKindLabel(entry: RegistryEntry, locale: Locale): string {
   if (locale === "zh") {
-    if (entry.category === "connector") return "知识库连接";
+    if (entry.category === "connector") return "知识库";
     if (entry.category === "channel") return "聊天工具";
     if (entry.species === "template") return "行业模板";
     if (entry.species === "theme") return "界面主题";
@@ -99,7 +100,7 @@ export function ExtensionsPage({ locale, entries, onNavigate }: ExtensionsPagePr
         value: "plugin",
         label: (
           <span className="inline-flex items-center gap-1.5">
-            <span>{isZh ? "工具连接" : "Plugins"}</span>
+            <span>{isZh ? "工具连接" : "Apps"}</span>
             <span className="tone-tabular font-mono text-[12px] text-[var(--tone-ink-faint)]">
               {speciesCounts.plugin}
             </span>
@@ -165,11 +166,11 @@ export function ExtensionsPage({ locale, entries, onNavigate }: ExtensionsPagePr
       {/* Page Header */}
       <header className="max-w-[680px]">
         <h1 className="text-[clamp(1.9rem,3.6vw,2.65rem)] leading-[1.15] font-semibold text-[var(--tone-ink)]">
-          {isZh ? "扩展与模板" : "Extensions & Templates"}
+          {isZh ? "扩展商店" : "Extension Store"}
         </h1>
         <p className="mt-3 text-[15.5px] leading-[1.68] text-[var(--tone-ink-secondary)]">
           {isZh
-            ? "接入团队已经在用的聊天工具和知识库，或者直接套用行业模板与界面主题，全部开源免费。"
+            ? "接入团队已经在用的聊天工具和知识库，或者一键套用行业模板与界面主题，全部免费开源。"
             : "Connect the chat apps and knowledge bases your team already uses, or start faster with ready-made templates and themes."}
         </p>
       </header>
@@ -238,7 +239,7 @@ export function ExtensionsPage({ locale, entries, onNavigate }: ExtensionsPagePr
           className="mt-8 flex flex-col items-center justify-center rounded-[var(--tone-radius-lg)] border border-[var(--tone-border-subtle)] bg-[var(--tone-bg-subtle)] px-6 py-16 text-center"
         >
           <p className="text-[16px] font-semibold text-[var(--tone-ink)]">
-            {isZh ? "没有找到匹配项" : "No matches found"}
+            {isZh ? "没有找到匹配的应用" : "No matches found"}
           </p>
           <p className="mt-1.5 max-w-[380px] text-[14px] leading-relaxed text-[var(--tone-ink-muted)]">
             {isZh ? "换个关键词试试，或重置筛选查看全部内容。" : "Try another keyword or reset filters to see everything."}
@@ -263,30 +264,36 @@ export function ExtensionsPage({ locale, entries, onNavigate }: ExtensionsPagePr
                 className="tone-card tone-pressable tone-press-card tone-focus group flex flex-col justify-between p-5 hover:border-[var(--tone-border-strong)]"
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[12px] font-medium text-[var(--tone-ink-muted)]">
-                      {getKindLabel(entry, locale)}
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex min-w-0 items-center gap-3.5">
+                      <ExtensionIcon slug={entry.slug} species={entry.species} size="md" />
+                      <div className="min-w-0">
+                        <h2 className="truncate text-[15.5px] leading-[1.3] font-semibold text-[var(--tone-ink)]">
+                          {getExtensionTitle(entry, locale)}
+                        </h2>
+                        <p className="mt-0.5 text-[12.5px] text-[var(--tone-ink-muted)]">
+                          {getKindLabel(entry, locale)}
+                        </p>
+                      </div>
+                    </div>
+
+                    <span className="mt-0.5 inline-flex shrink-0 items-center rounded-[var(--tone-radius-pill)] bg-[var(--tone-bg-subtle)] px-2.5 py-1 text-[12px] font-medium text-[var(--tone-ink-secondary)] transition-colors duration-[160ms] group-hover:bg-[var(--tone-ink)] group-hover:text-[var(--tone-ink-on-primary)]">
+                      {isZh ? "获取" : "Get"}
                     </span>
-                    <ArrowRight
-                      aria-hidden="true"
-                      className="h-3.5 w-3.5 shrink-0 text-[var(--tone-ink-faint)] transition-transform duration-[160ms] group-hover:translate-x-0.5 group-hover:text-[var(--tone-ink)] motion-reduce:transition-none motion-reduce:group-hover:translate-x-0"
-                      strokeWidth={1.6}
-                    />
                   </div>
 
-                  <h2 className="mt-2.5 text-[15.5px] leading-[1.35] font-semibold text-[var(--tone-ink)]">
-                    {getExtensionTitle(entry, locale)}
-                  </h2>
-
-                  <p className="mt-2 line-clamp-2 text-[14px] leading-relaxed text-[var(--tone-ink-secondary)]">
+                  <p className="mt-3.5 line-clamp-2 text-[13.5px] leading-relaxed text-[var(--tone-ink-secondary)]">
                     {getExtensionSummary(entry, locale)}
                   </p>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center gap-x-2.5 gap-y-1 border-t border-[var(--tone-border-subtle)] pt-3 text-[12px] text-[var(--tone-ink-faint)]">
-                  {entry.platforms.map((platform) => (
-                    <span key={platform}>{formatPlatformLabel(platform, locale)}</span>
-                  ))}
+                <div className="mt-4 flex items-center justify-between gap-2 border-t border-[var(--tone-border-subtle)] pt-3 text-[12px] text-[var(--tone-ink-faint)]">
+                  <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                    {entry.platforms.map((platform) => (
+                      <span key={platform}>{formatPlatformLabel(platform, locale)}</span>
+                    ))}
+                  </div>
+                  <span>{isZh ? "免费" : "Free"}</span>
                 </div>
               </a>
             );

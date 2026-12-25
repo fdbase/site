@@ -122,12 +122,12 @@ export const COPY: Record<Locale, SiteCopy> = {
     metaTitle: "FDBase — 让 AI 安全接入企业真实业务",
     routeTitles: {
       home: "FDBase — 让 AI 安全接入企业真实业务",
-      extensions: "扩展与模板 — FDBase",
+      extensions: "扩展商店 — FDBase",
       download: "下载与部署 — FDBase",
       architecture: "安全与原理 — FDBase",
     },
     nav: {
-      extensions: "扩展与模板",
+      extensions: "扩展商店",
       download: "下载与部署",
       architecture: "安全与原理",
       liveDemo: "在线体验",
@@ -226,7 +226,7 @@ make dev-server`,
     footer: {
       license: "Apache-2.0 开源",
       links: {
-        extensions: "扩展与模板",
+        extensions: "扩展商店",
         download: "下载与部署",
         architecture: "安全与原理",
         live: "在线体验",

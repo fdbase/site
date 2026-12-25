@@ -173,7 +173,7 @@ test("injects route-specific title, canonical URL, OG/Twitter tags, and Software
   const officePlugins = [
     { slug: "ext-office-tools", version: "0.12.0", zhName: "Office 文档工具集", enName: "Office Tools" },
     { slug: "ext-slides", version: "0.12.0", zhName: "AI 声明式演示文稿", enName: "AI Slides Deck" },
-    { slug: "ext-doc", version: "0.12.0", zhName: "富块文档工作台", enName: "Rich Block Document" },
+    { slug: "ext-doc", version: "0.12.1", zhName: "富块文档工作台", enName: "Rich Block Document" },
     { slug: "ext-whiteboard", version: "0.12.0", zhName: "双模协作白板", enName: "Dual-Mode Collaborative Whiteboard" },
     { slug: "ext-sheet", version: "0.12.0", zhName: "自由测算表", enName: "Freeform Spreadsheet" },
   ];

@@ -33,6 +33,8 @@ export interface RegistryEntry {
   artifacts?: {
     fdbpkg?: RegistryArtifact | Record<string, RegistryArtifact>;
     oci?: { image: string; digest: string | null };
+    manifestUrl?: string | null;
+    themeJson?: RegistryArtifact;
   };
 }
 
@@ -43,7 +45,7 @@ export interface RegistrySnapshot {
 }
 
 export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
-  "generatedAt": "2026-12-25T20:25:06+08:00",
+  "generatedAt": "2026-12-25T21:10:03+08:00",
   "source": "https://fdbase.com/registry/index.json",
   "entries": [
     {
@@ -51,7 +53,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.channel-dingtalk",
       "slug": "channel-dingtalk",
-      "version": "0.10.1",
+      "version": "0.12.0",
       "minHostVersion": "0.8.0",
       "tier": "tier2",
       "status": "published",
@@ -79,24 +81,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-dingtalk-0.10.1-linux-amd64.fdbpkg",
-            "sha256": "62e0ae4198ff3a08c5ad29d2950f5d665d66f209d3989d350a8186afb834476c",
-            "sizeBytes": 3165413
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-dingtalk-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "310abaa668be060b1a570a6cebd665372cf66c6ed7fa51416a0a9670f1c1cc67",
+            "sizeBytes": 3165399
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-dingtalk-0.10.1-linux-arm64.fdbpkg",
-            "sha256": "e2ce6160788c19977f3d25f25531a9d9dcdcb2d1da3dda4c98d6978b2a7682c6",
-            "sizeBytes": 2856550
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-dingtalk-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "b71f5b2c23eefc058cbffc76671a961d3b200492d8e9675a044e50e9ff189bbe",
+            "sizeBytes": 2856545
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-dingtalk-0.10.1-darwin-arm64.fdbpkg",
-            "sha256": "0398a1dce8676c3612363ffad399c713ffbcca356cfc0e8db8b7c597e95cbf72",
-            "sizeBytes": 2953637
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-dingtalk-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "e11e876a340857f756bf6f1bdde33af4a8a785e64b093bd17ac858583b3ecfca",
+            "sizeBytes": 2953621
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/channel-plugin:0.10.1",
-          "digest": "sha256:1f97a30103b43cec14fbccd7749d19130fe9a7dc3f7ed6ee8a4aa45af3870e12"
+          "image": "ghcr.io/fdbase/channel-plugin:0.12.0",
+          "digest": "sha256:39e01ef546f181d1664d4e9a499470f0a92591bbb747fb78d3055caa2cd71f80"
         }
       }
     },
@@ -105,7 +107,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.channel-discord",
       "slug": "channel-discord",
-      "version": "0.10.1",
+      "version": "0.12.0",
       "minHostVersion": "0.8.0",
       "tier": "tier2",
       "status": "published",
@@ -134,24 +136,136 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-discord-0.10.1-linux-amd64.fdbpkg",
-            "sha256": "2b04f61f76c77b3ecd9235404fb32e80f614a28b6405b0da635fb7cf75602a75",
-            "sizeBytes": 3165540
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-discord-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "ef124be02965755a020e8fe31370365bf69da5f286b61f7a2c6be0aa184b4218",
+            "sizeBytes": 3165548
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-discord-0.10.1-linux-arm64.fdbpkg",
-            "sha256": "d6ad03912696af488ed1f736b4567b0b824f14e2fbd2c172e155e1c55a231098",
-            "sizeBytes": 2856765
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-discord-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "00b5366bb335423ef2c0409a246f09574c9b184544b1dde2754d2ba3e634687d",
+            "sizeBytes": 2856766
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-discord-0.10.1-darwin-arm64.fdbpkg",
-            "sha256": "6fb35b18908932d4b538ee077443a2b9b8eeaccfdece6bad40f8749c28444623",
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-discord-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "034d055fa1d0e49a51103c549b496f17d35b5a49a1dfccc85359ef810d1e917e",
             "sizeBytes": 2953814
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/channel-plugin:0.10.1",
-          "digest": "sha256:1f97a30103b43cec14fbccd7749d19130fe9a7dc3f7ed6ee8a4aa45af3870e12"
+          "image": "ghcr.io/fdbase/channel-plugin:0.12.0",
+          "digest": "sha256:39e01ef546f181d1664d4e9a499470f0a92591bbb747fb78d3055caa2cd71f80"
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "plugin",
+      "id": "fdbase.channel-email",
+      "slug": "channel-email",
+      "version": "0.12.0",
+      "minHostVersion": "0.10.0",
+      "tier": "tier2",
+      "status": "published",
+      "certification": "gold",
+      "category": "channel",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/plugins",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "Enterprise Email (SMTP/IMAP & XOAUTH2)",
+        "zh-CN": "企业邮箱（SMTP/IMAP & XOAUTH2）"
+      },
+      "description": {
+        "en": "Poll inbound emails over IMAP, parse MIME threads and attachments, and send approval cards and replies via TLS SMTP with XOAUTH2 or password authentication.",
+        "zh-CN": "通过 IMAP 轮询解析入站邮件与附件，支持 Gmail/M365 XOAUTH2 凭据刷新，经由 TLS SMTP 发送审批通知与线程回复。"
+      },
+      "egressDomains": [
+        "oauth2.googleapis.com",
+        "login.microsoftonline.com",
+        "smtp.gmail.com",
+        "imap.gmail.com",
+        "smtp.office365.com",
+        "outlook.office365.com"
+      ],
+      "artifacts": {
+        "fdbpkg": {
+          "linux-amd64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-email-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "436a999854e2d0d9f92acfb2df6a6ce7cf96b32fdd917e5b8b69fd2423e20bad",
+            "sizeBytes": 3042915
+          },
+          "linux-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-email-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "82bb011b88a3c33e30c137d1b03fc5865750ee14a0b2a478f47b3669cb0e8590",
+            "sizeBytes": 2743538
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-email-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "6f1b0ebb01b028223d456f9c2ee3287c716baee1b0297593aa12c0741ea7d0f8",
+            "sizeBytes": 2837139
+          }
+        },
+        "oci": {
+          "image": "ghcr.io/fdbase/channel-email:0.12.0",
+          "digest": "sha256:a2998b7f0e49b3dc611eb836f67d31a9dac2ca302ba317156e6a1cfc746d093d"
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "plugin",
+      "id": "fdbase.channel-feishu",
+      "slug": "channel-feishu",
+      "version": "0.12.0",
+      "minHostVersion": "0.10.0",
+      "tier": "tier2",
+      "status": "published",
+      "certification": "gold",
+      "category": "channel",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/plugins",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "Feishu / Lark",
+        "zh-CN": "飞书"
+      },
+      "description": {
+        "en": "Chat with FDBase AI, send interactive approval cards, and receive button callbacks inside Feishu and Lark.",
+        "zh-CN": "在飞书与 Lark 中直接向 AI 提问、发送交互审批卡片并回传审批按钮动作。"
+      },
+      "egressDomains": [
+        "open.feishu.cn",
+        "open.larksuite.com"
+      ],
+      "artifacts": {
+        "fdbpkg": {
+          "linux-amd64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-feishu-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "91670d2b203e9a6252be2bcdae7b3f21eca0cf5d26affeb9e0b5e4762efb7cb1",
+            "sizeBytes": 3130196
+          },
+          "linux-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-feishu-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "9d6dd3cc10e4672f96fd4792d929ed511324f0eddb0887ea9aba2d873792250f",
+            "sizeBytes": 2821440
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-feishu-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "47e20a255fb621b88cd95b9dadfcdfb3990db73d8b26f55c5a8029d9ff8fc1d5",
+            "sizeBytes": 2914163
+          }
+        },
+        "oci": {
+          "image": "ghcr.io/fdbase/channel-feishu:0.12.0",
+          "digest": "sha256:5ee2eb13d5ab5f7c52e0004afcb5f233602b3d32eec6c5d1940ddda78a54047d"
         }
       }
     },
@@ -160,7 +274,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.channel-slack",
       "slug": "channel-slack",
-      "version": "0.10.1",
+      "version": "0.12.0",
       "minHostVersion": "0.8.0",
       "tier": "tier2",
       "status": "published",
@@ -191,24 +305,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-slack-0.10.1-linux-amd64.fdbpkg",
-            "sha256": "aaa29bd7fcf7256dffbe3e5363298e94a7050d90ec37871e6ea4ba96909116d0",
-            "sizeBytes": 3165481
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-slack-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "02f5f5f6f977d1178216f2936127cfcb5e49c6aca5bce56a31a94934c813f195",
+            "sizeBytes": 3165473
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-slack-0.10.1-linux-arm64.fdbpkg",
-            "sha256": "071b5291eb9d5e03c0552de6293677ee9571c8a8543d487d56db7a1b96aa743e",
-            "sizeBytes": 2856620
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-slack-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "f237321456919e81059ab6d0f6e9fdaa6521cde81d020121cf97e84aecf3b028",
+            "sizeBytes": 2856632
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-slack-0.10.1-darwin-arm64.fdbpkg",
-            "sha256": "dc92330ff74b55ddbd40679fbb1885ed1f371eeb0ee9202e6a124577164e10cb",
-            "sizeBytes": 2953716
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-slack-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "047fac6012a9271068cca320ab1f35af568887cbec60c7a4cfdd3816623ac4d8",
+            "sizeBytes": 2953718
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/channel-plugin:0.10.1",
-          "digest": "sha256:1f97a30103b43cec14fbccd7749d19130fe9a7dc3f7ed6ee8a4aa45af3870e12"
+          "image": "ghcr.io/fdbase/channel-plugin:0.12.0",
+          "digest": "sha256:39e01ef546f181d1664d4e9a499470f0a92591bbb747fb78d3055caa2cd71f80"
         }
       }
     },
@@ -217,7 +331,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.channel-teams",
       "slug": "channel-teams",
-      "version": "0.10.1",
+      "version": "0.12.0",
       "minHostVersion": "0.8.0",
       "tier": "tier2",
       "status": "published",
@@ -246,24 +360,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-teams-0.10.1-linux-amd64.fdbpkg",
-            "sha256": "2ff5203a5ac847de4c2042b6f4a7a61721381b0b1b6684cb1353738100ebfdad",
-            "sizeBytes": 3165947
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-teams-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "2d225b645586057795813d943370d0e412a3b11f26ebaa23cfaa96354f52cf84",
+            "sizeBytes": 3165967
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-teams-0.10.1-linux-arm64.fdbpkg",
-            "sha256": "4f080c6b279f12cece1b17508133a9bf66b1f0cdfb222d4aa29cabb0182c58ee",
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-teams-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "29a2400d3da7124660a08c59dc5ed366bd7a0915901f43e2d0516e344394dd94",
             "sizeBytes": 2857086
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-teams-0.10.1-darwin-arm64.fdbpkg",
-            "sha256": "99a4dc287ef74fbb7e27f12c69e9ab71cbe0aa1ac1d7304cb154211ace043e93",
-            "sizeBytes": 2954159
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-teams-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "091337cb457ae0d951b424327b54249c660c2d3490c79833c97ed2b1e587f129",
+            "sizeBytes": 2954160
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/channel-plugin:0.10.1",
-          "digest": "sha256:1f97a30103b43cec14fbccd7749d19130fe9a7dc3f7ed6ee8a4aa45af3870e12"
+          "image": "ghcr.io/fdbase/channel-plugin:0.12.0",
+          "digest": "sha256:39e01ef546f181d1664d4e9a499470f0a92591bbb747fb78d3055caa2cd71f80"
         }
       }
     },
@@ -272,7 +386,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.channel-telegram",
       "slug": "channel-telegram",
-      "version": "0.10.1",
+      "version": "0.12.0",
       "minHostVersion": "0.8.0",
       "tier": "tier2",
       "status": "published",
@@ -299,24 +413,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-telegram-0.10.1-linux-amd64.fdbpkg",
-            "sha256": "c954c8c400b03d2b0948c38b6c266228f7fe865486afdf2f9cf015acfe6b52d0",
-            "sizeBytes": 3165351
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-telegram-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "5aa05cb39bac169e94beb27a84dcc9f7c24ac3cb3ffbe986b68c7a5c92bdd541",
+            "sizeBytes": 3165347
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-telegram-0.10.1-linux-arm64.fdbpkg",
-            "sha256": "8b741bd20ce79810ab268478780a7af5c7ffa149c97661e933dd8d67440a750a",
-            "sizeBytes": 2856448
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-telegram-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "78a5aa5063e616fa93380895c09f2a11bec520a73116fadc343e24f521e92027",
+            "sizeBytes": 2856451
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-telegram-0.10.1-darwin-arm64.fdbpkg",
-            "sha256": "63fa43af7d53fce9015107e74bf21f4667f1087a4e44d69fdb491158c9381f91",
-            "sizeBytes": 2953495
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-telegram-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "66156a670fde91dd564cfec43883a1e2b9867da977968d8f96f5a94baabcc450",
+            "sizeBytes": 2953526
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/channel-plugin:0.10.1",
-          "digest": "sha256:1f97a30103b43cec14fbccd7749d19130fe9a7dc3f7ed6ee8a4aa45af3870e12"
+          "image": "ghcr.io/fdbase/channel-plugin:0.12.0",
+          "digest": "sha256:39e01ef546f181d1664d4e9a499470f0a92591bbb747fb78d3055caa2cd71f80"
         }
       }
     },
@@ -325,7 +439,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.channel-wechat-clawbot",
       "slug": "channel-wechat-clawbot",
-      "version": "0.10.1",
+      "version": "0.12.0",
       "minHostVersion": "0.8.0",
       "tier": "tier2",
       "status": "published",
@@ -353,24 +467,77 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-wechat-clawbot-0.10.1-linux-amd64.fdbpkg",
-            "sha256": "d0c1b7eb0368e0e6a7422cb5eef32ab5312df5d9e410f762b89ff68282c6006f",
-            "sizeBytes": 3165639
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-wechat-clawbot-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "3fbb3627755ec742db6f133a39d0a68dc1469d1c4335185ed5d10619e6502da4",
+            "sizeBytes": 3165645
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-wechat-clawbot-0.10.1-linux-arm64.fdbpkg",
-            "sha256": "27db262046a885fccfd8b13744b60e8ee674e8c7dead850515f04d8c3e00bd7c",
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-wechat-clawbot-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "e2586ff88e33c6f9b852ea586cc64eef4cb786eb10ac21500881d021ff529ae9",
             "sizeBytes": 2856859
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-wechat-clawbot-0.10.1-darwin-arm64.fdbpkg",
-            "sha256": "c1de6f5bc81241f69f66b36aa7f1d3c6c7a086c4a66054f01a1e3de0a690ebcd",
-            "sizeBytes": 2953885
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-wechat-clawbot-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "7c32170a73ccbb638b18866bec3eb31cd82691308d1617fc41bf1465c1301a79",
+            "sizeBytes": 2953878
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/channel-plugin:0.10.1",
-          "digest": "sha256:1f97a30103b43cec14fbccd7749d19130fe9a7dc3f7ed6ee8a4aa45af3870e12"
+          "image": "ghcr.io/fdbase/channel-plugin:0.12.0",
+          "digest": "sha256:39e01ef546f181d1664d4e9a499470f0a92591bbb747fb78d3055caa2cd71f80"
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "plugin",
+      "id": "fdbase.channel-wecom",
+      "slug": "channel-wecom",
+      "version": "0.12.0",
+      "minHostVersion": "0.10.0",
+      "tier": "tier2",
+      "status": "published",
+      "certification": "gold",
+      "category": "channel",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/plugins",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "WeCom (Enterprise WeChat)",
+        "zh-CN": "企业微信"
+      },
+      "description": {
+        "en": "Deliver app messages, interactive template cards, and AES-CBC verified approval callbacks inside Enterprise WeChat (WeCom).",
+        "zh-CN": "在企业微信中推送应用消息与模板卡片，通过 AES-CBC 回调加解密与验签处理审批回传。"
+      },
+      "egressDomains": [
+        "qyapi.weixin.qq.com"
+      ],
+      "artifacts": {
+        "fdbpkg": {
+          "linux-amd64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-wecom-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "16c047001df6ca71dc94201969209fec5d72153fce4700939ab4b0966455e150",
+            "sizeBytes": 3174984
+          },
+          "linux-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-wecom-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "eb21ec53532cc2b6a2594146eeb8a1e897b59fa35cf878a2c94f7c8859baf5ca",
+            "sizeBytes": 2861476
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-wecom-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "71ce6965f040ed50cb1cad8b5769371c38841be403427d82b9769ecc04bd9012",
+            "sizeBytes": 2959364
+          }
+        },
+        "oci": {
+          "image": "ghcr.io/fdbase/channel-wecom:0.12.0",
+          "digest": "sha256:c007349063058f783a41acce8fac03f18ffd9a8d077e834e9c01f2a1c1d678e7"
         }
       }
     },
@@ -379,7 +546,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.channel-whatsapp-cloud",
       "slug": "channel-whatsapp-cloud",
-      "version": "0.10.1",
+      "version": "0.12.0",
       "minHostVersion": "0.8.0",
       "tier": "tier2",
       "status": "published",
@@ -406,24 +573,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-whatsapp-cloud-0.10.1-linux-amd64.fdbpkg",
-            "sha256": "1030fac6e1d8a86d0921a9ffa228c22a74cb91246d4bdc1314901e4285a2fcc7",
-            "sizeBytes": 3165531
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-whatsapp-cloud-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "b000bbcc4d8cb16f8d86b039b62ab77207b928a562547ec59d4879196bf89165",
+            "sizeBytes": 3165525
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-whatsapp-cloud-0.10.1-linux-arm64.fdbpkg",
-            "sha256": "d839348d2b3886876d9e82c457c17286930f34c747b1d77fbab0c7e9da05cfda",
-            "sizeBytes": 2856709
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-whatsapp-cloud-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "efb68fe836df9d7249b16219879bfeb9e28c846b7010cb520247cdd6bde67494",
+            "sizeBytes": 2856712
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/channel-whatsapp-cloud-0.10.1-darwin-arm64.fdbpkg",
-            "sha256": "ab798bca51e389125dfc6d4a17cf72e2b638060518d3b2f8f2321ffcc630a003",
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/channel-whatsapp-cloud-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "773a845e62cb673986b0772d6cc2c8926028ae59a5eedc9f7609e09143029a16",
             "sizeBytes": 2953779
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/channel-plugin:0.10.1",
-          "digest": "sha256:1f97a30103b43cec14fbccd7749d19130fe9a7dc3f7ed6ee8a4aa45af3870e12"
+          "image": "ghcr.io/fdbase/channel-plugin:0.12.0",
+          "digest": "sha256:39e01ef546f181d1664d4e9a499470f0a92591bbb747fb78d3055caa2cd71f80"
         }
       }
     },
@@ -432,7 +599,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-ai-exam-bench",
       "slug": "ext-ai-exam-bench",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "minHostVersion": "0.10.0",
       "tier": "tier2",
       "status": "published",
@@ -457,24 +624,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ai-exam-bench-0.11.0-linux-amd64.fdbpkg",
-            "sha256": "6c9aa27f2deb08eee652db993c2252e1184d320524d8114105d122a1b1c4e45c",
-            "sizeBytes": 4072532
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-ai-exam-bench-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "9859a38de3d3ecb1c113d629820c3d407a1a09fd93cff82376d2860c31f65b04",
+            "sizeBytes": 4072538
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ai-exam-bench-0.11.0-linux-arm64.fdbpkg",
-            "sha256": "b61968a2170f3211bd2f01d8ceadabdd24ec5a0538eb0e77bbf0551a83018425",
-            "sizeBytes": 3676369
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-ai-exam-bench-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "c0231d65b5f6b76e78da71554f4874cdda581316b841dbc3598231f3dd817ce9",
+            "sizeBytes": 3676376
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ai-exam-bench-0.11.0-darwin-arm64.fdbpkg",
-            "sha256": "51d765b2a3b4ce6385eb43c9d15885a1ef59a5252e2ad46e518e611906735ffa",
-            "sizeBytes": 3841781
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-ai-exam-bench-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "212b8fedbdb7c2682d66fbd7234d9a4cea86f09935c57a94f764a51b1c8f1117",
+            "sizeBytes": 3841774
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-ai-exam-bench:0.11.0",
-          "digest": "sha256:568869a918b2ea608719102df37eff3c131f98f0a57baacb0d7f742ca85650e2"
+          "image": "ghcr.io/fdbase/ext-ai-exam-bench:0.12.0",
+          "digest": "sha256:f14e7d88b9f911b43638dc263da755fcfed9f02643dfc64ccdae698bd776b09d"
         }
       }
     },
@@ -483,7 +650,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-ai-ledger",
       "slug": "ext-ai-ledger",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "minHostVersion": "0.10.0",
       "tier": "tier2",
       "status": "published",
@@ -508,24 +675,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ai-ledger-0.11.0-linux-amd64.fdbpkg",
-            "sha256": "9cab55f93fe9342e1ba5557f5c6ae36ba26284676a6d65c448c258b5d53e814a",
-            "sizeBytes": 4091642
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-ai-ledger-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "bbf2219282bca8845f08d6349a7fcaf445a48b0f015bc4cb6ad3d82bb2ba3713",
+            "sizeBytes": 4091645
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ai-ledger-0.11.0-linux-arm64.fdbpkg",
-            "sha256": "f097a4420f733576017422f505ff5ec7ed5e0f5251a6dc71ac4db9459888c83f",
-            "sizeBytes": 3695458
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-ai-ledger-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "e94db59e2d3f9ffc25c757b228484c8fb75afd48bc13318442ce7abaf1b768fe",
+            "sizeBytes": 3695459
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ai-ledger-0.11.0-darwin-arm64.fdbpkg",
-            "sha256": "d1cc6a9f930c77f0e14ee8e4f9b77493f0ca45cfde36214f6ac870f15ab6c83e",
-            "sizeBytes": 3861953
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-ai-ledger-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "892bc9cb768d6022b4cef1a54a9c1f142aa36de3ef64eeb8417cc74e6db38487",
+            "sizeBytes": 3861993
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-ai-ledger:0.11.0",
-          "digest": "sha256:c42e32946b4101bfc40d2f3703469f20dd5a7108403e7defa019c9e28eb361d7"
+          "image": "ghcr.io/fdbase/ext-ai-ledger:0.12.0",
+          "digest": "sha256:32d96ebb90be147b596ffffa08bd4fa13273a8a9519723fc9956529719769769"
         }
       }
     },
@@ -534,7 +701,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-ambient-capture",
       "slug": "ext-ambient-capture",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "minHostVersion": "0.10.0",
       "tier": "tier2",
       "status": "published",
@@ -559,24 +726,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ambient-capture-0.11.0-linux-amd64.fdbpkg",
-            "sha256": "546e634e839de5139d89612a4119741c50ccb9357025ba44c39b3a5bee869781",
-            "sizeBytes": 4166895
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-ambient-capture-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "8a3030dd0e52b4643383cb7d509f6b781515e4e79e3b56b3ac7c479e866fbe79",
+            "sizeBytes": 4166899
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ambient-capture-0.11.0-linux-arm64.fdbpkg",
-            "sha256": "b7b318645366e1870a8f4d5a8089e496c1a729a0169d90a9ea2356f329b22c9d",
-            "sizeBytes": 3766525
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-ambient-capture-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "73f97f3239c8997454c1dce17c9f7a58a2624dbdf7aefd7009a30b7bd2907e4d",
+            "sizeBytes": 3766508
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ambient-capture-0.11.0-darwin-arm64.fdbpkg",
-            "sha256": "ddede5d49494cbf0580a48ed9446a409c6b132896a9cc3384a12599f3b7eea24",
-            "sizeBytes": 3934599
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-ambient-capture-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "5a7c2917bbb9ab9cb30fdd1d449e82d27e0901a4a840b33aa59c79b67de30e2b",
+            "sizeBytes": 3934607
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-ambient-capture:0.11.0",
-          "digest": "sha256:706524525eb105b85c7c0399b31a1ca2b23a145fa37acd617c0ed6315c592b23"
+          "image": "ghcr.io/fdbase/ext-ambient-capture:0.12.0",
+          "digest": "sha256:64b947096707e1892d4065f691eeb3123f508466f271c86014d9086032e9a070"
         }
       }
     },
@@ -585,7 +752,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-approval-flow",
       "slug": "ext-approval-flow",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "minHostVersion": "0.10.0",
       "tier": "tier2",
       "status": "published",
@@ -610,24 +777,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-approval-flow-0.11.0-linux-amd64.fdbpkg",
-            "sha256": "e7793b652025e8220191ee527316b6d024ad39ab97d91a94d0c751bb8e9e4b1c",
-            "sizeBytes": 4085036
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-approval-flow-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "3e50099f5d22a6ebeb8339d30c57972dc6ec9465f90847ff06882ccf36e8b5b3",
+            "sizeBytes": 4085040
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-approval-flow-0.11.0-linux-arm64.fdbpkg",
-            "sha256": "7bad18585acdcf94408d474bea693126c9bbfb109e26f456e76a5f4a822a6f0d",
-            "sizeBytes": 3687941
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-approval-flow-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "0b7488b1a8f71dd650ecfef82ef6217c81dd06d39c040d2988f948abb8fe3c5a",
+            "sizeBytes": 3687942
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-approval-flow-0.11.0-darwin-arm64.fdbpkg",
-            "sha256": "941a2c920c4ef49348c83cc67b8ecba5409e0cf40c3d1da73b7b27f8a9578ff2",
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-approval-flow-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "2a3154bc5da668fa21caddb4e62f0ef1b9a166f78a58dc1318eccfdfe013bceb",
             "sizeBytes": 3854303
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-approval-flow:0.11.0",
-          "digest": "sha256:dff39bcdf963219973c760eeb352b45ba39581fabacb0ef326842144cf50d293"
+          "image": "ghcr.io/fdbase/ext-approval-flow:0.12.0",
+          "digest": "sha256:eaa45709d4ea3bffe23a148f3e058502a290b6f53f653c637ecf93e72757521c"
         }
       }
     },
@@ -636,7 +803,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-atomic-handover",
       "slug": "ext-atomic-handover",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "minHostVersion": "0.10.0",
       "tier": "tier2",
       "status": "published",
@@ -661,24 +828,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-atomic-handover-0.11.0-linux-amd64.fdbpkg",
-            "sha256": "fa3d4b0a71a1513873897cf70f6cb02be30f27f3af664e262ec2babe6a0d1aaa",
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-atomic-handover-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "c3eeed9a643160ada05305d19b67d7bb7f8db9d1d8b582c9c927e117d1f62829",
             "sizeBytes": 4119899
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-atomic-handover-0.11.0-linux-arm64.fdbpkg",
-            "sha256": "63fa3698e812c7d7e4c44b37afc945841b623c277b77ec26dfb47507a49a39ec",
-            "sizeBytes": 3718649
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-atomic-handover-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "70eb05c8ab0484c7a17eaffc16ea10d9df2497a37a01a88e7b4022849481ad76",
+            "sizeBytes": 3718653
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-atomic-handover-0.11.0-darwin-arm64.fdbpkg",
-            "sha256": "26679e813f6bef7ac308ac701c859b74c40454bf35bd70c2403b8899e5d2b82b",
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-atomic-handover-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "282a5e27b3365aea64505db5967a089b90612e0fb5365115bb08d86fc85e90f8",
             "sizeBytes": 3885261
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-atomic-handover:0.11.0",
-          "digest": "sha256:c31910b54d946e7f262c17a1c8e1f45a0955c7b41a86bbedce319560543fd0f7"
+          "image": "ghcr.io/fdbase/ext-atomic-handover:0.12.0",
+          "digest": "sha256:6d82109f2912565504c7ddab56fc1a03e33bb43150383b42412ffd6557d12dae"
         }
       }
     },
@@ -687,7 +854,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-ceo-cockpit",
       "slug": "ext-ceo-cockpit",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "minHostVersion": "0.10.0",
       "tier": "tier2",
       "status": "published",
@@ -712,24 +879,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ceo-cockpit-0.11.0-linux-amd64.fdbpkg",
-            "sha256": "c829e8b2030ad8fbafea22f95db649a91e286d81568fd3adbcf460b4f015544a",
-            "sizeBytes": 4090034
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-ceo-cockpit-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "65c3923d41206dafffb231c6e6dd14773814ef0a4881854ffb7fc5ab2dd0a52b",
+            "sizeBytes": 4090029
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ceo-cockpit-0.11.0-linux-arm64.fdbpkg",
-            "sha256": "16cf329c7f8e7524dad1eaaf71a0df219824affafb0ec07f419deb28f5aba9bb",
-            "sizeBytes": 3696958
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-ceo-cockpit-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "778d4aaf8712861d89e60b2b8554640b30dba49db01988833a6cfe0ad3485748",
+            "sizeBytes": 3696957
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-ceo-cockpit-0.11.0-darwin-arm64.fdbpkg",
-            "sha256": "3c9b42535da721dbbe4c4d9edcd327d959eca11d1842e49b44d626245823ebd3",
-            "sizeBytes": 3863491
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-ceo-cockpit-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "dafe009c2fa43eafa850bb0ebaec890ec37c7159ed10af137214d76c69572b63",
+            "sizeBytes": 3863492
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-ceo-cockpit:0.11.0",
-          "digest": "sha256:d5ebbbefd4826a23431fc259d7c09413e53deb3f2ce5b6273620f9ddab119d5e"
+          "image": "ghcr.io/fdbase/ext-ceo-cockpit:0.12.0",
+          "digest": "sha256:73930a52c42fa34a71591dd934128f0a7d9a20f147f77931cb3948756a169fe3"
         }
       }
     },
@@ -738,7 +905,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-conn-confluence",
       "slug": "ext-conn-confluence",
-      "version": "0.10.1",
+      "version": "0.12.0",
       "minHostVersion": "0.8.0",
       "tier": "tier2",
       "status": "published",
@@ -766,24 +933,78 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-confluence-0.10.1-linux-amd64.fdbpkg",
-            "sha256": "496f7002bec537ee08f5c0f4914dde8a24cdc73d07274d1279fb91c125bb2037",
-            "sizeBytes": 2989612
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-confluence-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "33675af7f32ad896bbf7fc9a39f45bed02321272991142da9a816f357cd477c4",
+            "sizeBytes": 2989616
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-confluence-0.10.1-linux-arm64.fdbpkg",
-            "sha256": "fde4e28291a24bcd73cd99269296b62cc68297bbcb795b98f8c03fc98e00855f",
-            "sizeBytes": 2695393
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-confluence-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "9312f9fd51b1a6a369f2862ba392ea67c5e2e65c7461c2414a5717237f0949ec",
+            "sizeBytes": 2695387
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-confluence-0.10.1-darwin-arm64.fdbpkg",
-            "sha256": "c5eb6d333133cff14ed57d0683909119bf186819a2a527e67ecbeda5d18e3763",
-            "sizeBytes": 2785711
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-confluence-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "617b1dd15d9512e8a1ebc61e5ab0c6a0faf57976f820e51a67267c281040fad9",
+            "sizeBytes": 2785708
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-conn-confluence:0.10.1",
-          "digest": "sha256:1e5a2a7f1f872c88507ed432a4213eb6c5884bc619035256c6d3d64a915b8ccc"
+          "image": "ghcr.io/fdbase/ext-conn-confluence:0.12.0",
+          "digest": "sha256:dd5db41160f379ac4f84842a6a88a20ac0d4a3fe2e8de7ef8f2555f7c289f6ee"
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "plugin",
+      "id": "fdbase.ext-conn-feishu-bitable",
+      "slug": "ext-conn-feishu-bitable",
+      "version": "0.12.0",
+      "minHostVersion": "0.10.0",
+      "tier": "tier2",
+      "status": "published",
+      "certification": "gold",
+      "category": "connector",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/plugins",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "Feishu Bitable",
+        "zh-CN": "飞书多维表格"
+      },
+      "description": {
+        "en": "Zero-downtime Feishu/Lark Bitable connector with schema discovery, incremental sync, controlled media transfer, and HITL-approved batch writeback.",
+        "zh-CN": "零停机接入飞书与 Lark 多维表格，支持自动 Schema 发现、增量同步、附件受控转存与 HITL 审批写回。"
+      },
+      "egressDomains": [
+        "open.feishu.cn",
+        "open.larksuite.com"
+      ],
+      "artifacts": {
+        "fdbpkg": {
+          "linux-amd64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-feishu-bitable-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "dcd831a1deae257f218f3c02821a1c2b7b383a6f3855169ffebd0db9ce97fed2",
+            "sizeBytes": 3105017
+          },
+          "linux-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-feishu-bitable-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "d03f9c9dab0eb868a0b56a52986fcc4c2741f48650933a2ae2e7a4d54bc90f61",
+            "sizeBytes": 2797895
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-feishu-bitable-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "5680018756ca20103f82af62b6ef61f9b875b5dc5d19d560a0a19e4ca3af8d5f",
+            "sizeBytes": 2889508
+          }
+        },
+        "oci": {
+          "image": "ghcr.io/fdbase/ext-conn-feishu-bitable:0.12.0",
+          "digest": "sha256:98717563328dbeda5d8c3070192fac48ccb6dcf9e2845cb5ae06821e2a69ffef"
         }
       }
     },
@@ -844,9 +1065,63 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
     {
       "schemaVersion": "fdbase.registry.entry/v1",
       "species": "plugin",
+      "id": "fdbase.ext-conn-feishu-drive",
+      "slug": "ext-conn-feishu-drive",
+      "version": "0.12.0",
+      "minHostVersion": "0.10.0",
+      "tier": "tier2",
+      "status": "published",
+      "certification": "gold",
+      "category": "connector",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/plugins",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "Feishu Drive",
+        "zh-CN": "飞书云盘"
+      },
+      "description": {
+        "en": "Incrementally sync Feishu / Lark Drive folders and files with permission metadata, streaming file downloads, and SSRF-hardened egress.",
+        "zh-CN": "增量同步飞书云空间文件夹与文件，镜像权限元数据，零 Base64 流式拉取文件，并内置 SSRF 防护。"
+      },
+      "egressDomains": [
+        "open.feishu.cn",
+        "open.larksuite.com"
+      ],
+      "artifacts": {
+        "fdbpkg": {
+          "linux-amd64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-feishu-drive-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "7540466657fd5ae5a51fcb5fb7f8891f0ecb76905d96ef0f7eb13d88a7e13dce",
+            "sizeBytes": 2977177
+          },
+          "linux-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-feishu-drive-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "c4ec9476938a73659be45db1d95c3d28d481c27559a72a3f13166180d0cd5543",
+            "sizeBytes": 2683954
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-feishu-drive-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "51acd6c13635abaa093c01942c5a41220ff57a72472052e0ebed5f6ee5444d66",
+            "sizeBytes": 2770692
+          }
+        },
+        "oci": {
+          "image": "ghcr.io/fdbase/ext-conn-feishu-drive:0.12.0",
+          "digest": "sha256:0334be0e6ed6497bb4849653fa59507bfcadf5f02730ad8f697352ce56ef22cc"
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "plugin",
       "id": "fdbase.ext-conn-feishu-project",
       "slug": "ext-conn-feishu-project",
-      "version": "0.10.1",
+      "version": "0.12.0",
       "minHostVersion": "0.10.0",
       "tier": "tier2",
       "status": "published",
@@ -875,24 +1150,79 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-feishu-project-0.10.1-linux-amd64.fdbpkg",
-            "sha256": "ef337349275f594fbc8080aafd26e2c227d3b0f283801f03e87ef3f53a22d1c0",
-            "sizeBytes": 2996731
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-feishu-project-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "ceb6cad2083c395c5173efd9bbd05b56884b07885adcf84f3e6419830cb59f25",
+            "sizeBytes": 2996729
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-feishu-project-0.10.1-linux-arm64.fdbpkg",
-            "sha256": "2d6f328b5ea4912a9d8e43b58b5129d4ba5e56b8af03798849ebe1c20a70cac9",
-            "sizeBytes": 2700626
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-feishu-project-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "ee05264015d25584706d8926643b908268bfacf6511f6f59603da9c14f98baba",
+            "sizeBytes": 2700622
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-feishu-project-0.10.1-darwin-arm64.fdbpkg",
-            "sha256": "9ea6e447d20e7d27e0b911dd1c5fb2560d2f2e4e6b3f7cf067ca39a011e2c566",
-            "sizeBytes": 2790427
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-feishu-project-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "7b3dd6cf62570464c033bab14daeedb2bf86fe4a1e98575f6c45aac4b42c8455",
+            "sizeBytes": 2790415
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-conn-feishu-project:0.10.1",
-          "digest": "sha256:d1c26025723989f15d05f95548c66521bf45874505b83b0319bd673b7bc81f00"
+          "image": "ghcr.io/fdbase/ext-conn-feishu-project:0.12.0",
+          "digest": "sha256:4cdc994dfaa6ccac78bf43ba63a9d98d933fdeda4d7b17797f903ad814f2ee41"
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "plugin",
+      "id": "fdbase.ext-conn-gdrive",
+      "slug": "ext-conn-gdrive",
+      "version": "0.12.0",
+      "minHostVersion": "0.10.0",
+      "tier": "tier2",
+      "status": "published",
+      "certification": "gold",
+      "category": "connector",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/plugins",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "Google Drive",
+        "zh-CN": "Google Drive 云盘"
+      },
+      "description": {
+        "en": "Incrementally sync Google Drive and Shared Drives via OAuth2 or Service Account with directory tree resolution, streaming file references, and mirrored ACL permissions.",
+        "zh-CN": "通过 OAuth2 或 Service Account 增量同步 Google Drive 与共享云端硬盘，支持目录树还原、零 Base64 文件流拉取与权限镜像。"
+      },
+      "egressDomains": [
+        "www.googleapis.com",
+        "oauth2.googleapis.com",
+        "drive.google.com"
+      ],
+      "artifacts": {
+        "fdbpkg": {
+          "linux-amd64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-gdrive-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "42267d88093d453755dc3edc3e5afd56f76b6ae5bbff34a1be186ddef80e9ea1",
+            "sizeBytes": 3036573
+          },
+          "linux-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-gdrive-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "590dc6886c21eacfaacf7714ad47567d65319af835acac2a483a182512ab324f",
+            "sizeBytes": 2734106
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-gdrive-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "943f16d31eaf8ef123773e7c2aaae1a8f8dda1ffa79dd58762e5b20dcad136a9",
+            "sizeBytes": 2832206
+          }
+        },
+        "oci": {
+          "image": "ghcr.io/fdbase/ext-conn-gdrive:0.12.0",
+          "digest": "sha256:80ddfee7216ed5ca5f8d0c847119d1c2e42dbbb49c66950f226ff4535d1579b6"
         }
       }
     },
@@ -901,7 +1231,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-conn-github",
       "slug": "ext-conn-github",
-      "version": "0.10.1",
+      "version": "0.12.0",
       "minHostVersion": "0.10.0",
       "tier": "tier2",
       "status": "published",
@@ -928,24 +1258,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-github-0.10.1-linux-amd64.fdbpkg",
-            "sha256": "3d0ef818ed72f9d80c5cc4f9a89d29780a2b26c51e854a4bce1e61fdd49059ef",
-            "sizeBytes": 2980767
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-github-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "f42a4b8114a09bf6a8afb1a2d3d855c5e26d5fceaf3cc7ab908c1352e610b306",
+            "sizeBytes": 2980773
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-github-0.10.1-linux-arm64.fdbpkg",
-            "sha256": "d166991b6d493ac1f7b80c070268405806f5bb4485f06143614e3cf915914fad",
-            "sizeBytes": 2685695
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-github-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "15af0096810d991a2ac0c540492248629856599356e816895a898b3dd887d98f",
+            "sizeBytes": 2685699
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-github-0.10.1-darwin-arm64.fdbpkg",
-            "sha256": "510c338faa53c8dd0b889c1dd8dd91b4e72083ff64e59279f3d6d556cdb04bd4",
-            "sizeBytes": 2773826
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-github-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "77e37bf225980071a3087d9afb9fcc091c06cbba7d86b1512edad7c3a5402e1c",
+            "sizeBytes": 2773829
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-conn-github:0.10.1",
-          "digest": "sha256:20c6a257fccc4e7bd35fd250fe22d44454b354eeebe767253ddde103c5967a8e"
+          "image": "ghcr.io/fdbase/ext-conn-github:0.12.0",
+          "digest": "sha256:5d1a80d38691ebc80598da847613216c0269f50d4df3970c57c0cfdae83ab6cd"
         }
       }
     },
@@ -954,7 +1284,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-conn-jira",
       "slug": "ext-conn-jira",
-      "version": "0.10.1",
+      "version": "0.12.0",
       "minHostVersion": "0.10.0",
       "tier": "tier2",
       "status": "published",
@@ -982,24 +1312,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-jira-0.10.1-linux-amd64.fdbpkg",
-            "sha256": "b2ac486f06948eaf6a1b6eb150202ccfeb0b20f57381ed3b5d6037640bedbb74",
-            "sizeBytes": 2996387
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-jira-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "49a3467f5b0a3aa4586a1ec33c59113c51ad61bd09507e4813c1384bf7e821d3",
+            "sizeBytes": 2996380
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-jira-0.10.1-linux-arm64.fdbpkg",
-            "sha256": "c56c126f837cafa0723386136edb44c53cf6ee8b0348655a54bc7040b568bc6b",
-            "sizeBytes": 2700019
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-jira-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "e16908ff097219512091a926c8f31634e166fdffb0734b63c00af455e1c4c00d",
+            "sizeBytes": 2700027
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-jira-0.10.1-darwin-arm64.fdbpkg",
-            "sha256": "85d955153a673c7f334ceb004fe4c33b46216f13eb006c00d7c342ff6ba45c8c",
-            "sizeBytes": 2789723
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-jira-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "4cde11c0b242be746f187c14081ab3a3e7191c754728838c449c5ad1040a9ef4",
+            "sizeBytes": 2789718
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-conn-jira:0.10.1",
-          "digest": "sha256:5c089fa2632b1167374544a30d32673fb002f99190c02edf91e5b28b3392d23f"
+          "image": "ghcr.io/fdbase/ext-conn-jira:0.12.0",
+          "digest": "sha256:362817e9e9899a758b8aa3648c7a7b6d8617b638184ec05672ac6859b06b4f21"
         }
       }
     },
@@ -1008,7 +1338,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-conn-linear",
       "slug": "ext-conn-linear",
-      "version": "0.10.1",
+      "version": "0.12.0",
       "minHostVersion": "0.10.0",
       "tier": "tier2",
       "status": "published",
@@ -1035,24 +1365,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-linear-0.10.1-linux-amd64.fdbpkg",
-            "sha256": "b83ce0d488a9e591d46476e420f5cd7819060e1795854c6f945a26861bd9b6c2",
-            "sizeBytes": 2972888
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-linear-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "54ba944eaa7ccfb5e5195bd010dae713e70389b2cb2b26386f0e62d0a77ed7f9",
+            "sizeBytes": 2972893
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-linear-0.10.1-linux-arm64.fdbpkg",
-            "sha256": "d3c5f90468e717874689d1088f2b9d7ff945dae5d07845111f1eda05db8150ed",
-            "sizeBytes": 2679810
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-linear-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "d64f02fe865464c6d6656be44eb5f36b136c06e4376d724b9582a06c9b832884",
+            "sizeBytes": 2679808
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-linear-0.10.1-darwin-arm64.fdbpkg",
-            "sha256": "cfba69af445f3d81a25d58bafb9fea981ab15943cc98d81371e198cb3aab34ca",
-            "sizeBytes": 2766267
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-linear-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "49a98362c8ab08d9c37412a88812d9e16ed6edec47f7a41773b67f9eaf5774e8",
+            "sizeBytes": 2766258
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-conn-linear:0.10.1",
-          "digest": "sha256:6be4ad4616bc82557912274f4fa67152c4d3394df41adab50a95f17144eb1ff7"
+          "image": "ghcr.io/fdbase/ext-conn-linear:0.12.0",
+          "digest": "sha256:f7d297d1efaad8eb02d5b38bfd8c190074a0a193ae40da8f7a3dd27c38b2ad68"
         }
       }
     },
@@ -1061,7 +1391,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-conn-m365",
       "slug": "ext-conn-m365",
-      "version": "0.10.1",
+      "version": "0.12.0",
       "minHostVersion": "0.9.0",
       "tier": "tier2",
       "status": "published",
@@ -1089,24 +1419,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-m365-0.10.1-linux-amd64.fdbpkg",
-            "sha256": "e00a815281653702c539ae135014b56ccdb662b473e29367931670d841608553",
-            "sizeBytes": 2983154
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-m365-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "c58e8981dd7a4d3b97899758ced6edb691989a84d3a087d048617dc444971f29",
+            "sizeBytes": 2983148
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-m365-0.10.1-linux-arm64.fdbpkg",
-            "sha256": "fb15199bdf3b4cd8bbddc4aa474c2804196d7cb32814bf76040a6810db61a8d7",
-            "sizeBytes": 2688680
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-m365-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "baeca86c792f3f04286eafd5d03b5aff208d8b9e2c1d8765e39083a5ff77ca2e",
+            "sizeBytes": 2688684
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-m365-0.10.1-darwin-arm64.fdbpkg",
-            "sha256": "90ec1a8397c81c907be901330cd31827b22a4ce3e58a4da9fe52d2f5a1ba3837",
-            "sizeBytes": 2776431
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-m365-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "dced58844268e0acda3cab22e7295afa833ae3aa3771e96d2680d0b06a176099",
+            "sizeBytes": 2776436
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-conn-m365:0.10.1",
-          "digest": "sha256:5322df60258ba6350a5deb7a996c6ad53a764373abb3b752085ee8d273549d6d"
+          "image": "ghcr.io/fdbase/ext-conn-m365:0.12.0",
+          "digest": "sha256:b5dac91f064ed7d3d7152f16439e743cf708e995bd3fdb6f3b54f46b02302c29"
         }
       }
     },
@@ -1167,9 +1497,44 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
     {
       "schemaVersion": "fdbase.registry.entry/v1",
       "species": "plugin",
+      "id": "fdbase.ext-dify-runtime",
+      "slug": "ext-dify-runtime",
+      "version": "0.12.0",
+      "minHostVersion": "0.10.0",
+      "tier": "tier3",
+      "status": "published",
+      "certification": "gold",
+      "category": "tool",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/plugins",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "Dify Plugin Runtime",
+        "zh-CN": "Dify 插件运行时"
+      },
+      "description": {
+        "en": "Isolated Tier D Python 3.12 runtime for executing .difypkg tool, trigger, and datasource packages over FDBase ext/wire v2 with UID 10002 isolation, LRU idle hibernation, and netsec egress enforcement.",
+        "zh-CN": "隔离的 Tier D Python 3.12 插件运行时，通过 FDBase ext/wire v2 合法运行 .difypkg 工具、触发器与数据源包，内置 UID 10002 隔离、LRU 空闲休眠与 netsec 出站代理防护。"
+      },
+      "egressDomains": [],
+      "artifacts": {
+        "oci": {
+          "image": "ghcr.io/fdbase/ext-dify-runtime:0.12.0",
+          "digest": "sha256:f9a250b1ee4f315c0cb740237f7802d283d8549a26567d58be6018ff60fb2bcc"
+        },
+        "manifestUrl": "https://github.com/fdbase/plugins/raw/v0.12.0/ext-dify-runtime/fdbase-extension.json"
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "plugin",
       "id": "fdbase.ext-doc",
       "slug": "ext-doc",
-      "version": "0.12.0",
+      "version": "0.12.1",
       "minHostVersion": "0.10.0",
       "tier": "tier2",
       "status": "published",
@@ -1194,24 +1559,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-doc-0.12.0-linux-amd64.fdbpkg",
-            "sha256": "c4085aa3b7ba05e53df3c838be6d3171f409315317cc580239893611a6b8f673",
-            "sizeBytes": 3314621
+            "url": "https://github.com/fdbase/plugins/releases/download/ext-doc/v0.12.1/ext-doc-0.12.1-linux-amd64.fdbpkg",
+            "sha256": "ffe2576e30b53ede71954b928fbac3a2c6851ec24f3ac4083354f7ae68b61e52",
+            "sizeBytes": 3315233
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-doc-0.12.0-linux-arm64.fdbpkg",
-            "sha256": "107f51f021d3ae02a44bbc955c7fd9f0199e7ef6eacba5f0b487a737abbb0054",
-            "sizeBytes": 2986390
+            "url": "https://github.com/fdbase/plugins/releases/download/ext-doc/v0.12.1/ext-doc-0.12.1-linux-arm64.fdbpkg",
+            "sha256": "a1e0137731ccdb71087943c2b6248a5104286d802d5379d910828b10d414f3c0",
+            "sizeBytes": 2986823
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-doc-0.12.0-darwin-arm64.fdbpkg",
-            "sha256": "5d627e88487a1060b6217576f3ed2d98fc0d21c603f02077e397c9e4a1553bf9",
-            "sizeBytes": 3087377
+            "url": "https://github.com/fdbase/plugins/releases/download/ext-doc/v0.12.1/ext-doc-0.12.1-darwin-arm64.fdbpkg",
+            "sha256": "1bca938728ccc23f87bd16a6d7bd7b91526bc0a96604a358aac900ae3bbf5844",
+            "sizeBytes": 3088076
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-doc:0.12.0",
-          "digest": "sha256:07a2d78295cb133ff57fa967fda1d9ceb61712e150916e17dde60bf546fff340"
+          "image": "ghcr.io/fdbase/ext-doc:0.12.1",
+          "digest": "sha256:504ee8da4991c63dcb3210f014f3e89d1640795a7ae8aba682f74401c8551ce3"
         }
       }
     },
@@ -1220,7 +1585,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-erp-sync",
       "slug": "ext-erp-sync",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "minHostVersion": "0.10.0",
       "tier": "tier2",
       "status": "published",
@@ -1249,24 +1614,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-erp-sync-0.11.0-linux-amd64.fdbpkg",
-            "sha256": "ccfbc9c36c7c1c521920b651710834b4cbc528d932e3c4da02d220b8214c9b3d",
-            "sizeBytes": 4125854
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-erp-sync-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "b2376d6c2456f01cadd72c65da3e84db75551d322301818631be29486393eabb",
+            "sizeBytes": 4125875
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-erp-sync-0.11.0-linux-arm64.fdbpkg",
-            "sha256": "e7056d23e854d0f53d327b3e745a33995b2899819b9b9bde78f7b93fa4f0f123",
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-erp-sync-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "d27bb828bdb572dad033f582e777aa2c9bacc333ddf083e32c0eb0d21772d407",
             "sizeBytes": 3723843
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-erp-sync-0.11.0-darwin-arm64.fdbpkg",
-            "sha256": "db63d45ad87bc54914c8f899ce72df4b7d05273ba31099d511230315d46ea751",
-            "sizeBytes": 3892376
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-erp-sync-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "18a4aac3c2ebeefcb59eaa11eee66ce1fb4dc7b44b9fe50586ca3738ca99cc75",
+            "sizeBytes": 3892373
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-erp-sync:0.11.0",
-          "digest": "sha256:745afbe69ae637f7eb52d0dbea26b178a677bde191b6ba38255be20c27bb3162"
+          "image": "ghcr.io/fdbase/ext-erp-sync:0.12.0",
+          "digest": "sha256:f29e10b69c8f11088c28039585caddb27995d6f2cb0a3b0ea9fe21c7c29c8101"
         }
       }
     },
@@ -1275,7 +1640,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-external-portal",
       "slug": "ext-external-portal",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "minHostVersion": "0.10.0",
       "tier": "tier2",
       "status": "published",
@@ -1300,25 +1665,60 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-external-portal-0.11.0-linux-amd64.fdbpkg",
-            "sha256": "5d549d3c59fa4933c523c1f9bdd20bebfecaabdf134cb14a75574b3fde647399",
-            "sizeBytes": 5298332
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-external-portal-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "25791988661856293215788a31a0cf337516b823a0738eeef6be75b73a0c79a2",
+            "sizeBytes": 5298314
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-external-portal-0.11.0-linux-arm64.fdbpkg",
-            "sha256": "ad3cd94f76eca4829d8022e067faee67103a118d6eb98ea27e72c841ac25bfee",
-            "sizeBytes": 4780954
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-external-portal-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "64bdc3954304cf7f65050d912bda7e4c2965e539c7fb7b6313636f9125115a6a",
+            "sizeBytes": 4780948
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-external-portal-0.11.0-darwin-arm64.fdbpkg",
-            "sha256": "76cd52d98a012985ed8e76ea9768bb295a18804b3167d5417e42a19589c5a990",
-            "sizeBytes": 4993512
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-external-portal-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "61aee604ec4df35dd0322814d8aea77ae5e5020aa094f38628a20f7c27a52047",
+            "sizeBytes": 4993513
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-external-portal:0.11.0",
-          "digest": "sha256:776b28c433bf3bbcbad76719d4eaa9ed573a730d42997db0a36761ef65400147"
+          "image": "ghcr.io/fdbase/ext-external-portal:0.12.0",
+          "digest": "sha256:1f3c6397e22e343553a2f10440b2c2982278a6aa7164c45be2f913f8eddd342e"
         }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "plugin",
+      "id": "fdbase.ext-js-connectors",
+      "slug": "ext-js-connectors",
+      "version": "0.1.0",
+      "minHostVersion": "0.10.0",
+      "tier": "tier3",
+      "status": "upcoming",
+      "certification": "gold",
+      "category": "connector",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/plugins",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "JS Connectors Runtime (Activepieces & Community Shim)",
+        "zh-CN": "JS 连接器运行时（Activepieces 与社区垫片）"
+      },
+      "description": {
+        "en": "Isolated Tier D Node 22 runtime hosting pure-MIT Activepieces pieces and a 100% clean-room Apache-2.0 shim for MIT/Apache-2.0 community n8n-nodes-* packages over FDBase ext/wire v2 with SPDX transitive license gating, UID 10002 isolation, and netsec SSRF enforcement.",
+        "zh-CN": "隔离的 Tier D Node 22 连接器运行时，通过 FDBase ext/wire v2 同时承载纯 MIT Activepieces Pieces 与 100% 干净室自研的 MIT/Apache-2.0 社区 n8n-nodes-* 垫片，内置全依赖树 SPDX 许可门禁、UID 10002 隔离与 netsec SSRF 出站防护。"
+      },
+      "egressDomains": [],
+      "artifacts": {
+        "oci": {
+          "image": "ghcr.io/fdbase/ext-js-connectors:0.1.0",
+          "digest": null
+        },
+        "manifestUrl": "https://github.com/fdbase/plugins/raw/main/ext-js-connectors/fdbase-extension.json"
       }
     },
     {
@@ -1326,10 +1726,10 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-local-asr",
       "slug": "ext-local-asr",
-      "version": "0.9.0",
+      "version": "0.12.0",
       "minHostVersion": "0.10.0",
       "tier": "tier2",
-      "status": "upcoming",
+      "status": "published",
       "certification": "gold",
       "category": "asr",
       "license": "Apache-2.0",
@@ -1351,24 +1751,20 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-local-asr-0.9.0-linux-amd64.fdbpkg",
-            "sha256": null,
-            "sizeBytes": null
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-local-asr-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "e6a732d5ffe01cc82bb65c1b53b9a97f66cbec2b8a5fd0ebe242797acc3658ef",
+            "sizeBytes": 39025
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-local-asr-0.9.0-linux-arm64.fdbpkg",
-            "sha256": null,
-            "sizeBytes": null
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-local-asr-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "e6a732d5ffe01cc82bb65c1b53b9a97f66cbec2b8a5fd0ebe242797acc3658ef",
+            "sizeBytes": 39025
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-local-asr-0.9.0-darwin-arm64.fdbpkg",
-            "sha256": null,
-            "sizeBytes": null
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-local-asr-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "e6a732d5ffe01cc82bb65c1b53b9a97f66cbec2b8a5fd0ebe242797acc3658ef",
+            "sizeBytes": 39025
           }
-        },
-        "oci": {
-          "image": "ghcr.io/fdbase/ext-local-asr:0.9.0",
-          "digest": null
         }
       }
     },
@@ -1377,7 +1773,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-matrix-extractor",
       "slug": "ext-matrix-extractor",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "minHostVersion": "0.10.0",
       "tier": "tier2",
       "status": "published",
@@ -1402,24 +1798,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-matrix-extractor-0.11.0-linux-amd64.fdbpkg",
-            "sha256": "fc94ecf490d84d760842777b2a93c708b6adcba11b4e254da7d2195bc3c34932",
-            "sizeBytes": 4099303
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-matrix-extractor-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "5aa20e02ad7060a5a3d25952fcda68b642149809f01c80ead3e60290d6be28db",
+            "sizeBytes": 4099297
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-matrix-extractor-0.11.0-linux-arm64.fdbpkg",
-            "sha256": "f2f1a1d7ad0295bc31083803431927c00c927217d3bcaa4d3c8d6a19c2be2a12",
-            "sizeBytes": 3701195
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-matrix-extractor-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "ed810b160bd3752eb7dccaae4bec7e8fc9013d18bbf9e27bd1e9cf9bf02d5307",
+            "sizeBytes": 3701197
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-matrix-extractor-0.11.0-darwin-arm64.fdbpkg",
-            "sha256": "e2275d844c64a671069b13d2bf78414407c61053cc1e76b71ca97d3645de0e3b",
-            "sizeBytes": 3866749
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-matrix-extractor-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "dd9a2a9a7b35daffe20b260435499a242a06ab050d03ca43653706d73205da4a",
+            "sizeBytes": 3866755
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-matrix-extractor:0.11.0",
-          "digest": "sha256:4ba5dfa599711eaf71f48592569f8360f6902f00c345cb0f78523d5437e558b2"
+          "image": "ghcr.io/fdbase/ext-matrix-extractor:0.12.0",
+          "digest": "sha256:376ab2b80d6ef0061d7b63e0b6d50109db8580401c11eb085c20c2584452f5b8"
         }
       }
     },
@@ -1428,7 +1824,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-office-preview",
       "slug": "ext-office-preview",
-      "version": "0.10.1",
+      "version": "0.12.0",
       "minHostVersion": "0.9.0",
       "tier": "tier2",
       "status": "published",
@@ -1453,24 +1849,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-preview-0.10.1-linux-amd64.fdbpkg",
-            "sha256": "34f01d5aca267c63067b4509addc2daf056c80754d76f7ef8077a46a5171d217",
-            "sizeBytes": 3228668
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-preview-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "4389b6eab5b52595c2facfc089cbb79afc92b8a122cfc4e56db39e21f639cda9",
+            "sizeBytes": 3228666
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-preview-0.10.1-linux-arm64.fdbpkg",
-            "sha256": "84259d125c2f2475e60db07304658855331a2ba9422aab2fd95245233de8d9b6",
-            "sizeBytes": 2909996
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-preview-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "0f2b7b30038917bd05dc6173722c740e8c66ba49e67423d0a8f5c7f15eebe603",
+            "sizeBytes": 2909993
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-preview-0.10.1-darwin-arm64.fdbpkg",
-            "sha256": "165940b98f26fdcedd12dfef3917bb53e004904cff406a63420745bb76646b83",
-            "sizeBytes": 3006884
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-preview-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "74190f1afd1951a2cb553971ad4d70edbc77e66c8f8cd82306bbf6754f73f2c8",
+            "sizeBytes": 3006891
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-office-preview:0.10.1",
-          "digest": "sha256:203992b8a7c0834eaba045ecc88e3b467cbfc72d609c8942c1591fcd6ca39f55"
+          "image": "ghcr.io/fdbase/ext-office-preview:0.12.0",
+          "digest": "sha256:75fea6a4584f98b68626f43176c67b5cff74c709228210f8267d1fa5a5ecf504"
         }
       }
     },
@@ -1530,7 +1926,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-office-wopi",
       "slug": "ext-office-wopi",
-      "version": "0.10.1",
+      "version": "0.12.0",
       "minHostVersion": "0.9.0",
       "tier": "tier2",
       "status": "published",
@@ -1554,24 +1950,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-wopi-0.10.1-linux-amd64.fdbpkg",
-            "sha256": "5b61540f13e4a889f5587f52ea9029b482374ae2fa86ee9504c39d2b7827a2e6",
-            "sizeBytes": 3188543
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-wopi-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "8d63f1148baba6f6f49d2c24a21ec54fd0a71ff1b1c44ca4893874117da74c3e",
+            "sizeBytes": 3188550
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-wopi-0.10.1-linux-arm64.fdbpkg",
-            "sha256": "17b29da2d0592f4024f00db0c5968ada8ee7b1dd21099d5224ac3b45d91557b6",
-            "sizeBytes": 2875708
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-wopi-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "ddd77443376d929c96e2a4da94c18c6fd3314a738d82b2e35f130cc840017cb6",
+            "sizeBytes": 2875713
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-wopi-0.10.1-darwin-arm64.fdbpkg",
-            "sha256": "2d5864cfaf661ba06aee3eb4db2844dcd2a845d2c56736543ae846c0be4642bb",
-            "sizeBytes": 2974800
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-wopi-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "bce619ba007179f64f89df73d4d786a9c109fc6bc95c17a2e65a9a41c6bddbff",
+            "sizeBytes": 2974806
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-office-wopi:0.10.1",
-          "digest": "sha256:7d88c660b0fc4990d5ff315ff8e1cef78180e869447cbfbdf780620aa91dc6c1"
+          "image": "ghcr.io/fdbase/ext-office-wopi:0.12.0",
+          "digest": "sha256:3d9a3fc6631c1eb129035adb2578419205d55010a08039efabfddd92f0a0e76c"
         }
       }
     },
@@ -1580,7 +1976,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-office-wps",
       "slug": "ext-office-wps",
-      "version": "0.10.1",
+      "version": "0.12.0",
       "minHostVersion": "0.9.0",
       "tier": "tier2",
       "status": "published",
@@ -1607,24 +2003,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-wps-0.10.1-linux-amd64.fdbpkg",
-            "sha256": "625730c13d2598e217cd0bf4ee39b469b53e11afeb51f811f9afd283177fc343",
-            "sizeBytes": 3156249
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-wps-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "5e1eb3a9e0eb546f8c53182c98b99d113d2600477772b38267948a082d5e912e",
+            "sizeBytes": 3156233
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-wps-0.10.1-linux-arm64.fdbpkg",
-            "sha256": "85f822f7bd3ccf91f814553c3b772223a45fd1e5e0be882e998ab7b9de021aaf",
-            "sizeBytes": 2845391
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-wps-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "eacd298a03cf306e77605a0b8c091d9bd8e1d85098c660766da10a6c37d7d9d9",
+            "sizeBytes": 2845403
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-wps-0.10.1-darwin-arm64.fdbpkg",
-            "sha256": "cc037f877163cd7377e7b7e6547177a7e0e64b40e7dd8854f17dd7d24b862ceb",
-            "sizeBytes": 2940893
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-wps-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "71032159cdce162b701d5d3c5e3ddf006230b702f291e2c23a57b072178a220a",
+            "sizeBytes": 2940907
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-office-wps:0.10.1",
-          "digest": "sha256:3a4087c51b9a315ab05589ccb334207252f2a1c2b567c9d1e64b1bf9eb39dbf9"
+          "image": "ghcr.io/fdbase/ext-office-wps:0.12.0",
+          "digest": "sha256:b08ae353a6278d9ce4c11388c74ac9961f30bb890e7bd8c0c89891e79fe3ae27"
         }
       }
     },
@@ -1633,7 +2029,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-office-yozo",
       "slug": "ext-office-yozo",
-      "version": "0.10.1",
+      "version": "0.12.0",
       "minHostVersion": "0.9.0",
       "tier": "tier2",
       "status": "published",
@@ -1661,24 +2057,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-yozo-0.10.1-linux-amd64.fdbpkg",
-            "sha256": "409ac691e75d6974d5d048f06cee066ae83239260c7ca9ba4186d9178de2af06",
-            "sizeBytes": 2962685
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-yozo-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "87b2294a9c58d559f160d6f96d17d2ea6efbf11694b66f1940a8216e61875ec6",
+            "sizeBytes": 2962680
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-yozo-0.10.1-linux-arm64.fdbpkg",
-            "sha256": "96a877bd5d2561b68c51cae032ff69d89ff47124e09007a2bf696a944b2af164",
-            "sizeBytes": 2669940
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-yozo-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "bb157bbe0f7e61644e2440849076e0a93f0bb4a87a127ff1d989f0a256c5af79",
+            "sizeBytes": 2669948
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-office-yozo-0.10.1-darwin-arm64.fdbpkg",
-            "sha256": "e6bcf56f3402a04570fc8e69583c1f7a59cdc396f554e9065b0e0c1f9beebcc3",
-            "sizeBytes": 2758765
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-yozo-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "744973b63844e0b33f841da09c9823c3c495f0fa7d6f201fa5e5cfe998bc4f34",
+            "sizeBytes": 2758750
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-office-yozo:0.10.1",
-          "digest": "sha256:e51b3693329dfb409f8d3f3c4d963cfcb41a133eb911821cda11fc9484124152"
+          "image": "ghcr.io/fdbase/ext-office-yozo:0.12.0",
+          "digest": "sha256:90426557006b40eb7318b7a5e176c88920f36c86c14015200b2a2bf6b49abb47"
         }
       }
     },
@@ -1687,7 +2083,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-pm",
       "slug": "ext-pm",
-      "version": "0.10.1",
+      "version": "0.12.0",
       "minHostVersion": "0.10.0",
       "tier": "tier2",
       "status": "published",
@@ -1712,24 +2108,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-pm-0.10.1-linux-amd64.fdbpkg",
-            "sha256": "d9b632dca1ee9248066ffec42d681ebce9ff3e788ae743fead466933acdbb5e0",
-            "sizeBytes": 4178930
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-pm-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "b73de396ea4cecd64fdf2d6b9317493188a54f34f730bfe255af65f496da2bb6",
+            "sizeBytes": 4196068
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-pm-0.10.1-linux-arm64.fdbpkg",
-            "sha256": "339ae551c9c6480eef023857910cd262b1222aea57d505a7dea26a0fa8cb34b9",
-            "sizeBytes": 3771654
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-pm-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "9f703a1e1467778041d73708fc22d678e69f0e3887beadbbfa2626bf6f7647f1",
+            "sizeBytes": 3787953
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-pm-0.10.1-darwin-arm64.fdbpkg",
-            "sha256": "bc3711a763384f1e4251d653a9fc77de25a0c3e0ce04c0e3bd4d5face38ba954",
-            "sizeBytes": 3937595
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-pm-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "3170e16932e46b9bbccb997ff1e8bc22883cf2be5722d2ff1f75ed36243786d6",
+            "sizeBytes": 3957411
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-pm:0.10.1",
-          "digest": "sha256:a19a33d3cb2ae6a01599fdeedfc64b280dec349cb14eb06b966299296755e539"
+          "image": "ghcr.io/fdbase/ext-pm:0.12.0",
+          "digest": "sha256:2a3007d26d7314b8f5f934a6ac97f88d9a1ef710dc523efe6089ab52d1285f11"
         }
       }
     },
@@ -1738,7 +2134,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-scenario-sandbox",
       "slug": "ext-scenario-sandbox",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "minHostVersion": "0.10.0",
       "tier": "tier2",
       "status": "published",
@@ -1763,24 +2159,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-scenario-sandbox-0.11.0-linux-amd64.fdbpkg",
-            "sha256": "3b689b28ec96be294c8879d0d2606704ae623ab6e53a59fd3c8108f26cc82bf4",
-            "sizeBytes": 4089998
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-scenario-sandbox-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "b6a4a3769e3e3f1803595b67fc5de37023839d3fbca065244fb1f7dee3c4c746",
+            "sizeBytes": 4089987
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-scenario-sandbox-0.11.0-linux-arm64.fdbpkg",
-            "sha256": "98ea2b553438a026f9ae9e280eee524bf3ebd23a85b6b2b6e582bc300b8e7d3f",
-            "sizeBytes": 3693903
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-scenario-sandbox-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "17a17b9d93183bbc5b1d928a6a362eea6f53df17f488424cf114a32631ba14d6",
+            "sizeBytes": 3693900
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-scenario-sandbox-0.11.0-darwin-arm64.fdbpkg",
-            "sha256": "791f9e57c150ebb003edfb446e69a1b2c6d3e2b05408f4cc6b2c20abbfb5cc6a",
-            "sizeBytes": 3859316
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-scenario-sandbox-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "632233adc5600841bc39dabab2efa23d0835bdce06753547f028e5dc20ea849b",
+            "sizeBytes": 3859305
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-scenario-sandbox:0.11.0",
-          "digest": "sha256:e6f1d41f19a0d364bc1ec4034262634100f427904a7f8dd1b63590e547415a3d"
+          "image": "ghcr.io/fdbase/ext-scenario-sandbox:0.12.0",
+          "digest": "sha256:1a4419bcb4aa938897a08c492d4d87ce77f29171fcd436b35b97a119cd507000"
         }
       }
     },
@@ -1891,7 +2287,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-tencent-meeting",
       "slug": "ext-tencent-meeting",
-      "version": "0.2.0",
+      "version": "0.12.0",
       "minHostVersion": "0.10.0",
       "tier": "tier2",
       "status": "published",
@@ -1924,24 +2320,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/ext-tencent-meeting/v0.2.0/ext-tencent-meeting-0.2.0-linux-amd64.fdbpkg",
-            "sha256": "68205c6a3bfc556cd952007fa28bc23d9905fdebb2eca7880a268701f53612fb",
-            "sizeBytes": 4548306
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-tencent-meeting-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "4aed97a8a6695c11504b1d909aafa9270a182d4e611384953ba187e1df894f09",
+            "sizeBytes": 4548297
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/ext-tencent-meeting/v0.2.0/ext-tencent-meeting-0.2.0-linux-arm64.fdbpkg",
-            "sha256": "9a415fcc13e37e72417463ea00507b07985c53bb01fdd2ae9c8a7227c7e3e20b",
-            "sizeBytes": 4112637
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-tencent-meeting-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "de9ddc8712687bf12b23edf4be4529f8d3617aa5da928ad9cff6501c15475bb8",
+            "sizeBytes": 4112643
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/ext-tencent-meeting/v0.2.0/ext-tencent-meeting-0.2.0-darwin-arm64.fdbpkg",
-            "sha256": "ce76ea594110148811132bdccb0210cfee13a311401632dd793aba5758b42c16",
-            "sizeBytes": 4282134
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-tencent-meeting-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "f96108ec500f64ac16b86813d47d73e78ed5b99291a7230b8a73d60db03f05b6",
+            "sizeBytes": 4282129
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-tencent-meeting:0.2.0",
-          "digest": "sha256:aa85d453a53b332cdbd1db9f3ce813260486c14790d6e5bcab600529e770311e"
+          "image": "ghcr.io/fdbase/ext-tencent-meeting:0.12.0",
+          "digest": "sha256:ba2b40dcbafdb6f938d7b1c134fba21de195e31afa86f13548c5f2ba8274b173"
         }
       }
     },
@@ -1950,10 +2346,10 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-webhook-ingest",
       "slug": "ext-webhook-ingest",
-      "version": "0.10.0",
+      "version": "0.12.0",
       "minHostVersion": "0.10.0",
       "tier": "tier2",
-      "status": "upcoming",
+      "status": "published",
       "certification": "gold",
       "category": "audio_bridge",
       "license": "Apache-2.0",
@@ -1975,24 +2371,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-webhook-ingest-0.10.0-linux-amd64.fdbpkg",
-            "sha256": null,
-            "sizeBytes": null
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-webhook-ingest-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "db38309302449c55fda64f6e7c64627a19c5202cb6d3a8120c1976a9e7254d95",
+            "sizeBytes": 3231457
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-webhook-ingest-0.10.0-linux-arm64.fdbpkg",
-            "sha256": null,
-            "sizeBytes": null
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-webhook-ingest-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "4dc8ba6f95cbfdd949502d62f65ac2e9cfc4b36effda78b57cb5cf3a61d82d42",
+            "sizeBytes": 2911127
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-webhook-ingest-0.10.0-darwin-arm64.fdbpkg",
-            "sha256": null,
-            "sizeBytes": null
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-webhook-ingest-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "bb2128aaee35ded48745da45c209608517d2b462096da6731ebb7070a549be96",
+            "sizeBytes": 3019355
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-webhook-ingest:0.10.0",
-          "digest": null
+          "image": "ghcr.io/fdbase/ext-webhook-ingest:0.12.0",
+          "digest": "sha256:3bd02c89fca0d272e0331fb0e4bdbdd3772a5bf1d18e2a8c0f143caebe614cce"
         }
       }
     },
@@ -2049,6 +2445,210 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
     },
     {
       "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "plugin",
+      "id": "fdbase.workspace-calendar",
+      "slug": "workspace-calendar",
+      "version": "0.9.0",
+      "minHostVersion": "0.10.0",
+      "tier": "tier2",
+      "status": "upcoming",
+      "certification": "gold",
+      "category": "tool",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/workspace-suite",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "Workspace Calendar",
+        "zh-CN": "协作日历"
+      },
+      "description": {
+        "en": "Shared team calendars, recurring events, reminders, and RFC 5545 ICS export for FDBase spaces.",
+        "zh-CN": "面向 FDBase 空间的团队共享日历、日程事件、提醒派发与 RFC 5545 ICS 导出插件。"
+      },
+      "egressDomains": [],
+      "artifacts": {
+        "fdbpkg": {
+          "linux-amd64": {
+            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-calendar-0.9.0-linux-amd64.fdbpkg",
+            "sha256": null,
+            "sizeBytes": null
+          },
+          "linux-arm64": {
+            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-calendar-0.9.0-linux-arm64.fdbpkg",
+            "sha256": null,
+            "sizeBytes": null
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-calendar-0.9.0-darwin-arm64.fdbpkg",
+            "sha256": null,
+            "sizeBytes": null
+          }
+        },
+        "oci": {
+          "image": "ghcr.io/fdbase/workspace-calendar:0.9.0",
+          "digest": null
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "plugin",
+      "id": "fdbase.workspace-hub-chat",
+      "slug": "workspace-hub-chat",
+      "version": "0.9.0",
+      "minHostVersion": "0.10.0",
+      "tier": "tier2",
+      "status": "upcoming",
+      "certification": "gold",
+      "category": "tool",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/workspace-suite",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "Workspace Hub Chat",
+        "zh-CN": "协作频道与编排室"
+      },
+      "description": {
+        "en": "Team channels, DMs, thread read cursors, and multi-agent rooms powered by FDBase Headless Agent Run API.",
+        "zh-CN": "面向 FDBase 空间的多人频道、私聊、未读游标与多 Agent 编排室插件，通过无头推理接口安全触发 AI 回复。"
+      },
+      "egressDomains": [],
+      "artifacts": {
+        "fdbpkg": {
+          "linux-amd64": {
+            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-hub-chat-0.9.0-linux-amd64.fdbpkg",
+            "sha256": null,
+            "sizeBytes": null
+          },
+          "linux-arm64": {
+            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-hub-chat-0.9.0-linux-arm64.fdbpkg",
+            "sha256": null,
+            "sizeBytes": null
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-hub-chat-0.9.0-darwin-arm64.fdbpkg",
+            "sha256": null,
+            "sizeBytes": null
+          }
+        },
+        "oci": {
+          "image": "ghcr.io/fdbase/workspace-hub-chat:0.9.0",
+          "digest": null
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "plugin",
+      "id": "fdbase.workspace-meetings",
+      "slug": "workspace-meetings",
+      "version": "0.9.0",
+      "minHostVersion": "0.10.0",
+      "tier": "tier2",
+      "status": "upcoming",
+      "certification": "gold",
+      "category": "tool",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/workspace-suite",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "Workspace Meetings",
+        "zh-CN": "协作会议"
+      },
+      "description": {
+        "en": "Meeting transcripts, ASR transcription, dual-ink AI enhancement, speaker refinement, multi-format export, and DECISIONS #26 host scoped-ticket VFS audio streaming for FDBase spaces.",
+        "zh-CN": "面向 FDBase 空间的会议纪要、ASR 转写、双墨增强、发言人精修、多格式导出与 DECISIONS #26 宿主签名 scoped-ticket/vfs-stream 音频流插件。"
+      },
+      "egressDomains": [],
+      "artifacts": {
+        "fdbpkg": {
+          "linux-amd64": {
+            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-meetings-0.9.0-linux-amd64.fdbpkg",
+            "sha256": null,
+            "sizeBytes": null
+          },
+          "linux-arm64": {
+            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-meetings-0.9.0-linux-arm64.fdbpkg",
+            "sha256": null,
+            "sizeBytes": null
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-meetings-0.9.0-darwin-arm64.fdbpkg",
+            "sha256": null,
+            "sizeBytes": null
+          }
+        },
+        "oci": {
+          "image": "ghcr.io/fdbase/workspace-meetings:0.9.0",
+          "digest": null
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "plugin",
+      "id": "fdbase.workspace-projects",
+      "slug": "workspace-projects",
+      "version": "0.9.0",
+      "minHostVersion": "0.10.0",
+      "tier": "tier2",
+      "status": "upcoming",
+      "certification": "gold",
+      "category": "tool",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/workspace-suite",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "Workspace Projects",
+        "zh-CN": "协作项目"
+      },
+      "description": {
+        "en": "Project spaces, private membership, polymorphic fdb:// links, governed project memory, and AI context packs.",
+        "zh-CN": "面向 FDBase 空间的项目管理、私有成员权限、多态 fdb:// 关联、受控项目记忆与 AI 上下文包插件。"
+      },
+      "egressDomains": [],
+      "artifacts": {
+        "fdbpkg": {
+          "linux-amd64": {
+            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-projects-0.9.0-linux-amd64.fdbpkg",
+            "sha256": null,
+            "sizeBytes": null
+          },
+          "linux-arm64": {
+            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-projects-0.9.0-linux-arm64.fdbpkg",
+            "sha256": null,
+            "sizeBytes": null
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-projects-0.9.0-darwin-arm64.fdbpkg",
+            "sha256": null,
+            "sizeBytes": null
+          }
+        },
+        "oci": {
+          "image": "ghcr.io/fdbase/workspace-projects:0.9.0",
+          "digest": null
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
       "species": "template",
       "templateKind": "device_card",
       "id": "fdbase.card-omi-ble-opus",
@@ -2080,6 +2680,41 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
           "sha256": null,
           "sizeBytes": null,
           "maxSizeBytes": 16384
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "template",
+      "id": "fdbase.pack-engineering-wiki-living-kb",
+      "slug": "engineering-wiki-living-kb",
+      "version": "1.0.0",
+      "minHostVersion": "0.3.0",
+      "tier": "tier1",
+      "status": "upcoming",
+      "certification": "gold",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/templates",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "Engineering Wiki Living KB",
+        "zh-CN": "研发活知识馆"
+      },
+      "description": {
+        "en": "Confluence alternative with ADRs, On-Call runbooks, onboarding, and developer portal.",
+        "zh-CN": "Confluence平替：架构决策、值班手册、入职指南与服务台账。"
+      },
+      "requiresPlugins": [],
+      "artifacts": {
+        "fdbpkg": {
+          "url": "https://github.com/fdbase/templates/releases/download/v0.10.0/engineering-wiki-living-kb-1.0.0.fdbpkg",
+          "sha256": null,
+          "sizeBytes": null,
+          "maxSizeBytes": 16777216
         }
       }
     },
@@ -2221,6 +2856,41 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
           "url": "https://github.com/fdbase/templates/releases/download/v0.9.0/sales-crm-starter-0.3.1.fdbpkg",
           "sha256": "30adc3e5ef407e060392e270ee9be90e1df99add7018466b2de67a67ea5ee2e9",
           "sizeBytes": 6582,
+          "maxSizeBytes": 16777216
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "template",
+      "id": "fdbase.pack-trade-quote-living-kb",
+      "slug": "trade-quote-living-kb",
+      "version": "1.0.0",
+      "minHostVersion": "0.3.0",
+      "tier": "tier1",
+      "status": "upcoming",
+      "certification": "gold",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/templates",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "Trade Quote Living KB",
+        "zh-CN": "外贸报价活知识馆"
+      },
+      "description": {
+        "en": "Living export quoting handbook, tiered SKU table, review cycles, and buyer portal.",
+        "zh-CN": "外贸报价活手册、阶梯报价多维表、定期复审与客户对外阅读门户。"
+      },
+      "requiresPlugins": [],
+      "artifacts": {
+        "fdbpkg": {
+          "url": "https://github.com/fdbase/templates/releases/download/v0.10.0/trade-quote-living-kb-1.0.0.fdbpkg",
+          "sha256": null,
+          "sizeBytes": null,
           "maxSizeBytes": 16777216
         }
       }

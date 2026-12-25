@@ -388,7 +388,7 @@ export function App() {
       },
       {
         kind: "external",
-        href: LINKS.githubOrg,
+        href: LINKS.github,
         label: "GitHub",
       },
     ],
@@ -475,7 +475,7 @@ export function App() {
                   size="icon"
                   aria-label="GitHub"
                   className="hidden sm:inline-flex"
-                  render={<a href={LINKS.githubOrg} target="_blank" rel="noreferrer" />}
+                  render={<a href={LINKS.github} target="_blank" rel="noreferrer" />}
                 >
                   <GithubMark className="h-4 w-4" />
                 </ToneButton>
@@ -1092,7 +1092,7 @@ export function App() {
                     </li>
                     <li>
                       <a
-                        href={LINKS.githubOrg}
+                        href={LINKS.github}
                         target="_blank"
                         rel="noreferrer"
                         className="tone-focus tone-link-transition inline-flex items-center gap-1 rounded-[var(--tone-radius-sm)] py-0.5 hover:text-[var(--tone-ink)]"

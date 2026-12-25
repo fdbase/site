@@ -168,6 +168,30 @@ test("injects route-specific title, canonical URL, OG/Twitter tags, and Software
   assert.equal(feishuJsonLd.identifier, "fdbase.ext-conn-feishu-docs");
   assert.equal(feishuJsonLd.softwareVersion, feishuEntry.version);
   assert.equal(feishuJsonLd.codeRepository, "https://github.com/fdbase/plugins");
+
+  // Verify the 4 Open Office Suite plugins (ext-office-tools v2, ext-slides, ext-doc, ext-whiteboard)
+  const officePlugins = [
+    { slug: "ext-office-tools", version: "0.11.0", zhName: "Office 文档工具集", enName: "Office Tools" },
+    { slug: "ext-slides", version: "0.1.0", zhName: "AI 声明式演示文稿", enName: "AI Slides Deck" },
+    { slug: "ext-doc", version: "0.1.0", zhName: "富块文档工作台", enName: "Rich Block Document" },
+    { slug: "ext-whiteboard", version: "0.1.0", zhName: "双模协作白板", enName: "Dual-Mode Collaborative Whiteboard" },
+  ];
+  for (const item of officePlugins) {
+    const entry = REGISTRY_SNAPSHOT.entries.find((e) => e.slug === item.slug);
+    assert.ok(entry, `Expected ${item.slug} in REGISTRY_SNAPSHOT`);
+    assert.equal(entry.version, item.version);
+    const res = await worker.fetch(new Request(`https://fdbase.com/extensions/${item.slug}`), env);
+    assert.equal(res.status, 200);
+    const html = await res.text();
+    assert.ok(
+      html.includes(`<title>${item.zhName} (${item.enName}) — FDBase Extensions</title>`),
+      `title mismatch for ${item.slug}`,
+    );
+    assert.ok(html.includes("Zero external network egress."), `offline egress note missing for ${item.slug}`);
+    const jsonLd = extractJsonLd(html);
+    assert.equal(jsonLd.identifier, `fdbase.${item.slug}`);
+    assert.equal(jsonLd.softwareVersion, item.version);
+  }
 });
 
 test("injects tailored title, canonical URL, OG/Twitter tags, and JSON-LD for all 13 Wave-2 routes", async () => {

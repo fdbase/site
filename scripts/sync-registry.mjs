@@ -209,6 +209,8 @@ export interface RegistryEntry {
   artifacts?: {
     fdbpkg?: RegistryArtifact | Record<string, RegistryArtifact>;
     oci?: { image: string; digest: string | null };
+    manifestUrl?: string | null;
+    themeJson?: RegistryArtifact;
   };
 }
 

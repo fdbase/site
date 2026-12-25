@@ -163,8 +163,10 @@ test("injects route-specific title, canonical URL, OG/Twitter tags, and Software
   const feishuHtml = await feishuRes.text();
   assert.ok(feishuHtml.includes("open.feishu.cn"), "Expected egress domain in extension SEO description");
   const feishuJsonLd = extractJsonLd(feishuHtml);
+  const feishuEntry = REGISTRY_SNAPSHOT.entries.find((e) => e.slug === "ext-conn-feishu-docs");
+  assert.ok(feishuEntry, "Expected ext-conn-feishu-docs in REGISTRY_SNAPSHOT");
   assert.equal(feishuJsonLd.identifier, "fdbase.ext-conn-feishu-docs");
-  assert.equal(feishuJsonLd.softwareVersion, "0.8.1");
+  assert.equal(feishuJsonLd.softwareVersion, feishuEntry.version);
   assert.equal(feishuJsonLd.codeRepository, "https://github.com/fdbase/plugins");
 });
 

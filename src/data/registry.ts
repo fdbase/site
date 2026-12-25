@@ -42,7 +42,7 @@ export interface RegistrySnapshot {
 }
 
 export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
-  "generatedAt": "2026-12-25T11:42:10+08:00",
+  "generatedAt": "2026-12-25T12:21:32+08:00",
   "source": "https://fdbase.com/registry/index.json",
   "entries": [
     {
@@ -50,7 +50,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.channel-dingtalk",
       "slug": "channel-dingtalk",
-      "version": "0.8.1",
+      "version": "0.9.0",
       "minHostVersion": "0.8.0",
       "tier": "tier2",
       "status": "published",
@@ -78,24 +78,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-dingtalk-0.8.1-linux-amd64.fdbpkg",
-            "sha256": "0e0d294f7ebb9ab9a25e6b38a231ae0338cfccb743cf159b708880d456838476",
-            "sizeBytes": 3162206
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-dingtalk-0.9.0-linux-amd64.fdbpkg",
+            "sha256": "0b4018fc48ba5999730506c9f7615f9e77db49c9aa7ab7ebb8a623788c10d37b",
+            "sizeBytes": 3161998
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-dingtalk-0.8.1-linux-arm64.fdbpkg",
-            "sha256": "e4452e97d446316f2788333c57e57a7a38f4c7f543c52ea69ed39d490e46aab1",
-            "sizeBytes": 2852394
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-dingtalk-0.9.0-linux-arm64.fdbpkg",
+            "sha256": "30eb459a31a08eb0c8e42657d4ba65bd93179da390b9536981c6b3e2261ad114",
+            "sizeBytes": 2852097
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-dingtalk-0.8.1-darwin-arm64.fdbpkg",
-            "sha256": "563f2f00fed76caa21326cf63d2eda4a6e7788212005aa3aa813e94872ac006a",
-            "sizeBytes": 2950979
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-dingtalk-0.9.0-darwin-arm64.fdbpkg",
+            "sha256": "82423fa02c298ed561b8b6f90f493b8645e08661bb7e9e7855241448aa78bf45",
+            "sizeBytes": 2950960
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/channel-plugin:0.8.1",
-          "digest": "sha256:b7664e224f974e96882fb12040199d6db1c60fe7133544fce7774d04e7c2b730"
+          "image": "ghcr.io/fdbase/channel-plugin:0.9.0",
+          "digest": "sha256:613f865ceb56810d5cb6e8c5be8bdfc3c378e62ffb5f6e6ec75358a93d71fe84"
         }
       }
     },
@@ -104,7 +104,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.channel-discord",
       "slug": "channel-discord",
-      "version": "0.8.1",
+      "version": "0.9.0",
       "minHostVersion": "0.8.0",
       "tier": "tier2",
       "status": "published",
@@ -133,24 +133,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-discord-0.8.1-linux-amd64.fdbpkg",
-            "sha256": "6dbd36a11a909ee82aca177ceb5d3b9e761acc570272c3fd68b9b2147ec3b061",
-            "sizeBytes": 3162370
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-discord-0.9.0-linux-amd64.fdbpkg",
+            "sha256": "21cd49b4eccab10c3543a2351e3ef7053409d04b3810d6fc63742b2d2e2179d4",
+            "sizeBytes": 3162146
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-discord-0.8.1-linux-arm64.fdbpkg",
-            "sha256": "ce3fc8584fa5d461c7a187de80b2a37d79789ce11a59f323510a1707ffc74742",
-            "sizeBytes": 2852601
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-discord-0.9.0-linux-arm64.fdbpkg",
+            "sha256": "6f6a3eef0f16596008d908ed449f57a121d677bd807ec7ffee1c9ca5b8031cb3",
+            "sizeBytes": 2852244
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-discord-0.8.1-darwin-arm64.fdbpkg",
-            "sha256": "fa8ec3b2bfb12598e85f87dddbe4519efa32d3161a814c1f1f53b2a3b563a537",
-            "sizeBytes": 2951124
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-discord-0.9.0-darwin-arm64.fdbpkg",
+            "sha256": "20172889f22bb5add11bcb1d551d494fb8fa19eb4280b8332fc310fa1b613e0f",
+            "sizeBytes": 2951079
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/channel-plugin:0.8.1",
-          "digest": "sha256:b7664e224f974e96882fb12040199d6db1c60fe7133544fce7774d04e7c2b730"
+          "image": "ghcr.io/fdbase/channel-plugin:0.9.0",
+          "digest": "sha256:613f865ceb56810d5cb6e8c5be8bdfc3c378e62ffb5f6e6ec75358a93d71fe84"
         }
       }
     },
@@ -159,7 +159,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.channel-slack",
       "slug": "channel-slack",
-      "version": "0.8.1",
+      "version": "0.9.0",
       "minHostVersion": "0.8.0",
       "tier": "tier2",
       "status": "published",
@@ -183,29 +183,31 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "egressDomains": [
         "slack.com",
         "hooks.slack.com",
-        "files.slack.com"
+        "files.slack.com",
+        "wss-primary.slack.com",
+        "wss-backup.slack.com"
       ],
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-slack-0.8.1-linux-amd64.fdbpkg",
-            "sha256": "7afc03ff21bf2fb718e1bb0a3886cfbe9854a13b19bb409a97edc56757ce597e",
-            "sizeBytes": 3162345
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-slack-0.9.0-linux-amd64.fdbpkg",
+            "sha256": "cb4e0823ae5e2f03bb112afc71f9fd41e10335ff677067e11c1eced58af8dbc3",
+            "sizeBytes": 3162067
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-slack-0.8.1-linux-arm64.fdbpkg",
-            "sha256": "1fb4cc5d426572a009b276a5b822d0b5296f5f2efec2dd459593e2d86d4f6f0b",
-            "sizeBytes": 2852477
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-slack-0.9.0-linux-arm64.fdbpkg",
+            "sha256": "ff574c31f4e5d53e4b88261178fe51716d610d8922bbada3432323ab0debf87f",
+            "sizeBytes": 2852183
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-slack-0.8.1-darwin-arm64.fdbpkg",
-            "sha256": "b56cb88320fd91cc65f38421c0b95785821c1ea6049d71cb3a1a2c95cdb9f8a1",
-            "sizeBytes": 2951102
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-slack-0.9.0-darwin-arm64.fdbpkg",
+            "sha256": "3cae113aeedd00fa820f6e59ae4f7daf8c74bf4e8713cc86b46f5ddc428711f2",
+            "sizeBytes": 2951039
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/channel-plugin:0.8.1",
-          "digest": "sha256:b7664e224f974e96882fb12040199d6db1c60fe7133544fce7774d04e7c2b730"
+          "image": "ghcr.io/fdbase/channel-plugin:0.9.0",
+          "digest": "sha256:613f865ceb56810d5cb6e8c5be8bdfc3c378e62ffb5f6e6ec75358a93d71fe84"
         }
       }
     },
@@ -214,7 +216,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.channel-teams",
       "slug": "channel-teams",
-      "version": "0.8.1",
+      "version": "0.9.0",
       "minHostVersion": "0.8.0",
       "tier": "tier2",
       "status": "published",
@@ -243,24 +245,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-teams-0.8.1-linux-amd64.fdbpkg",
-            "sha256": "08ea0178ec4e69f890bfa02bb211dbdbbe636e7a4ff62eddd3e4b90bce10fbd9",
-            "sizeBytes": 3162526
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-teams-0.9.0-linux-amd64.fdbpkg",
+            "sha256": "d3138e5b7cdd5c634290f7ed90cbc6689c8c615a5f759c6ed66598e8233fb9b6",
+            "sizeBytes": 3162400
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-teams-0.8.1-linux-arm64.fdbpkg",
-            "sha256": "fdf18eaa904d8b34a18d104641dee96a933a8d8c581f6b71b3219c4fc6fd2024",
-            "sizeBytes": 2852951
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-teams-0.9.0-linux-arm64.fdbpkg",
+            "sha256": "007d7f3e7f733f6391b14322a3c7fb1b343e47bef658cccb1bc8f829bc1330cc",
+            "sizeBytes": 2852703
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-teams-0.8.1-darwin-arm64.fdbpkg",
-            "sha256": "087f23718304e8a768b52527887ed7885f41e11381455a963860af3251322b38",
-            "sizeBytes": 2951269
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-teams-0.9.0-darwin-arm64.fdbpkg",
+            "sha256": "f3a38131edca3bb6848448d13f7e565428edc72d764654d30d4766e1727ffbd4",
+            "sizeBytes": 2951253
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/channel-plugin:0.8.1",
-          "digest": "sha256:b7664e224f974e96882fb12040199d6db1c60fe7133544fce7774d04e7c2b730"
+          "image": "ghcr.io/fdbase/channel-plugin:0.9.0",
+          "digest": "sha256:613f865ceb56810d5cb6e8c5be8bdfc3c378e62ffb5f6e6ec75358a93d71fe84"
         }
       }
     },
@@ -269,7 +271,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.channel-telegram",
       "slug": "channel-telegram",
-      "version": "0.8.1",
+      "version": "0.9.0",
       "minHostVersion": "0.8.0",
       "tier": "tier2",
       "status": "published",
@@ -296,24 +298,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-telegram-0.8.1-linux-amd64.fdbpkg",
-            "sha256": "971fbafebc7e02aed19a1de656174ba264c1bf9b206693dda5ddfb6f55fdeeb6",
-            "sizeBytes": 3162187
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-telegram-0.9.0-linux-amd64.fdbpkg",
+            "sha256": "9fba5521cde902ce6c269a9594c831b3d3968d9edd88754395e2607743989e64",
+            "sizeBytes": 3161948
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-telegram-0.8.1-linux-arm64.fdbpkg",
-            "sha256": "94ff41339636d8b7dfa66ec3348a052b12c5f9d67cf2dd985421cd50f6b4c1d3",
-            "sizeBytes": 2852275
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-telegram-0.9.0-linux-arm64.fdbpkg",
+            "sha256": "757208ca6abc874ddca01976039b6d5a4118d984e054260b358db004270c3a2c",
+            "sizeBytes": 2852069
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-telegram-0.8.1-darwin-arm64.fdbpkg",
-            "sha256": "0be5fd7cf90959647651a33c7dcfe4da6078c80dd0e4db613842fcca3b7726eb",
-            "sizeBytes": 2950936
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-telegram-0.9.0-darwin-arm64.fdbpkg",
+            "sha256": "2290a4d5446a0c2d85b7f36b4611c051a50d80a9896ec79dd60330b7e1a43df6",
+            "sizeBytes": 2950962
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/channel-plugin:0.8.1",
-          "digest": "sha256:b7664e224f974e96882fb12040199d6db1c60fe7133544fce7774d04e7c2b730"
+          "image": "ghcr.io/fdbase/channel-plugin:0.9.0",
+          "digest": "sha256:613f865ceb56810d5cb6e8c5be8bdfc3c378e62ffb5f6e6ec75358a93d71fe84"
         }
       }
     },
@@ -322,7 +324,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.channel-wechat-clawbot",
       "slug": "channel-wechat-clawbot",
-      "version": "0.8.1",
+      "version": "0.9.0",
       "minHostVersion": "0.8.0",
       "tier": "tier2",
       "status": "published",
@@ -350,24 +352,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-wechat-clawbot-0.8.1-linux-amd64.fdbpkg",
-            "sha256": "52bee5527fe29f77968a5a560071573835a1f84a2d409499152bda94cfccdc2f",
-            "sizeBytes": 3162411
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-wechat-clawbot-0.9.0-linux-amd64.fdbpkg",
+            "sha256": "d35b569b20847c2fe3b4e178344be825894824051269605ce29c9e99766a94e6",
+            "sizeBytes": 3162227
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-wechat-clawbot-0.8.1-linux-arm64.fdbpkg",
-            "sha256": "7be069ee6e1433b212b9161a92604c81b6b14a186aa32bd33e57d7509ad422be",
-            "sizeBytes": 2852681
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-wechat-clawbot-0.9.0-linux-arm64.fdbpkg",
+            "sha256": "53141a7372cd45c9fb647d5179df4b54625b26dad76bbdf6d24fe99bc776f940",
+            "sizeBytes": 2852330
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-wechat-clawbot-0.8.1-darwin-arm64.fdbpkg",
-            "sha256": "965569e04c0e4c52f003422210d23eb489a3ab903ac30a6d19774ec4e1249015",
-            "sizeBytes": 2951168
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-wechat-clawbot-0.9.0-darwin-arm64.fdbpkg",
+            "sha256": "e1594b683d182f493480a3c3b71d69483e8b8daac205b5986b7b61e58008e39d",
+            "sizeBytes": 2951136
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/channel-plugin:0.8.1",
-          "digest": "sha256:b7664e224f974e96882fb12040199d6db1c60fe7133544fce7774d04e7c2b730"
+          "image": "ghcr.io/fdbase/channel-plugin:0.9.0",
+          "digest": "sha256:613f865ceb56810d5cb6e8c5be8bdfc3c378e62ffb5f6e6ec75358a93d71fe84"
         }
       }
     },
@@ -376,7 +378,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.channel-whatsapp-cloud",
       "slug": "channel-whatsapp-cloud",
-      "version": "0.8.1",
+      "version": "0.9.0",
       "minHostVersion": "0.8.0",
       "tier": "tier2",
       "status": "published",
@@ -403,24 +405,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-whatsapp-cloud-0.8.1-linux-amd64.fdbpkg",
-            "sha256": "e17390738ebe9255699c98667b887ac51400ae318a57052a0cbb615dd810a4a6",
-            "sizeBytes": 3162392
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-whatsapp-cloud-0.9.0-linux-amd64.fdbpkg",
+            "sha256": "fe9562efa6f8c51395be648078c3fefef638cbdaa0a60678e9f5aaa2e73371f6",
+            "sizeBytes": 3162145
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-whatsapp-cloud-0.8.1-linux-arm64.fdbpkg",
-            "sha256": "c9c59a52942c30971ca84d0be6547109af859af8c3eb14f39490641594f34a9d",
-            "sizeBytes": 2852541
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-whatsapp-cloud-0.9.0-linux-arm64.fdbpkg",
+            "sha256": "7739781b48724c3cd9aed13ab0365fb586dfe852925371762725c5bd9471e9be",
+            "sizeBytes": 2852224
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/channel-whatsapp-cloud-0.8.1-darwin-arm64.fdbpkg",
-            "sha256": "4e53d34cc2be546beb61362493bcd6fa60416e231cec41508e4ceeff1e5e4bf0",
-            "sizeBytes": 2951158
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/channel-whatsapp-cloud-0.9.0-darwin-arm64.fdbpkg",
+            "sha256": "f63c50cb2dcee25b56b5631b47127bde083b17a055d75c39a36821cc188c9f7d",
+            "sizeBytes": 2951099
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/channel-plugin:0.8.1",
-          "digest": "sha256:b7664e224f974e96882fb12040199d6db1c60fe7133544fce7774d04e7c2b730"
+          "image": "ghcr.io/fdbase/channel-plugin:0.9.0",
+          "digest": "sha256:613f865ceb56810d5cb6e8c5be8bdfc3c378e62ffb5f6e6ec75358a93d71fe84"
         }
       }
     },
@@ -429,7 +431,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-conn-confluence",
       "slug": "ext-conn-confluence",
-      "version": "0.8.1",
+      "version": "0.9.0",
       "minHostVersion": "0.8.0",
       "tier": "tier2",
       "status": "published",
@@ -457,24 +459,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/ext-conn-confluence-0.8.1-linux-amd64.fdbpkg",
-            "sha256": "38345aea2f760e79db1b20c1dbeede6786c3e87ce2ace64b2c5a5df79b2c8bd8",
-            "sizeBytes": 2970360
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-confluence-0.9.0-linux-amd64.fdbpkg",
+            "sha256": "c816796c3368befab2c38a83e326d1802bd902352183c892d403b3b2f7699deb",
+            "sizeBytes": 2970566
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/ext-conn-confluence-0.8.1-linux-arm64.fdbpkg",
-            "sha256": "47b48e18355e38855c29fa5dcca23323d24dfa38f6d105c977d132eabad05885",
-            "sizeBytes": 2679396
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-confluence-0.9.0-linux-arm64.fdbpkg",
+            "sha256": "c9ba6b078d6b6f46aa4d83c651a9484a6bff92edf975a6622701585b79a540ea",
+            "sizeBytes": 2679609
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/ext-conn-confluence-0.8.1-darwin-arm64.fdbpkg",
-            "sha256": "4fa71f5390d99c326943f7f9de94a626e933cc884204bfbc4bf7f0dcdc61e391",
-            "sizeBytes": 2768329
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-confluence-0.9.0-darwin-arm64.fdbpkg",
+            "sha256": "bbffd9737a774a56ba0f374d98c5556cc8afc26785eb3ed9e2c9451dae65936e",
+            "sizeBytes": 2768599
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-conn-confluence:0.8.1",
-          "digest": "sha256:8cb05e5805167211491f20f6a45ef24e1a25d24adfd3fa450160678337431319"
+          "image": "ghcr.io/fdbase/ext-conn-confluence:0.9.0",
+          "digest": "sha256:55737eff7cfb3dbd3a3e494486dc5c33773587fe2e530daad9b9f08d04f891db"
         }
       }
     },
@@ -483,7 +485,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-conn-feishu-docs",
       "slug": "ext-conn-feishu-docs",
-      "version": "0.8.1",
+      "version": "0.9.0",
       "minHostVersion": "0.8.0",
       "tier": "tier2",
       "status": "published",
@@ -511,24 +513,78 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/ext-conn-feishu-docs-0.8.1-linux-amd64.fdbpkg",
-            "sha256": "5755f3dec0e6be5bed69b04931f2ba145d9eca3d041c3888b08e49481cd6d084",
-            "sizeBytes": 2948258
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-feishu-docs-0.9.0-linux-amd64.fdbpkg",
+            "sha256": "223d29d233e4851a491ca16229d7f98ceb67a22a4a7706ae2c2db23bebaefd9d",
+            "sizeBytes": 2954974
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/ext-conn-feishu-docs-0.8.1-linux-arm64.fdbpkg",
-            "sha256": "c1568c6ddae02b267fe6dd79aaa893c653d72ec768c4bb45b310eea4020fcc1e",
-            "sizeBytes": 2657334
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-feishu-docs-0.9.0-linux-arm64.fdbpkg",
+            "sha256": "06dd24bffe186f3107017635944684dc5b2f4afe8d9b8041252bf81f888412be",
+            "sizeBytes": 2662621
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/ext-conn-feishu-docs-0.8.1-darwin-arm64.fdbpkg",
-            "sha256": "ab4c98e0aea60630500df0ab09f36ba4b830399fe5981959d2a063586e02c954",
-            "sizeBytes": 2743462
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-feishu-docs-0.9.0-darwin-arm64.fdbpkg",
+            "sha256": "710a2c45d671e8dae9fc580a6f2fcc84bf6584559d228192c29bccb84944cf52",
+            "sizeBytes": 2748028
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-conn-feishu-docs:0.8.1",
-          "digest": "sha256:17b31528623350d70c4f0edaf07cb7c1376a68d590304907adab01d9317b0d19"
+          "image": "ghcr.io/fdbase/ext-conn-feishu-docs:0.9.0",
+          "digest": "sha256:87dc065541993f1ea6972b5fdbd3c398cd905532a5199b24eca93bf61105f385"
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "plugin",
+      "id": "fdbase.ext-conn-m365",
+      "slug": "ext-conn-m365",
+      "version": "0.9.0",
+      "minHostVersion": "0.9.0",
+      "tier": "tier2",
+      "status": "published",
+      "certification": "gold",
+      "category": "connector",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/plugins",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "Microsoft 365 (OneDrive & SharePoint)",
+        "zh-CN": "Microsoft 365 企业云盘"
+      },
+      "description": {
+        "en": "Incrementally sync OneDrive and SharePoint document libraries into FDBase with Microsoft Graph delta cursors, streaming attachments, and mirrored ACL permissions.",
+        "zh-CN": "通过 Microsoft Graph 增量游标同步 OneDrive 与 SharePoint 企业文档库，零 Base64 流式拉取附件并镜像继承原权限。"
+      },
+      "egressDomains": [
+        "graph.microsoft.com",
+        "login.microsoftonline.com"
+      ],
+      "artifacts": {
+        "fdbpkg": {
+          "linux-amd64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-m365-0.9.0-linux-amd64.fdbpkg",
+            "sha256": "d4c4253e836a1ac3a77cbcb8a43b9602a05cb0e7c0c78faf87a4c262fba954b7",
+            "sizeBytes": 2964681
+          },
+          "linux-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-m365-0.9.0-linux-arm64.fdbpkg",
+            "sha256": "77a1310a99a639f04c18879e79fa2d8028399b6430b5908878af3f4e715e91f0",
+            "sizeBytes": 2671233
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-m365-0.9.0-darwin-arm64.fdbpkg",
+            "sha256": "91e57caca1218fe3796682cceeff4803e69d2003ba06c1b9a06498ae9d0604cd",
+            "sizeBytes": 2760477
+          }
+        },
+        "oci": {
+          "image": "ghcr.io/fdbase/ext-conn-m365:0.9.0",
+          "digest": "sha256:42964ab425bca21a0199048837d8cb3821a06ab572981f3b6f10a8010d277183"
         }
       }
     },
@@ -537,7 +593,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-conn-notion",
       "slug": "ext-conn-notion",
-      "version": "0.8.1",
+      "version": "0.9.0",
       "minHostVersion": "0.8.0",
       "tier": "tier2",
       "status": "published",
@@ -565,24 +621,283 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/ext-conn-notion-0.8.1-linux-amd64.fdbpkg",
-            "sha256": "7ffc05845ee9ad686e603835ca6a186a82de944ac0c53a270b6a96d2f9935e94",
-            "sizeBytes": 2950603
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-notion-0.9.0-linux-amd64.fdbpkg",
+            "sha256": "0970bab080a2bce7b2387601fddc166aef1d50e02ba2a550d6be42eebaab8eaa",
+            "sizeBytes": 2954614
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/ext-conn-notion-0.8.1-linux-arm64.fdbpkg",
-            "sha256": "cd34a17a0a3492d3ad61bbc4b7c4a736719d200992038bc8bdf04f5bb067521e",
-            "sizeBytes": 2658640
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-notion-0.9.0-linux-arm64.fdbpkg",
+            "sha256": "d28b751936fc3430eb9b9073cb42e837b7ad97147335dda8a9b0f90109b798c5",
+            "sizeBytes": 2660853
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.8.1/ext-conn-notion-0.8.1-darwin-arm64.fdbpkg",
-            "sha256": "99ac14448352270cdc0895b91aff1230139b3bf3d7df94ac741497e020591cde",
-            "sizeBytes": 2745874
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-conn-notion-0.9.0-darwin-arm64.fdbpkg",
+            "sha256": "3ba062049053d73ab3f630857e9366cfd2fb3f224aa5e3e718008bab218d728f",
+            "sizeBytes": 2748056
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-conn-notion:0.8.1",
-          "digest": "sha256:e727bb0f0b945a2e4ec473f90cd359d717f2360bab9b95b6b6b354c45d5fb959"
+          "image": "ghcr.io/fdbase/ext-conn-notion:0.9.0",
+          "digest": "sha256:3d873c5fc9564724ee32f4ad18d5f61a8cb446838c0c37cf5b7bfd6f31e15128"
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "plugin",
+      "id": "fdbase.ext-office-preview",
+      "slug": "ext-office-preview",
+      "version": "0.9.0",
+      "minHostVersion": "0.9.0",
+      "tier": "tier2",
+      "status": "published",
+      "certification": "gold",
+      "category": "office",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/plugins",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "Office Preview",
+        "zh-CN": "Office 文档预览"
+      },
+      "description": {
+        "en": "Lightweight read-only Office document preview via streaming PDF conversion with Gotenberg v9 or local LibreOffice.",
+        "zh-CN": "轻量级只读 Office 文档流式 PDF 预览插件，自适应支持 Gotenberg v9 容器与零 Docker 本机 LibreOffice 双后端。"
+      },
+      "egressDomains": [],
+      "artifacts": {
+        "fdbpkg": {
+          "linux-amd64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-preview-0.9.0-linux-amd64.fdbpkg",
+            "sha256": "3aa9a3c4ffc27e3b973b6b2bfc206a6d1cb4112d64c7affafa02cd8d991ef08b",
+            "sizeBytes": 3209513
+          },
+          "linux-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-preview-0.9.0-linux-arm64.fdbpkg",
+            "sha256": "e7c218bae661dfdfbfe0855b4d1483baa7fca49bef685802cc2d9ffa68c5e6c2",
+            "sizeBytes": 2896034
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-preview-0.9.0-darwin-arm64.fdbpkg",
+            "sha256": "ade305112a7146d6713b60bee49d77badfefb858adee1e22ca1bd7c5d3b0514f",
+            "sizeBytes": 2988400
+          }
+        },
+        "oci": {
+          "image": "ghcr.io/fdbase/ext-office-preview:0.9.0",
+          "digest": "sha256:2ab8574e1f04cb2fddc163350ceeffdc4c2f02eb2c1d311d2c0f4ae9be7aa707"
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "plugin",
+      "id": "fdbase.ext-office-tools",
+      "slug": "ext-office-tools",
+      "version": "0.9.0",
+      "minHostVersion": "0.9.0",
+      "tier": "tier2",
+      "status": "published",
+      "certification": "gold",
+      "category": "office",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/plugins",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "Office Tools",
+        "zh-CN": "Office 文档工具集"
+      },
+      "description": {
+        "en": "Offline OOXML template inspection, Word template filling, Excel report rendering, and PowerPoint deck generation for AI Agents.",
+        "zh-CN": "纯离线 OOXML 模板变量提取、Word 模板套打、Excel 报表渲染与 PowerPoint 演示文稿生成工具集。"
+      },
+      "egressDomains": [],
+      "artifacts": {
+        "fdbpkg": {
+          "linux-amd64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-tools-0.9.0-linux-amd64.fdbpkg",
+            "sha256": "7c86df1d67ea9b28db2b93cb21e4aef5f8897a57434015e52252132853749509",
+            "sizeBytes": 3084312
+          },
+          "linux-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-tools-0.9.0-linux-arm64.fdbpkg",
+            "sha256": "f5a03cbb6a1aef0f5e916ff728a2dbb32ef0c1f94fc7e56fee96b1afa7631fb9",
+            "sizeBytes": 2778156
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-tools-0.9.0-darwin-arm64.fdbpkg",
+            "sha256": "5bfc1f1c4afacde78ac9e4712cb7162e84ff3511324b111a8e9d6a242fd66a5a",
+            "sizeBytes": 2875149
+          }
+        },
+        "oci": {
+          "image": "ghcr.io/fdbase/ext-office-tools:0.9.0",
+          "digest": "sha256:5572dac507f2f392544c8df6ae757ef8748fd090349eae27e0155ddcdb6c809c"
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "plugin",
+      "id": "fdbase.ext-office-wopi",
+      "slug": "ext-office-wopi",
+      "version": "0.9.0",
+      "minHostVersion": "0.9.0",
+      "tier": "tier2",
+      "status": "published",
+      "certification": "gold",
+      "category": "office",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/plugins",
+      "platforms": [
+        "web",
+        "desktop"
+      ],
+      "name": {
+        "en": "Office WOPI Collaborative Editor",
+        "zh-CN": "Office 在线预览与协同编辑 (WOPI)"
+      },
+      "description": {
+        "en": "High-fidelity Office preview and real-time collaborative editing via WOPI (Collabora Online / ONLYOFFICE >= 10.0).",
+        "zh-CN": "基于标准 WOPI 协议的 Office 高保真预览与多人协同编辑插件，支持 Collabora Online 与 ONLYOFFICE >= 10.0。"
+      },
+      "egressDomains": [],
+      "artifacts": {
+        "fdbpkg": {
+          "linux-amd64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-wopi-0.9.0-linux-amd64.fdbpkg",
+            "sha256": "c20f779b3c22ac71ceac634c1313a64981947d112aa06c8dfcd8559ee3312789",
+            "sizeBytes": 3168348
+          },
+          "linux-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-wopi-0.9.0-linux-arm64.fdbpkg",
+            "sha256": "999032fb7f23bd309fa1306266ee4655cd6f8ef1efa4ec28980deb5c0d5c1489",
+            "sizeBytes": 2859203
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-wopi-0.9.0-darwin-arm64.fdbpkg",
+            "sha256": "67646ae6ea87d2edf5b88c44fc47210685299982ff2bffde7c25c3f8f9ff7081",
+            "sizeBytes": 2956035
+          }
+        },
+        "oci": {
+          "image": "ghcr.io/fdbase/ext-office-wopi:0.9.0",
+          "digest": "sha256:3608b810a7b4391b1edd3a54253bc598e4c36acfcd7f65f473c9bb0b63213b88"
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "plugin",
+      "id": "fdbase.ext-office-wps",
+      "slug": "ext-office-wps",
+      "version": "0.9.0",
+      "minHostVersion": "0.9.0",
+      "tier": "tier2",
+      "status": "published",
+      "certification": "gold",
+      "category": "office",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/plugins",
+      "platforms": [
+        "web",
+        "desktop"
+      ],
+      "name": {
+        "en": "WPS WebOffice",
+        "zh-CN": "WPS 文档中台"
+      },
+      "description": {
+        "en": "Thin callback adapter connecting FDBase spaces to a customer-hosted WPS WebOffice server for online preview and collaborative editing of Office, PDF, and OFD files.",
+        "zh-CN": "连接企业自备 WPS 文档中台的薄回调适配器，支持 Office、PDF 与 OFD 文档的在线预览与协同编辑。"
+      },
+      "egressDomains": [
+        "wwo.wps.cn",
+        "solution.wps.cn"
+      ],
+      "artifacts": {
+        "fdbpkg": {
+          "linux-amd64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-wps-0.9.0-linux-amd64.fdbpkg",
+            "sha256": "81503a9d3a1a76268657d9bf6deb2a5da36005f9299ce1d49e9c4c7d6d6e1f8c",
+            "sizeBytes": 3136376
+          },
+          "linux-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-wps-0.9.0-linux-arm64.fdbpkg",
+            "sha256": "9dba43357c7eb46438d3b7cf7f8be256a03cd81a03bccfaa7145b865e77ea649",
+            "sizeBytes": 2828462
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-wps-0.9.0-darwin-arm64.fdbpkg",
+            "sha256": "87bb8862a8409d6f4100d412b617d960e07f8e3bf828a560d033bb4fb92c7987",
+            "sizeBytes": 2924802
+          }
+        },
+        "oci": {
+          "image": "ghcr.io/fdbase/ext-office-wps:0.9.0",
+          "digest": "sha256:ab2f8df323e699eb2b36b38ef4c35e5966c58d3902b603af3234e6bb87d524d8"
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "plugin",
+      "id": "fdbase.ext-office-yozo",
+      "slug": "ext-office-yozo",
+      "version": "0.9.0",
+      "minHostVersion": "0.9.0",
+      "tier": "tier2",
+      "status": "published",
+      "certification": "gold",
+      "category": "office",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/plugins",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "Yozo DCS Office Preview",
+        "zh-CN": "永中 DCS 文档预览"
+      },
+      "description": {
+        "en": "Thin preview adapter connecting FDBase spaces to a customer-hosted Yozo DCS server for high-fidelity HTML/PDF viewing of Office, OFD, UOF, and PDF documents.",
+        "zh-CN": "连接企业自备永中 DCS 文档转换服务的薄适配器，支持 Office、OFD、UOF 与 PDF 高清在线预览与水印。"
+      },
+      "egressDomains": [
+        "dcs.yozosoft.com",
+        "fcscloud.yozosoft.com"
+      ],
+      "artifacts": {
+        "fdbpkg": {
+          "linux-amd64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-yozo-0.9.0-linux-amd64.fdbpkg",
+            "sha256": "2d6777057c6ca85d4fc2e3b54b9725dbba8ebec442efa3358d2492e93ba59bb7",
+            "sizeBytes": 2944986
+          },
+          "linux-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-yozo-0.9.0-linux-arm64.fdbpkg",
+            "sha256": "c16b9e5e06cd53b7070d4582fdc83984c052b02c0bbd9f2c23fe1401f3861f27",
+            "sizeBytes": 2654018
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.9.0/ext-office-yozo-0.9.0-darwin-arm64.fdbpkg",
+            "sha256": "96a0f8fbb13be5826a09bbfcd8c90427c3ba295722a667c10123af83e5ae51c0",
+            "sizeBytes": 2740515
+          }
+        },
+        "oci": {
+          "image": "ghcr.io/fdbase/ext-office-yozo:0.9.0",
+          "digest": "sha256:60e21fb7cbc9a81a5d9b434251c3862d15eeb63e0880f25161d8c4eba97275ad"
         }
       }
     },

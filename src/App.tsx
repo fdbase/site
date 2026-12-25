@@ -2,12 +2,6 @@ import { ArrowRight, ArrowUpRight, Maximize2, Moon, Sun } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { lazy, type MouseEvent, Suspense, useCallback, useEffect, useMemo, useState } from "react";
 import { FdbaseMark } from "./components/FdbaseMark";
-import { FeaturedExtensions } from "./components/FeaturedExtensions";
-import {
-  ApprovalGuardVisual,
-  BrandOwnVisual,
-  DataUnifyVisual,
-} from "./components/FeatureVisuals";
 import { HeroStage } from "./components/HeroStage";
 import { COPY, GALLERY_ORDER, LINKS, type Locale } from "./content";
 import { getExtensionTitle } from "./data/extensionCopy";
@@ -28,17 +22,50 @@ import {
 const Lightbox = lazy(() =>
   import("./components/Lightbox").then((m) => ({ default: m.Lightbox })),
 );
+const FeaturedExtensions = lazy(() =>
+  import("./components/FeaturedExtensions").then((m) => ({ default: m.FeaturedExtensions })),
+);
+const DataUnifyVisual = lazy(() =>
+  import("./components/FeatureVisuals").then((m) => ({ default: m.DataUnifyVisual })),
+);
+const ApprovalGuardVisual = lazy(() =>
+  import("./components/FeatureVisuals").then((m) => ({ default: m.ApprovalGuardVisual })),
+);
+const BrandOwnVisual = lazy(() =>
+  import("./components/FeatureVisuals").then((m) => ({ default: m.BrandOwnVisual })),
+);
 const ExtensionsPage = lazy(() =>
   import("./pages/ExtensionsPage").then((m) => ({ default: m.ExtensionsPage })),
 );
 const ExtensionDetailPage = lazy(() =>
   import("./pages/ExtensionDetailPage").then((m) => ({ default: m.ExtensionDetailPage })),
 );
+const SolutionsPage = lazy(() =>
+  import("./pages/SolutionsPage").then((m) => ({ default: m.SolutionsPage })),
+);
+const PlaygroundPage = lazy(() =>
+  import("./pages/PlaygroundPage").then((m) => ({ default: m.PlaygroundPage })),
+);
+const ComparePage = lazy(() =>
+  import("./pages/ComparePage").then((m) => ({ default: m.ComparePage })),
+);
 const DownloadPage = lazy(() =>
   import("./pages/DownloadPage").then((m) => ({ default: m.DownloadPage })),
 );
 const ArchitecturePage = lazy(() =>
   import("./pages/ArchitecturePage").then((m) => ({ default: m.ArchitecturePage })),
+);
+const SecurityPage = lazy(() =>
+  import("./pages/SecurityPage").then((m) => ({ default: m.SecurityPage })),
+);
+const ChangelogPage = lazy(() =>
+  import("./pages/ChangelogPage").then((m) => ({ default: m.ChangelogPage })),
+);
+const FdePage = lazy(() =>
+  import("./pages/FdePage").then((m) => ({ default: m.FdePage })),
+);
+const DocsPage = lazy(() =>
+  import("./pages/DocsPage").then((m) => ({ default: m.DocsPage })),
 );
 
 function getInitialLocale(): Locale {
@@ -117,6 +144,7 @@ interface InternalNavItem {
   href: string;
   label: string;
   active: boolean;
+  badge?: number;
 }
 
 interface ExternalNavItem {
@@ -125,7 +153,7 @@ interface ExternalNavItem {
   label: string;
 }
 
-type PrimaryNavItem = InternalNavItem | ExternalNavItem;
+type DrawerNavItem = InternalNavItem | ExternalNavItem;
 
 export function App() {
   const { route, navigate } = useSiteRouter();
@@ -144,6 +172,7 @@ export function App() {
   }>({ open: false, index: 0, useDark: false });
 
   const t = COPY[locale];
+  const entryCount = registryEntries.length;
 
   const galleryItems = useMemo(
     () => GALLERY_ORDER.map((id) => t.screenshots[id]).filter(Boolean),
@@ -187,10 +216,40 @@ export function App() {
     } else if (route.name === "extension-detail") {
       const entry = registryEntries.find((item) => item.slug === route.slug);
       nextTitle = entry ? `${getExtensionTitle(entry, locale)} — FDBase` : t.routeTitles.extensions;
+    } else if (route.name === "solutions") {
+      if (
+        route.slug === "trade" ||
+        route.slug === "sales-crm" ||
+        route.slug === "enterprise-kb"
+      ) {
+        nextTitle = t.routeTitles.solutionSlugs[route.slug];
+      } else {
+        nextTitle = t.routeTitles.solutions;
+      }
+    } else if (route.name === "playground") {
+      nextTitle = t.routeTitles.playground;
+    } else if (route.name === "compare") {
+      if (
+        route.slug === "foundry" ||
+        route.slug === "workflow" ||
+        route.slug === "im"
+      ) {
+        nextTitle = t.routeTitles.compareSlugs[route.slug];
+      } else {
+        nextTitle = t.routeTitles.compare;
+      }
     } else if (route.name === "download") {
       nextTitle = t.routeTitles.download;
     } else if (route.name === "architecture") {
       nextTitle = t.routeTitles.architecture;
+    } else if (route.name === "security") {
+      nextTitle = t.routeTitles.security;
+    } else if (route.name === "changelog") {
+      nextTitle = t.routeTitles.changelog;
+    } else if (route.name === "fde") {
+      nextTitle = t.routeTitles.fde;
+    } else if (route.name === "docs") {
+      nextTitle = t.routeTitles.docs;
     }
 
     document.title = nextTitle;
@@ -253,13 +312,32 @@ export function App() {
     setLightboxState((prev) => ({ ...prev, useDark }));
   }, []);
 
-  const navItems: PrimaryNavItem[] = useMemo(
+  const primaryNavItems: InternalNavItem[] = useMemo(
     () => [
       {
         kind: "internal",
         href: "/extensions",
         label: t.nav.extensions,
         active: route.name === "extensions" || route.name === "extension-detail",
+        badge: entryCount,
+      },
+      {
+        kind: "internal",
+        href: "/solutions",
+        label: t.nav.solutions,
+        active: route.name === "solutions",
+      },
+      {
+        kind: "internal",
+        href: "/playground",
+        label: t.nav.playground,
+        active: route.name === "playground",
+      },
+      {
+        kind: "internal",
+        href: "/compare",
+        label: t.nav.compare,
+        active: route.name === "compare",
       },
       {
         kind: "internal",
@@ -269,14 +347,49 @@ export function App() {
       },
       {
         kind: "internal",
+        href: "/docs",
+        label: t.nav.docs,
+        active: route.name === "docs",
+      },
+    ],
+    [entryCount, route.name, t.nav],
+  );
+
+  const mobileDeepDiveItems: DrawerNavItem[] = useMemo(
+    () => [
+      {
+        kind: "internal",
         href: "/architecture",
         label: t.nav.architecture,
         active: route.name === "architecture",
       },
       {
+        kind: "internal",
+        href: "/security",
+        label: t.nav.security,
+        active: route.name === "security",
+      },
+      {
+        kind: "internal",
+        href: "/changelog",
+        label: t.nav.changelog,
+        active: route.name === "changelog",
+      },
+      {
+        kind: "internal",
+        href: "/fde",
+        label: t.nav.fde,
+        active: route.name === "fde",
+      },
+      {
         kind: "external",
         href: LINKS.courses,
         label: t.nav.courses,
+      },
+      {
+        kind: "external",
+        href: LINKS.githubOrg,
+        label: "GitHub",
       },
     ],
     [route.name, t.nav],
@@ -300,7 +413,7 @@ export function App() {
               <a
                 href="/"
                 onClick={handleInternalLink("/")}
-                className="tone-focus tone-touch-target inline-flex items-center gap-2.5 rounded-[var(--tone-radius-sm)] text-[16px] font-semibold tracking-tight text-[var(--tone-ink)]"
+                className="tone-focus tone-touch-target inline-flex shrink-0 items-center gap-2.5 rounded-[var(--tone-radius-sm)] text-[16px] font-semibold tracking-tight text-[var(--tone-ink)]"
               >
                 <FdbaseMark size={24} />
                 <span>FDBase</span>
@@ -308,39 +421,31 @@ export function App() {
 
               <nav
                 aria-label="Primary"
-                className="hidden items-center gap-6 text-[14px] font-medium md:flex"
+                className="hidden items-center gap-4 text-[14px] font-medium md:flex lg:gap-6"
               >
-                {navItems.map((item) =>
-                  item.kind === "internal" ? (
-                    <a
-                      key={item.href}
-                      href={item.href}
-                      onClick={handleInternalLink(item.href)}
-                      aria-current={item.active ? "page" : undefined}
-                      className={`tone-focus tone-link-transition tone-touch-target inline-flex items-center rounded-[var(--tone-radius-sm)] py-1 ${
-                        item.active
-                          ? "font-semibold text-[var(--tone-ink)]"
-                          : "text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
-                      }`}
-                    >
-                      {item.label}
-                    </a>
-                  ) : (
-                    <a
-                      key={item.href}
-                      href={item.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="tone-focus tone-link-transition tone-touch-target inline-flex items-center gap-1 rounded-[var(--tone-radius-sm)] py-1 text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
-                    >
-                      <span>{item.label}</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-[var(--tone-ink-faint)]" strokeWidth={1.6} />
-                    </a>
-                  ),
-                )}
+                {primaryNavItems.map((item) => (
+                  <a
+                    key={item.href}
+                    href={item.href}
+                    onClick={handleInternalLink(item.href)}
+                    aria-current={item.active ? "page" : undefined}
+                    className={`tone-focus tone-link-transition tone-touch-target inline-flex items-center gap-1.5 whitespace-nowrap rounded-[var(--tone-radius-sm)] py-1 ${
+                      item.active
+                        ? "font-semibold text-[var(--tone-ink)]"
+                        : "text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
+                    }`}
+                  >
+                    <span>{item.label}</span>
+                    {typeof item.badge === "number" && (
+                      <span className="tone-tabular inline-flex h-[18px] min-w-[22px] items-center justify-center rounded-[var(--tone-radius-pill)] border border-[var(--tone-border)] bg-[var(--tone-bg-subtle)] px-1.5 text-[12px] leading-none font-medium text-[var(--tone-ink-muted)]">
+                        {item.badge}
+                      </span>
+                    )}
+                  </a>
+                ))}
               </nav>
 
-              <div className="flex items-center gap-1">
+              <div className="flex shrink-0 items-center gap-1">
                 <ToneButton
                   variant="ghost"
                   size="icon"
@@ -392,48 +497,69 @@ export function App() {
               open={mobileMenuOpen}
               unmountOnExit
               className="md:hidden"
-              innerClassName="border-t border-[var(--tone-border-subtle)] bg-[var(--tone-bg)] px-5 py-3"
+              innerClassName="border-t border-[var(--tone-border-subtle)] bg-[var(--tone-bg)] px-5 py-4"
             >
-              <nav aria-label="Mobile" className="flex flex-col gap-1">
-                {navItems.map((item) =>
-                  item.kind === "internal" ? (
+              <nav aria-label="Mobile" className="flex flex-col gap-4">
+                <div className="flex flex-col gap-1">
+                  <p className="px-3 pb-1 text-[12px] font-medium text-[var(--tone-ink-faint)]">
+                    {t.nav.mobileCoreGroup}
+                  </p>
+                  {primaryNavItems.map((item) => (
                     <a
                       key={item.href}
                       href={item.href}
                       onClick={handleInternalLink(item.href)}
                       aria-current={item.active ? "page" : undefined}
-                      className={`tone-focus tone-pressable tone-touch-target flex min-h-11 items-center rounded-[var(--tone-radius-md)] px-3 py-2 text-[15px] font-medium ${
+                      className={`tone-focus tone-pressable tone-touch-target flex min-h-11 items-center justify-between rounded-[var(--tone-radius-md)] px-3 py-2 text-[15px] font-medium ${
                         item.active
                           ? "bg-[var(--tone-bg-subtle)] text-[var(--tone-ink)]"
                           : "text-[var(--tone-ink-secondary)] hover:bg-[var(--tone-bg-hover)] hover:text-[var(--tone-ink)]"
                       }`}
                     >
-                      {item.label}
-                    </a>
-                  ) : (
-                    <a
-                      key={item.href}
-                      href={item.href}
-                      target="_blank"
-                      rel="noreferrer"
-                      onClick={() => setMobileMenuOpen(false)}
-                      className="tone-focus tone-pressable tone-touch-target flex min-h-11 items-center justify-between rounded-[var(--tone-radius-md)] px-3 py-2 text-[15px] font-medium text-[var(--tone-ink-secondary)] hover:bg-[var(--tone-bg-hover)] hover:text-[var(--tone-ink)]"
-                    >
                       <span>{item.label}</span>
-                      <ArrowUpRight className="h-4 w-4 text-[var(--tone-ink-faint)]" strokeWidth={1.6} />
+                      {typeof item.badge === "number" && (
+                        <span className="tone-tabular inline-flex h-5 min-w-6 items-center justify-center rounded-[var(--tone-radius-pill)] border border-[var(--tone-border)] bg-[var(--tone-bg-surface)] px-1.5 text-[12px] leading-none font-medium text-[var(--tone-ink-muted)]">
+                          {item.badge}
+                        </span>
+                      )}
                     </a>
-                  ),
-                )}
-                <a
-                  href={LINKS.githubOrg}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => setMobileMenuOpen(false)}
-                  className="tone-focus tone-pressable tone-touch-target flex min-h-11 items-center justify-between rounded-[var(--tone-radius-md)] px-3 py-2 text-[15px] font-medium text-[var(--tone-ink-secondary)] hover:bg-[var(--tone-bg-hover)] hover:text-[var(--tone-ink)]"
-                >
-                  <span>GitHub</span>
-                  <ArrowUpRight className="h-4 w-4 text-[var(--tone-ink-faint)]" strokeWidth={1.6} />
-                </a>
+                  ))}
+                </div>
+
+                <div className="flex flex-col gap-1 border-t border-[var(--tone-border-subtle)] pt-3">
+                  <p className="px-3 pb-1 text-[12px] font-medium text-[var(--tone-ink-faint)]">
+                    {t.nav.mobileDeepDiveGroup}
+                  </p>
+                  {mobileDeepDiveItems.map((item) =>
+                    item.kind === "internal" ? (
+                      <a
+                        key={item.href}
+                        href={item.href}
+                        onClick={handleInternalLink(item.href)}
+                        aria-current={item.active ? "page" : undefined}
+                        className={`tone-focus tone-pressable tone-touch-target flex min-h-11 items-center rounded-[var(--tone-radius-md)] px-3 py-2 text-[15px] font-medium ${
+                          item.active
+                            ? "bg-[var(--tone-bg-subtle)] text-[var(--tone-ink)]"
+                            : "text-[var(--tone-ink-secondary)] hover:bg-[var(--tone-bg-hover)] hover:text-[var(--tone-ink)]"
+                        }`}
+                      >
+                        {item.label}
+                      </a>
+                    ) : (
+                      <a
+                        key={item.href}
+                        href={item.href}
+                        target="_blank"
+                        rel="noreferrer"
+                        onClick={() => setMobileMenuOpen(false)}
+                        className="tone-focus tone-pressable tone-touch-target flex min-h-11 items-center justify-between rounded-[var(--tone-radius-md)] px-3 py-2 text-[15px] font-medium text-[var(--tone-ink-secondary)] hover:bg-[var(--tone-bg-hover)] hover:text-[var(--tone-ink)]"
+                      >
+                        <span>{item.label}</span>
+                        <ArrowUpRight className="h-4 w-4 text-[var(--tone-ink-faint)]" strokeWidth={1.6} />
+                      </a>
+                    ),
+                  )}
+                </div>
               </nav>
             </ToneCollapse>
           </header>
@@ -459,18 +585,31 @@ export function App() {
                         variant="primary"
                         size="md"
                         className="h-10"
-                        render={<a href="/download" onClick={handleInternalLink("/download")} />}
+                        render={<a href="/playground" onClick={handleInternalLink("/playground")} />}
                       >
                         <span>{t.hero.primaryCta}</span>
                         <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
                       </ToneButton>
 
                       <a
-                        href="/extensions"
-                        onClick={handleInternalLink("/extensions")}
+                        href="/download"
+                        onClick={handleInternalLink("/download")}
                         className="tone-focus tone-link-transition tone-touch-target inline-flex min-h-10 items-center gap-1 rounded-[var(--tone-radius-sm)] px-1 text-[14.5px] font-medium text-[var(--tone-ink)] hover:text-[var(--tone-ink-secondary)]"
                       >
-                        <span>{t.hero.secondaryCta}</span>
+                        <span>{t.hero.downloadCta}</span>
+                        <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.7} />
+                      </a>
+
+                      <a
+                        href="/extensions"
+                        onClick={handleInternalLink("/extensions")}
+                        className="tone-focus tone-link-transition tone-touch-target tone-tabular inline-flex min-h-10 items-center gap-1 rounded-[var(--tone-radius-sm)] px-1 text-[14.5px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
+                      >
+                        <span>
+                          {t.hero.secondaryCtaPrefix}
+                          {entryCount}
+                          {t.hero.secondaryCtaSuffix}
+                        </span>
                         <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.7} />
                       </a>
                     </div>
@@ -490,13 +629,22 @@ export function App() {
                   <div className="grid gap-5 md:grid-cols-3">
                     {t.valueCards.map((card) => (
                       <article key={card.id} className="tone-card flex flex-col overflow-hidden">
-                        {card.id === "unify" ? (
-                          <DataUnifyVisual />
-                        ) : card.id === "guard" ? (
-                          <ApprovalGuardVisual locale={locale} />
-                        ) : (
-                          <BrandOwnVisual locale={locale} />
-                        )}
+                        <Suspense
+                          fallback={
+                            <div
+                              className="h-[140px] w-full border-b border-[var(--tone-border-subtle)] bg-[var(--tone-bg-subtle)]"
+                              aria-hidden="true"
+                            />
+                          }
+                        >
+                          {card.id === "unify" ? (
+                            <DataUnifyVisual />
+                          ) : card.id === "guard" ? (
+                            <ApprovalGuardVisual locale={locale} />
+                          ) : (
+                            <BrandOwnVisual locale={locale} />
+                          )}
+                        </Suspense>
 
                         <div className="p-5">
                           <h2 className="text-[16.5px] leading-[1.35] font-semibold text-[var(--tone-ink)]">
@@ -511,7 +659,131 @@ export function App() {
                   </div>
                 </section>
 
-                {/* 3. Real Surfaces Bento: Executive Overview + Mobile Approvals */}
+                {/* 3. Industry Solutions & 30s Playground / FDE Bridge Strip */}
+                <section
+                  aria-labelledby="home-solutions-heading"
+                  className={`${CONTAINER} pb-16 sm:pb-24`}
+                >
+                  <div className="border-t border-[var(--tone-border-subtle)] pt-14 sm:pt-20">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <h2
+                        id="home-solutions-heading"
+                        className="text-[24px] leading-[1.24] font-semibold text-[var(--tone-ink)] sm:text-[28px]"
+                      >
+                        {t.solutionsStrip.heading}
+                      </h2>
+
+                      <a
+                        href="/solutions"
+                        onClick={handleInternalLink("/solutions")}
+                        className="tone-focus tone-link-transition tone-touch-target inline-flex shrink-0 items-center gap-1.5 rounded-[var(--tone-radius-sm)] py-1 text-[14px] font-medium text-[var(--tone-ink)] hover:text-[var(--tone-ink-secondary)]"
+                      >
+                        <span>{t.solutionsStrip.viewAll}</span>
+                        <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
+                      </a>
+                    </div>
+
+                    <div className="mt-8 grid gap-4 md:grid-cols-3">
+                      {t.solutionsStrip.cards.map((item) => (
+                        <a
+                          key={item.slug}
+                          href={item.href}
+                          onClick={handleInternalLink(item.href)}
+                          className="tone-card tone-pressable tone-press-card tone-focus group flex flex-col justify-between gap-4 p-5 hover:border-[var(--tone-border-strong)]"
+                        >
+                          <div>
+                            <span className="inline-block font-mono text-[12px] font-medium text-[var(--tone-ink-muted)]">
+                              {item.tag}
+                            </span>
+                            <h3 className="mt-2 text-[16.5px] leading-[1.35] font-semibold text-[var(--tone-ink)]">
+                              {item.title}
+                            </h3>
+                            <p className="mt-2 text-[14px] leading-[1.65] text-[var(--tone-ink-secondary)]">
+                              {item.detail}
+                            </p>
+                          </div>
+
+                          <span className="inline-flex items-center gap-1.5 text-[13.5px] font-medium text-[var(--tone-ink)]">
+                            <span>{item.cta}</span>
+                            <ArrowRight
+                              className="h-3.5 w-3.5 text-[var(--tone-ink-muted)]"
+                              strokeWidth={1.7}
+                            />
+                          </span>
+                        </a>
+                      ))}
+                    </div>
+
+                    <div className="mt-4 grid gap-4 md:grid-cols-[1.45fr_1fr]">
+                      <div className="flex flex-col justify-between gap-5 rounded-[var(--tone-radius-lg)] border border-[var(--tone-border-subtle)] bg-[var(--tone-bg-subtle)] p-5 sm:p-6">
+                        <div>
+                          <span className="tone-tabular inline-block font-mono text-[12px] font-medium text-[var(--tone-ink-muted)]">
+                            {t.solutionsStrip.playgroundBadge}
+                          </span>
+                          <h3 className="mt-2 text-[17px] leading-[1.35] font-semibold text-[var(--tone-ink)]">
+                            {t.solutionsStrip.playgroundTitle}
+                          </h3>
+                          <p className="mt-1.5 text-[14px] leading-[1.65] text-[var(--tone-ink-secondary)]">
+                            {t.solutionsStrip.playgroundDetail}
+                          </p>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-3">
+                          <ToneButton
+                            variant="primary"
+                            size="sm"
+                            render={
+                              <a
+                                href="/playground"
+                                onClick={handleInternalLink("/playground")}
+                              />
+                            }
+                          >
+                            <span>{t.solutionsStrip.playgroundCta}</span>
+                            <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.7} />
+                          </ToneButton>
+                        </div>
+                      </div>
+
+                      <div className="flex flex-col justify-between gap-5 rounded-[var(--tone-radius-lg)] border border-[var(--tone-border-subtle)] bg-[var(--tone-bg-subtle)] p-5 sm:p-6">
+                        <div>
+                          <span className="inline-block font-mono text-[12px] font-medium text-[var(--tone-ink-muted)]">
+                            {t.solutionsStrip.fdeBadge}
+                          </span>
+                          <h3 className="mt-2 text-[17px] leading-[1.35] font-semibold text-[var(--tone-ink)]">
+                            {t.solutionsStrip.fdeTitle}
+                          </h3>
+                          <p className="mt-1.5 text-[14px] leading-[1.65] text-[var(--tone-ink-secondary)]">
+                            {t.solutionsStrip.fdeDetail}
+                          </p>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
+                          <ToneButton
+                            variant="secondary"
+                            size="sm"
+                            render={<a href="/fde" onClick={handleInternalLink("/fde")} />}
+                          >
+                            <span>{t.solutionsStrip.fdeCta}</span>
+                            <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.7} />
+                          </ToneButton>
+
+                          <a
+                            href={LINKS.courses}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="tone-focus tone-link-transition tone-touch-target inline-flex items-center gap-1 rounded-[var(--tone-radius-sm)] py-1 text-[13.5px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
+                          >
+                            <span>{t.solutionsStrip.academyCta}</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
+                          </a>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </section>
+
+                {/* 4. Real Surfaces Bento: Executive Overview + Mobile Approvals */}
                 <section className={`${CONTAINER} pb-16 sm:pb-24`}>
                   <div className="grid gap-5 lg:grid-cols-[1.45fr_1fr]">
                     <article className="tone-card tone-pressable tone-press-card group flex flex-col overflow-hidden">
@@ -578,14 +850,16 @@ export function App() {
                   </div>
                 </section>
 
-                {/* 4. App Store Grid (8 Curated Branded Apps) */}
-                <FeaturedExtensions
-                  locale={locale}
-                  entries={registryEntries}
-                  onNavigate={navigate}
-                />
+                {/* 5. App Store Grid (8 Curated Branded Apps) */}
+                <Suspense fallback={<div className="min-h-[320px]" aria-hidden="true" />}>
+                  <FeaturedExtensions
+                    locale={locale}
+                    entries={registryEntries}
+                    onNavigate={navigate}
+                  />
+                </Suspense>
 
-                {/* 5. Clean Non-Technical Closing CTA */}
+                {/* 6. Clean Closing CTA */}
                 <section className={`${CONTAINER} pb-20 sm:pb-28`}>
                   <div className="rounded-[var(--tone-radius-xl)] border border-[var(--tone-border-subtle)] bg-[var(--tone-bg-subtle)] px-6 py-12 text-center sm:px-12 sm:py-16">
                     <div className="flex justify-center">
@@ -608,8 +882,8 @@ export function App() {
                       </ToneButton>
 
                       <a
-                        href="/extensions"
-                        onClick={handleInternalLink("/extensions")}
+                        href="/playground"
+                        onClick={handleInternalLink("/playground")}
                         className="tone-focus tone-link-transition tone-touch-target inline-flex min-h-10 items-center gap-1 rounded-[var(--tone-radius-sm)] px-1 text-[14.5px] font-medium text-[var(--tone-ink)] hover:text-[var(--tone-ink-secondary)]"
                       >
                         <span>{t.closingSection.secondaryCta}</span>
@@ -617,8 +891,8 @@ export function App() {
                       </a>
 
                       <a
-                        href="/architecture"
-                        onClick={handleInternalLink("/architecture")}
+                        href="/security"
+                        onClick={handleInternalLink("/security")}
                         className="tone-focus tone-link-transition tone-touch-target inline-flex min-h-10 items-center gap-1 rounded-[var(--tone-radius-sm)] px-1 text-[14.5px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
                       >
                         <span>{t.closingSection.securityCta}</span>
@@ -643,77 +917,204 @@ export function App() {
                     entries={registryEntries}
                     onNavigate={navigate}
                   />
-                ) : route.name === "download" ? (
-                  <DownloadPage
+                ) : route.name === "solutions" ? (
+                  <SolutionsPage
                     locale={locale}
+                    slug={route.slug}
+                    entries={registryEntries}
                     onNavigate={navigate}
                   />
-                ) : (
+                ) : route.name === "playground" ? (
+                  <PlaygroundPage locale={locale} onNavigate={navigate} />
+                ) : route.name === "compare" ? (
+                  <ComparePage locale={locale} slug={route.slug} onNavigate={navigate} />
+                ) : route.name === "download" ? (
+                  <DownloadPage locale={locale} onNavigate={navigate} />
+                ) : route.name === "architecture" ? (
                   <ArchitecturePage locale={locale} onNavigate={navigate} />
+                ) : route.name === "security" ? (
+                  <SecurityPage locale={locale} onNavigate={navigate} />
+                ) : route.name === "changelog" ? (
+                  <ChangelogPage locale={locale} onNavigate={navigate} />
+                ) : route.name === "fde" ? (
+                  <FdePage locale={locale} onNavigate={navigate} />
+                ) : (
+                  <DocsPage locale={locale} entries={registryEntries} onNavigate={navigate} />
                 )}
               </Suspense>
             )}
           </main>
 
           <footer className="mt-auto w-full border-t border-[var(--tone-border-subtle)]">
-            <div
-              className={`${CONTAINER} flex flex-col gap-5 py-8 md:flex-row md:items-center md:justify-between`}
-            >
-              <div className="flex flex-col gap-4 md:flex-row md:items-center md:gap-8">
-                <a
-                  href="/"
-                  onClick={handleInternalLink("/")}
-                  className="tone-focus tone-touch-target inline-flex w-fit items-center gap-2.5 rounded-[var(--tone-radius-sm)] text-[15px] font-semibold text-[var(--tone-ink)]"
-                >
-                  <FdbaseMark size={20} />
-                  <span>FDBase</span>
-                </a>
+            <div className={`${CONTAINER} py-12 sm:py-14`}>
+              <div className="grid gap-10 sm:grid-cols-2 md:grid-cols-[1.3fr_1fr_1fr_1fr]">
+                <div className="flex flex-col gap-3">
+                  <a
+                    href="/"
+                    onClick={handleInternalLink("/")}
+                    className="tone-focus tone-touch-target inline-flex w-fit items-center gap-2.5 rounded-[var(--tone-radius-sm)] text-[15px] font-semibold text-[var(--tone-ink)]"
+                  >
+                    <FdbaseMark size={20} />
+                    <span>FDBase</span>
+                  </a>
+                  <p className="tone-tabular max-w-[260px] text-[13px] leading-relaxed text-[var(--tone-ink-muted)]">
+                    {t.footer.taglinePrefix}
+                    {entryCount}
+                    {t.footer.taglineSuffix}
+                  </p>
+                  <span className="mt-1 inline-flex w-fit items-center rounded-[var(--tone-radius-pill)] border border-[var(--tone-border)] bg-[var(--tone-bg-subtle)] px-2.5 py-0.5 font-mono text-[12px] text-[var(--tone-ink-muted)]">
+                    {t.footer.license}
+                  </span>
+                </div>
 
-                <nav
-                  aria-label="Footer"
-                  className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[13.5px] text-[var(--tone-ink-secondary)]"
-                >
-                  <a
-                    href="/extensions"
-                    onClick={handleInternalLink("/extensions")}
-                    className="tone-focus tone-link-transition tone-touch-target inline-flex items-center rounded-[var(--tone-radius-sm)] hover:text-[var(--tone-ink)]"
-                  >
-                    {t.footer.links.extensions}
-                  </a>
-                  <a
-                    href="/download"
-                    onClick={handleInternalLink("/download")}
-                    className="tone-focus tone-link-transition tone-touch-target inline-flex items-center rounded-[var(--tone-radius-sm)] hover:text-[var(--tone-ink)]"
-                  >
-                    {t.footer.links.download}
-                  </a>
-                  <a
-                    href="/architecture"
-                    onClick={handleInternalLink("/architecture")}
-                    className="tone-focus tone-link-transition tone-touch-target inline-flex items-center rounded-[var(--tone-radius-sm)] hover:text-[var(--tone-ink)]"
-                  >
-                    {t.footer.links.architecture}
-                  </a>
-                  <a
-                    href={LINKS.courses}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="tone-focus tone-link-transition tone-touch-target inline-flex items-center rounded-[var(--tone-radius-sm)] hover:text-[var(--tone-ink)]"
-                  >
-                    {t.footer.links.courses}
-                  </a>
-                  <a
-                    href={LINKS.githubOrg}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="tone-focus tone-link-transition tone-touch-target inline-flex items-center rounded-[var(--tone-radius-sm)] hover:text-[var(--tone-ink)]"
-                  >
-                    {t.footer.links.github}
-                  </a>
+                <nav aria-label={t.footer.columns.product} className="flex flex-col gap-2.5">
+                  <h2 className="text-[12px] font-semibold text-[var(--tone-ink)]">
+                    {t.footer.columns.product}
+                  </h2>
+                  <ul className="flex flex-col gap-2 text-[13.5px] text-[var(--tone-ink-secondary)]">
+                    <li>
+                      <a
+                        href="/extensions"
+                        onClick={handleInternalLink("/extensions")}
+                        className="tone-focus tone-link-transition tone-tabular inline-flex items-center gap-1.5 rounded-[var(--tone-radius-sm)] py-0.5 hover:text-[var(--tone-ink)]"
+                      >
+                        <span>{t.footer.links.extensions}</span>
+                        <span className="text-[12px] text-[var(--tone-ink-faint)]">({entryCount})</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/solutions"
+                        onClick={handleInternalLink("/solutions")}
+                        className="tone-focus tone-link-transition inline-flex items-center rounded-[var(--tone-radius-sm)] py-0.5 hover:text-[var(--tone-ink)]"
+                      >
+                        {t.footer.links.solutions}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/playground"
+                        onClick={handleInternalLink("/playground")}
+                        className="tone-focus tone-link-transition inline-flex items-center rounded-[var(--tone-radius-sm)] py-0.5 hover:text-[var(--tone-ink)]"
+                      >
+                        {t.footer.links.playground}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/download"
+                        onClick={handleInternalLink("/download")}
+                        className="tone-focus tone-link-transition inline-flex items-center rounded-[var(--tone-radius-sm)] py-0.5 hover:text-[var(--tone-ink)]"
+                      >
+                        {t.footer.links.download}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/changelog"
+                        onClick={handleInternalLink("/changelog")}
+                        className="tone-focus tone-link-transition inline-flex items-center rounded-[var(--tone-radius-sm)] py-0.5 hover:text-[var(--tone-ink)]"
+                      >
+                        {t.footer.links.changelog}
+                      </a>
+                    </li>
+                  </ul>
+                </nav>
+
+                <nav aria-label={t.footer.columns.engineering} className="flex flex-col gap-2.5">
+                  <h2 className="text-[12px] font-semibold text-[var(--tone-ink)]">
+                    {t.footer.columns.engineering}
+                  </h2>
+                  <ul className="flex flex-col gap-2 text-[13.5px] text-[var(--tone-ink-secondary)]">
+                    <li>
+                      <a
+                        href="/docs"
+                        onClick={handleInternalLink("/docs")}
+                        className="tone-focus tone-link-transition inline-flex items-center rounded-[var(--tone-radius-sm)] py-0.5 hover:text-[var(--tone-ink)]"
+                      >
+                        {t.footer.links.docs}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/architecture"
+                        onClick={handleInternalLink("/architecture")}
+                        className="tone-focus tone-link-transition inline-flex items-center rounded-[var(--tone-radius-sm)] py-0.5 hover:text-[var(--tone-ink)]"
+                      >
+                        {t.footer.links.architecture}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/security"
+                        onClick={handleInternalLink("/security")}
+                        className="tone-focus tone-link-transition inline-flex items-center rounded-[var(--tone-radius-sm)] py-0.5 hover:text-[var(--tone-ink)]"
+                      >
+                        {t.footer.links.security}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/compare"
+                        onClick={handleInternalLink("/compare")}
+                        className="tone-focus tone-link-transition inline-flex items-center rounded-[var(--tone-radius-sm)] py-0.5 hover:text-[var(--tone-ink)]"
+                      >
+                        {t.footer.links.compare}
+                      </a>
+                    </li>
+                  </ul>
+                </nav>
+
+                <nav aria-label={t.footer.columns.ecosystem} className="flex flex-col gap-2.5">
+                  <h2 className="text-[12px] font-semibold text-[var(--tone-ink)]">
+                    {t.footer.columns.ecosystem}
+                  </h2>
+                  <ul className="flex flex-col gap-2 text-[13.5px] text-[var(--tone-ink-secondary)]">
+                    <li>
+                      <a
+                        href="/fde"
+                        onClick={handleInternalLink("/fde")}
+                        className="tone-focus tone-link-transition inline-flex items-center rounded-[var(--tone-radius-sm)] py-0.5 hover:text-[var(--tone-ink)]"
+                      >
+                        {t.footer.links.fde}
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href={LINKS.courses}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="tone-focus tone-link-transition inline-flex items-center gap-1 rounded-[var(--tone-radius-sm)] py-0.5 hover:text-[var(--tone-ink)]"
+                      >
+                        <span>{t.footer.links.courses}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[var(--tone-ink-faint)]" strokeWidth={1.6} />
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href={LINKS.githubOrg}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="tone-focus tone-link-transition inline-flex items-center gap-1 rounded-[var(--tone-radius-sm)] py-0.5 hover:text-[var(--tone-ink)]"
+                      >
+                        <span>{t.footer.links.github}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[var(--tone-ink-faint)]" strokeWidth={1.6} />
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href={LINKS.registryFeed}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="tone-focus tone-link-transition inline-flex items-center gap-1 rounded-[var(--tone-radius-sm)] py-0.5 hover:text-[var(--tone-ink)]"
+                      >
+                        <span>{t.footer.links.registryFeed}</span>
+                        <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[var(--tone-ink-faint)]" strokeWidth={1.6} />
+                      </a>
+                    </li>
+                  </ul>
                 </nav>
               </div>
-
-              <span className="text-[13px] text-[var(--tone-ink-muted)]">{t.footer.license}</span>
             </div>
           </footer>
 

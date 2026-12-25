@@ -3,6 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
+import { REGISTRY_SNAPSHOT } from "../src/data/registry.ts";
 import worker, { type Env, type Fetcher } from "./index.ts";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -55,6 +56,14 @@ function createMockEnv(): {
   };
 }
 
+function escapeHtmlAttr(value: string): string {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/"/g, "&quot;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
 function extractJsonLd(html: string): Record<string, unknown> {
   const match = html.match(
     /<script\b[^>]*type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i,
@@ -87,37 +96,38 @@ test("strictly forwards /releases, /releases/*, /registry, and /registry/* direc
   assert.equal(calls.assets.length, 0, "ASSETS must never be invoked for /releases* or /registry*");
 });
 
-test("injects route-specific title, canonical URL, OG/Twitter tags, and SoftwareApplication JSON-LD", async () => {
+test("injects route-specific title, canonical URL, OG/Twitter tags, and SoftwareApplication JSON-LD for core routes", async () => {
   const { env } = createMockEnv();
+  const totalEntries = REGISTRY_SNAPSHOT.entries.length;
 
   const cases = [
     {
       path: "/",
-      expectedTitle: /FDBase — 让 AI 真正帮公司干活/,
+      expectedTitle: /<title>FDBase — 让 AI 真正帮公司干活<\/title>/,
       expectedCanonical: "https://fdbase.com/",
       expectedJsonLdName: "FDBase",
     },
     {
       path: "/extensions",
-      expectedTitle: /应用商店 \(16\) — FDBase/,
+      expectedTitle: new RegExp(`<title>应用商店 \\(${totalEntries}\\) — FDBase</title>`),
       expectedCanonical: "https://fdbase.com/extensions",
       expectedJsonLdName: "FDBase Extensions Directory",
     },
     {
       path: "/extensions/ext-conn-feishu-docs",
-      expectedTitle: /飞书文档 \(Feishu Docs\)/,
+      expectedTitle: /<title>飞书文档 \(Feishu Docs\) — FDBase Extensions<\/title>/,
       expectedCanonical: "https://fdbase.com/extensions/ext-conn-feishu-docs",
       expectedJsonLdName: "Feishu Docs",
     },
     {
       path: "/download",
-      expectedTitle: /下载 FDBase/,
+      expectedTitle: /<title>下载 FDBase<\/title>/,
       expectedCanonical: "https://fdbase.com/download",
       expectedJsonLdName: "FDBase Clients & Server Deployment",
     },
     {
       path: "/architecture",
-      expectedTitle: /安全与信任 — FDBase/,
+      expectedTitle: /<title>安全与信任 — FDBase<\/title>/,
       expectedCanonical: "https://fdbase.com/architecture",
       expectedJsonLdName: "FDBase Architecture & Security Whitepaper",
     },
@@ -154,28 +164,218 @@ test("injects route-specific title, canonical URL, OG/Twitter tags, and Software
   assert.ok(feishuHtml.includes("open.feishu.cn"), "Expected egress domain in extension SEO description");
   const feishuJsonLd = extractJsonLd(feishuHtml);
   assert.equal(feishuJsonLd.identifier, "fdbase.ext-conn-feishu-docs");
-  assert.equal(feishuJsonLd.softwareVersion, "0.8.0");
+  assert.equal(feishuJsonLd.softwareVersion, "0.8.1");
   assert.equal(feishuJsonLd.codeRepository, "https://github.com/fdbase/plugins");
 });
 
-test("unknown /extensions/does-not-exist and malformed slugs degrade cleanly without crashing", async () => {
+test("injects tailored title, canonical URL, OG/Twitter tags, and JSON-LD for all 13 Wave-2 routes", async () => {
   const { env } = createMockEnv();
 
-  for (const badPath of [
-    "/extensions/does-not-exist",
-    "/extensions/does-not-exist/",
-    "/extensions/%E0%A4%A",
-    "/extensions/<script>alert(1)</script>",
-  ]) {
-    const res = await worker.fetch(new Request(`https://fdbase.com${badPath}`), env);
+  const wave2Cases = [
+    {
+      path: "/solutions",
+      expectedTitle: "行业样板与解决方案 — FDBase",
+      expectedCanonical: "https://fdbase.com/solutions",
+      expectedTwitterTitle: "FDBase Industry Solutions — Turnkey Enterprise AI Fit-Outs",
+      expectedJsonLdType: "CollectionPage",
+      expectedJsonLdName: "FDBase Industry Solutions",
+    },
+    {
+      path: "/solutions/trade",
+      expectedTitle: "外贸企业数据本体与报价精装 — FDBase 行业样板",
+      expectedCanonical: "https://fdbase.com/solutions/trade",
+      expectedTwitterTitle: "Foreign Trade & Quoting Ontology — FDBase Solution",
+      expectedJsonLdType: "SoftwareApplication",
+      expectedJsonLdName: "FDBase Foreign Trade & Quoting Ontology Solution",
+    },
+    {
+      path: "/solutions/trade/",
+      expectedTitle: "外贸企业数据本体与报价精装 — FDBase 行业样板",
+      expectedCanonical: "https://fdbase.com/solutions/trade",
+      expectedTwitterTitle: "Foreign Trade & Quoting Ontology — FDBase Solution",
+      expectedJsonLdType: "SoftwareApplication",
+      expectedJsonLdName: "FDBase Foreign Trade & Quoting Ontology Solution",
+    },
+    {
+      path: "/solutions/sales-crm",
+      expectedTitle: "全渠道 B2B 销售与 AI 售前 CRM — FDBase 行业样板",
+      expectedCanonical: "https://fdbase.com/solutions/sales-crm",
+      expectedTwitterTitle: "Omnichannel B2B Sales & AI Pre-Sales CRM — FDBase Solution",
+      expectedJsonLdType: "SoftwareApplication",
+      expectedJsonLdName: "FDBase Omnichannel B2B Sales & AI Pre-Sales CRM Solution",
+    },
+    {
+      path: "/solutions/enterprise-kb",
+      expectedTitle: "零泄密企业私有知识库与会议沉淀 — FDBase 行业样板",
+      expectedCanonical: "https://fdbase.com/solutions/enterprise-kb",
+      expectedTwitterTitle: "Zero-Leak Enterprise Private Knowledge Base — FDBase Solution",
+      expectedJsonLdType: "SoftwareApplication",
+      expectedJsonLdName: "FDBase Zero-Leak Enterprise Private Knowledge Base Solution",
+    },
+    {
+      path: "/playground",
+      expectedTitle: "30 秒零登录交互演练场 — FDBase Playground",
+      expectedCanonical: "https://fdbase.com/playground",
+      expectedTwitterTitle: "FDBase 30-Second Interactive Playground (Zero Login)",
+      expectedJsonLdType: "WebApplication",
+      expectedJsonLdName: "FDBase Interactive Ontology & HITL Playground",
+    },
+    {
+      path: "/compare",
+      expectedTitle: "选型对比 — FDBase",
+      expectedCanonical: "https://fdbase.com/compare",
+      expectedTwitterTitle: "FDBase Honest Architecture Comparisons",
+      expectedJsonLdType: "CollectionPage",
+      expectedJsonLdName: "FDBase Honest Architecture Comparisons",
+    },
+    {
+      path: "/compare/foundry",
+      expectedTitle: "FDBase vs Palantir Foundry — 坦诚架构对比",
+      expectedCanonical: "https://fdbase.com/compare/foundry",
+      expectedTwitterTitle: "FDBase vs Palantir Foundry — Honest Comparison",
+      expectedJsonLdType: "TechArticle",
+      expectedJsonLdName: "FDBase vs Palantir Foundry — Honest Architecture Comparison",
+    },
+    {
+      path: "/compare/workflow",
+      expectedTitle: "FDBase vs Dify / n8n / Coze — 坦诚架构对比",
+      expectedCanonical: "https://fdbase.com/compare/workflow",
+      expectedTwitterTitle: "FDBase vs Dify / n8n / Coze — Honest Comparison",
+      expectedJsonLdType: "TechArticle",
+      expectedJsonLdName: "FDBase vs Dify / n8n / Coze — Honest Architecture Comparison",
+    },
+    {
+      path: "/compare/im",
+      expectedTitle: "FDBase 与飞书 / 钉钉 / Slack — 协同架构对比",
+      expectedCanonical: "https://fdbase.com/compare/im",
+      expectedTwitterTitle: "FDBase with Feishu / DingTalk / Slack — Architecture Guide",
+      expectedJsonLdType: "TechArticle",
+      expectedJsonLdName: "FDBase with Feishu / DingTalk / Slack — Honest Architecture Comparison",
+    },
+    {
+      path: "/security",
+      expectedTitle: "企业信息安全评审单 — FDBase Security",
+      expectedCanonical: "https://fdbase.com/security",
+      expectedTwitterTitle: "FDBase Enterprise Security & InfoSec Review Packet",
+      expectedJsonLdType: "TechArticle",
+      expectedJsonLdName: "FDBase Enterprise Security & InfoSec Review Packet",
+    },
+    {
+      path: "/changelog",
+      expectedTitle: "更新日志 — FDBase Changelog",
+      expectedCanonical: "https://fdbase.com/changelog",
+      expectedTwitterTitle: "FDBase Engineering Changelog & Releases",
+      expectedJsonLdType: "WebPage",
+      expectedJsonLdName: "FDBase Engineering Changelog",
+    },
+    {
+      path: "/fde",
+      expectedTitle: "FDE 伙伴与行业交付中心 — FDBase",
+      expectedCanonical: "https://fdbase.com/fde",
+      expectedTwitterTitle: "FDBase FDE Partner & Turnkey Delivery Hub",
+      expectedJsonLdType: "WebPage",
+      expectedJsonLdName: "FDBase Forward Deployed Engineer (FDE) Partner & Delivery Hub",
+    },
+    {
+      path: "/docs",
+      expectedTitle: "快速上手文档 — FDBase Docs",
+      expectedCanonical: "https://fdbase.com/docs",
+      expectedTwitterTitle: "FDBase Quickstart Documentation & Guides",
+      expectedJsonLdType: "TechArticle",
+      expectedJsonLdName: "FDBase Quickstart Documentation",
+    },
+  ];
+
+  for (const tc of wave2Cases) {
+    const res = await worker.fetch(new Request(`https://fdbase.com${tc.path}`), env);
     assert.equal(res.status, 200);
     const html = await res.text();
-    assert.match(html, /<title>未找到该扩展 — FDBase Extensions Directory<\/title>/);
-    assert.ok(html.includes('<link rel="canonical" href="https://fdbase.com/extensions" />'));
-    assert.ok(!html.includes("<script>alert(1)</script>"), "Must never reflect untrusted path into HTML");
+    const expectedTitleHtml = escapeHtmlAttr(tc.expectedTitle);
+    const expectedTwitterTitleHtml = escapeHtmlAttr(tc.expectedTwitterTitle);
+
+    assert.ok(html.includes(`<title>${expectedTitleHtml}</title>`), `title mismatch for ${tc.path}`);
+    assert.ok(
+      html.includes(`<link rel="canonical" href="${tc.expectedCanonical}" />`),
+      `canonical mismatch for ${tc.path}`,
+    );
+    assert.ok(
+      html.includes(`<meta property="og:title" content="${expectedTitleHtml}" />`),
+      `og:title mismatch for ${tc.path}`,
+    );
+    assert.ok(
+      html.includes(`<meta property="og:url" content="${tc.expectedCanonical}" />`),
+      `og:url mismatch for ${tc.path}`,
+    );
+    assert.ok(
+      html.includes(`<meta name="twitter:title" content="${expectedTwitterTitleHtml}" />`),
+      `twitter:title mismatch for ${tc.path}`,
+    );
+    assert.match(html, /<meta name="description" content="[^"]+" \/>/, `description missing for ${tc.path}`);
+    assert.match(html, /<meta property="og:description" content="[^"]+" \/>/, `og:description missing for ${tc.path}`);
+    assert.match(html, /<meta name="twitter:description" content="[^"]+" \/>/, `twitter:description missing for ${tc.path}`);
+
     const jsonLd = extractJsonLd(html);
-    assert.equal(jsonLd["@type"], "SoftwareApplication");
-    assert.equal(jsonLd.url, "https://fdbase.com/extensions");
+    assert.equal(jsonLd["@context"], "https://schema.org", `jsonld context mismatch for ${tc.path}`);
+    assert.equal(jsonLd["@type"], tc.expectedJsonLdType, `jsonld type mismatch for ${tc.path}`);
+    assert.equal(jsonLd.name, tc.expectedJsonLdName, `jsonld name mismatch for ${tc.path}`);
+    assert.equal(jsonLd.url, tc.expectedCanonical, `jsonld url mismatch for ${tc.path}`);
+  }
+});
+
+test("unknown and malformed sub-slugs under /extensions/*, /solutions/*, and /compare/* degrade cleanly", async () => {
+  const { env } = createMockEnv();
+
+  const fallbackGroups = [
+    {
+      paths: [
+        "/extensions/does-not-exist",
+        "/extensions/does-not-exist/",
+        "/extensions/%E0%A4%A",
+        "/extensions/<script>alert(1)</script>",
+      ],
+      expectedTitle: "未找到该扩展 — FDBase Extensions Directory",
+      expectedCanonical: "https://fdbase.com/extensions",
+      expectedJsonLdType: "SoftwareApplication",
+    },
+    {
+      paths: [
+        "/solutions/does-not-exist",
+        "/solutions/trade/extra",
+        "/solutions/%E0%A4%A",
+        "/solutions/<script>alert(1)</script>",
+      ],
+      expectedTitle: "行业样板与解决方案 — FDBase",
+      expectedCanonical: "https://fdbase.com/solutions",
+      expectedJsonLdType: "CollectionPage",
+    },
+    {
+      paths: [
+        "/compare/does-not-exist",
+        "/compare/foundry/extra",
+        "/compare/%E0%A4%A",
+        "/compare/<script>alert(1)</script>",
+      ],
+      expectedTitle: "选型对比 — FDBase",
+      expectedCanonical: "https://fdbase.com/compare",
+      expectedJsonLdType: "CollectionPage",
+    },
+  ];
+
+  for (const group of fallbackGroups) {
+    for (const badPath of group.paths) {
+      const res = await worker.fetch(new Request(`https://fdbase.com${badPath}`), env);
+      assert.equal(res.status, 200);
+      const html = await res.text();
+      assert.ok(html.includes(`<title>${group.expectedTitle}</title>`), `fallback title mismatch for ${badPath}`);
+      assert.ok(
+        html.includes(`<link rel="canonical" href="${group.expectedCanonical}" />`),
+        `fallback canonical mismatch for ${badPath}`,
+      );
+      assert.ok(!html.includes("<script>alert(1)</script>"), "Must never reflect untrusted path into HTML");
+      const jsonLd = extractJsonLd(html);
+      assert.equal(jsonLd["@type"], group.expectedJsonLdType);
+      assert.equal(jsonLd.url, group.expectedCanonical);
+    }
   }
 });
 

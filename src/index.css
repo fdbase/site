@@ -625,3 +625,53 @@
     --tone-border-strong: #858590;
   }
 }
+
+/* Print layout for /security review packet and technical briefs */
+@media print {
+  :root,
+  .dark {
+    --tone-bg: #ffffff;
+    --tone-bg-surface: #ffffff;
+    --tone-bg-elevated: #ffffff;
+    --tone-bg-subtle: #f7f7f8;
+    --tone-bg-stage: #f7f7f8;
+    --tone-ink: #09090b;
+    --tone-ink-secondary: #323236;
+    --tone-ink-muted: #505056;
+    --tone-ink-faint: #64646b;
+    --tone-border-subtle: #e4e4e7;
+    --tone-border: #d4d4d8;
+    --tone-border-strong: #a1a1aa;
+    color-scheme: light;
+  }
+
+  html,
+  body {
+    background: var(--tone-bg) !important;
+    color: var(--tone-ink) !important;
+  }
+
+  header,
+  footer,
+  [data-print-hidden="true"] {
+    display: none !important;
+  }
+
+  main {
+    display: block !important;
+  }
+
+  .tone-card,
+  .tone-stage-frame {
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  pre,
+  table,
+  tr {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

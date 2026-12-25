@@ -128,8 +128,410 @@ function buildExtensionSeo(entry: RegistryEntry): RouteSeoMetadata {
   };
 }
 
+function parseSingleSubSlug(pathname: string, prefix: string): string {
+  const rawSlug = pathname.slice(prefix.length);
+  if (!rawSlug || rawSlug.includes("/")) {
+    return "";
+  }
+  try {
+    return decodeURIComponent(rawSlug).trim();
+  } catch {
+    return "";
+  }
+}
+
+interface StaticRouteSeoConfig {
+  canonicalPath: string;
+  title: string;
+  description: string;
+  twitterTitle: string;
+  twitterDescription: string;
+  jsonLd: Record<string, unknown>;
+}
+
+function toRouteSeo(cfg: StaticRouteSeoConfig): RouteSeoMetadata {
+  const canonicalUrl = `${SITE_ORIGIN}${cfg.canonicalPath}`;
+  return {
+    title: cfg.title,
+    description: cfg.description,
+    canonicalUrl,
+    ogTitle: cfg.title,
+    ogDescription: cfg.description,
+    ogUrl: canonicalUrl,
+    twitterTitle: cfg.twitterTitle,
+    twitterDescription: cfg.twitterDescription,
+    jsonLd: {
+      "@context": "https://schema.org",
+      ...cfg.jsonLd,
+      url: canonicalUrl,
+    },
+  };
+}
+
+const SOLUTIONS_OVERVIEW_SEO: StaticRouteSeoConfig = {
+  canonicalPath: "/solutions",
+  title: "行业样板与解决方案 — FDBase",
+  description:
+    "按行业直接套用开箱即用的企业数据本体、权限控制与人工审批样板：外贸报价与合同、全渠道 B2B 销售 CRM、零泄密企业私有知识库。",
+  twitterTitle: "FDBase Industry Solutions — Turnkey Enterprise AI Fit-Outs",
+  twitterDescription:
+    "Launch faster with zero-code industry blueprints for foreign trade quoting, omnichannel B2B sales CRM, and ACL-mirrored enterprise knowledge bases.",
+  jsonLd: {
+    "@type": "CollectionPage",
+    name: "FDBase Industry Solutions",
+    description:
+      "Turnkey Apache-2.0 industry Fit-Out blueprints combining Open Enterprise Ontology, HITL approvals, and verified FDBase extensions.",
+    hasPart: [
+      {
+        "@type": "SoftwareApplication",
+        name: "Foreign Trade & Quoting Ontology",
+        url: `${SITE_ORIGIN}/solutions/trade`,
+      },
+      {
+        "@type": "SoftwareApplication",
+        name: "Omnichannel B2B Sales & AI Pre-Sales CRM",
+        url: `${SITE_ORIGIN}/solutions/sales-crm`,
+      },
+      {
+        "@type": "SoftwareApplication",
+        name: "Zero-Leak Enterprise Private Knowledge Base",
+        url: `${SITE_ORIGIN}/solutions/enterprise-kb`,
+      },
+    ],
+  },
+};
+
+const SOLUTIONS_BY_SLUG = new Map<string, StaticRouteSeoConfig>([
+  [
+    "trade",
+    {
+      canonicalPath: "/solutions/trade",
+      title: "外贸企业数据本体与报价精装 — FDBase 行业样板",
+      description:
+        "打通 ERP 客户档案、外贸订单、合同 PDF 与利润红线，组合 ontology-trade-starter 与 trade-quote-starter，实现大额折扣人工审批与零泄密 AI 报价。",
+      twitterTitle: "Foreign Trade & Quoting Ontology — FDBase Solution",
+      twitterDescription:
+        "Unify ERP customers, export orders, Incoterms quoting, and contract PDFs with HITL discount approvals and zero-egress Tier 1 blueprints.",
+      jsonLd: {
+        "@type": "SoftwareApplication",
+        name: "FDBase Foreign Trade & Quoting Ontology Solution",
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Linux, macOS, Windows, Android, iOS, Web",
+        softwareVersion: "0.8.0",
+        license: "https://www.apache.org/licenses/LICENSE-2.0",
+        codeRepository: "https://github.com/fdbase/templates",
+        description:
+          "Turnkey foreign trade ontology and quoting Fit-Out combining ontology-trade-starter, trade-quote-starter, Feishu Docs, and WhatsApp/DingTalk approvals.",
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
+      },
+    },
+  ],
+  [
+    "sales-crm",
+    {
+      canonicalPath: "/solutions/sales-crm",
+      title: "全渠道 B2B 销售与 AI 售前 CRM — FDBase 行业样板",
+      description:
+        "把微信、钉钉、Slack 与 WhatsApp 客户线索沉淀到统一商机看板，由 AI 协助售前跟进并在特批折扣与合同回写前强制走人工审批。",
+      twitterTitle: "Omnichannel B2B Sales & AI Pre-Sales CRM — FDBase Solution",
+      twitterDescription:
+        "Capture WeChat, DingTalk, Slack, and WhatsApp leads into a unified deal pipeline with AI qualification and HITL discount approvals.",
+      jsonLd: {
+        "@type": "SoftwareApplication",
+        name: "FDBase Omnichannel B2B Sales & AI Pre-Sales CRM Solution",
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Linux, macOS, Windows, Android, iOS, Web",
+        softwareVersion: "0.8.0",
+        license: "https://www.apache.org/licenses/LICENSE-2.0",
+        codeRepository: "https://github.com/fdbase/templates",
+        description:
+          "Omnichannel B2B sales pipeline combining sales-crm-starter with compliant WeChat, DingTalk, Slack, and WhatsApp channel plugins.",
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
+      },
+    },
+  ],
+  [
+    "enterprise-kb",
+    {
+      canonicalPath: "/solutions/enterprise-kb",
+      title: "零泄密企业私有知识库与会议沉淀 — FDBase 行业样板",
+      description:
+        "原样镜像飞书云文档、Notion 与 Confluence 权限，结合公开群聊最小交集 RAG 护栏与桌面端双轨会议纪要，确保 AI 检索永不越权。",
+      twitterTitle: "Zero-Leak Enterprise Private Knowledge Base — FDBase Solution",
+      twitterDescription:
+        "Mirror Feishu Docs, Notion, and Confluence ACLs with public #channel minimal-intersection RAG guardrails and local meeting capture.",
+      jsonLd: {
+        "@type": "SoftwareApplication",
+        name: "FDBase Zero-Leak Enterprise Private Knowledge Base Solution",
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Linux, macOS, Windows, Android, iOS, Web",
+        softwareVersion: "0.8.0",
+        license: "https://www.apache.org/licenses/LICENSE-2.0",
+        codeRepository: "https://github.com/fdbase/plugins",
+        description:
+          "ACL-mirrored enterprise knowledge base combining Feishu Docs, Notion, and Confluence connectors with public-channel RAG isolation.",
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
+      },
+    },
+  ],
+]);
+
+const COMPARE_OVERVIEW_SEO: StaticRouteSeoConfig = {
+  canonicalPath: "/compare",
+  title: "选型对比 — FDBase",
+  description:
+    "坦诚、基于工程事实的架构选型对比：对比 Palantir Foundry、Dify / n8n / Coze 工作流工具，以及飞书 / 钉钉 / Slack 办公协同生态。",
+  twitterTitle: "FDBase Honest Architecture Comparisons",
+  twitterDescription:
+    "Engineering-grounded comparisons of FDBase vs Palantir Foundry, Dify/n8n/Coze workflow builders, and how FDBase complements Feishu, DingTalk, and Slack.",
+  jsonLd: {
+    "@type": "CollectionPage",
+    name: "FDBase Honest Architecture Comparisons",
+    description:
+      "Honest architectural comparisons covering deployment footprint, data sovereignty, HITL action governance, and best-fit scenarios.",
+    hasPart: [
+      {
+        "@type": "TechArticle",
+        name: "FDBase vs Palantir Foundry",
+        url: `${SITE_ORIGIN}/compare/foundry`,
+      },
+      {
+        "@type": "TechArticle",
+        name: "FDBase vs Dify / n8n / Coze",
+        url: `${SITE_ORIGIN}/compare/workflow`,
+      },
+      {
+        "@type": "TechArticle",
+        name: "FDBase with Feishu / DingTalk / Slack",
+        url: `${SITE_ORIGIN}/compare/im`,
+      },
+    ],
+  },
+};
+
+const COMPARE_BY_SLUG = new Map<string, StaticRouteSeoConfig>([
+  [
+    "foundry",
+    {
+      canonicalPath: "/compare/foundry",
+      title: "FDBase vs Palantir Foundry — 坦诚架构对比",
+      description:
+        "何时选择 Palantir Foundry，何时选择 Apache-2.0 单二进制 Go + 标准 PostgreSQL 17、512 MB 内存即可运行的 FDBase 开源企业数据本体基座。",
+      twitterTitle: "FDBase vs Palantir Foundry — Honest Comparison",
+      twitterDescription:
+        "Compare enterprise ontology architecture, deployment footprint, Apache-2.0 sovereignty, and total cost between FDBase and Palantir Foundry.",
+      jsonLd: {
+        "@type": "TechArticle",
+        name: "FDBase vs Palantir Foundry — Honest Architecture Comparison",
+        headline: "FDBase vs Palantir Foundry",
+        description:
+          "Engineering-grounded comparison of Palantir Foundry and FDBase across ontology modeling, PostgreSQL 17 simplicity, licensing, and FDE delivery.",
+        about: ["FDBase", "Palantir Foundry"],
+      },
+    },
+  ],
+  [
+    "workflow",
+    {
+      canonicalPath: "/compare/workflow",
+      title: "FDBase vs Dify / n8n / Coze — 坦诚架构对比",
+      description:
+        "对比 Prompt/工作流编排工具与 OS 级企业数据本体、双 UID 安全微核、原生客户端和可升级 `.fdbpkg` 行业精装包，并说明何时互补或替代。",
+      twitterTitle: "FDBase vs Dify / n8n / Coze — Honest Comparison",
+      twitterDescription:
+        "Understand where workflow builders shine and when you need FDBase's enterprise data ontology, Dual-UID security kernel, and HITL governance.",
+      jsonLd: {
+        "@type": "TechArticle",
+        name: "FDBase vs Dify / n8n / Coze — Honest Architecture Comparison",
+        headline: "FDBase vs Dify, n8n & Coze",
+        description:
+          "Architectural comparison between AI workflow orchestrators (Dify, n8n, Coze) and FDBase's enterprise data ontology and action kernel.",
+        about: ["FDBase", "Dify", "n8n", "Coze"],
+      },
+    },
+  ],
+  [
+    "im",
+    {
+      canonicalPath: "/compare/im",
+      title: "FDBase 与飞书 / 钉钉 / Slack — 协同架构对比",
+      description:
+        "FDBase 不是替代你的办公 IM，而是把飞书、钉钉、Slack 变成轻量交互前端与知识源，让企业本体、审批和 AI 行动治理留在你自己的 PostgreSQL 中。",
+      twitterTitle: "FDBase with Feishu / DingTalk / Slack — Architecture Guide",
+      twitterDescription:
+        "FDBase complements Feishu, DingTalk, and Slack as thin chat front-ends while keeping enterprise ontology, HITL approvals, and audit trails in your PG17.",
+      jsonLd: {
+        "@type": "TechArticle",
+        name: "FDBase with Feishu / DingTalk / Slack — Honest Architecture Comparison",
+        headline: "FDBase with Feishu, DingTalk & Slack",
+        description:
+          "How FDBase turns existing workplace IM platforms into thin approval and query front-ends without surrendering enterprise data sovereignty.",
+        about: ["FDBase", "Feishu", "DingTalk", "Slack"],
+      },
+    },
+  ],
+]);
+
+const WAVE2_STATIC_ROUTES = new Map<string, StaticRouteSeoConfig>([
+  [
+    "/playground",
+    {
+      canonicalPath: "/playground",
+      title: "30 秒零登录交互演练场 — FDBase Playground",
+      description:
+        "无需登录即可在浏览器亲手体验 FDBase 两大护城河：公开群聊防泄密与 HITL 人工审批回写闭环，以及 L4 行业精装升级永不覆盖 L5 租户定制。",
+      twitterTitle: "FDBase 30-Second Interactive Playground (Zero Login)",
+      twitterDescription:
+        "Test FDBase's public #channel RAG guardrail, HITL ERP writeback approval loop, and non-destructive L4/L5 overlay upgrades right in your browser.",
+      jsonLd: {
+        "@type": "WebApplication",
+        name: "FDBase Interactive Ontology & HITL Playground",
+        applicationCategory: "DeveloperApplication",
+        operatingSystem: "Web",
+        softwareVersion: "0.8.0",
+        license: "https://www.apache.org/licenses/LICENSE-2.0",
+        description:
+          "Zero-login browser playground demonstrating FDBase's public #channel minimal-intersection RAG guard, HITL approval audit loop, and RFC 7396 overlay upgrades.",
+        featureList: [
+          "Public #channel minimal-intersection RAG guard simulator",
+          "HITL ERP writeback approval card and immutable audit ledger",
+          "RFC 7396 Base <- Fit-Out <- Tenant Overlay zero-overwrite upgrade & rollback simulator",
+        ],
+        offers: {
+          "@type": "Offer",
+          price: "0",
+          priceCurrency: "USD",
+        },
+      },
+    },
+  ],
+  [
+    "/security",
+    {
+      canonicalPath: "/security",
+      title: "企业信息安全评审单 — FDBase Security",
+      description:
+        "面向企业 InfoSec 与 CTO 的单页可打印安全评审单：双 UID 10001/10002 隔离、OSP/PSP 与 HITL 门禁、双层 Ed25519 与 Cosign/SLSA/SBOM 供应链验证及零遥测承诺。",
+      twitterTitle: "FDBase Enterprise Security & InfoSec Review Packet",
+      twitterDescription:
+        "Print-ready security dossier covering Dual-UID 10001/10002 isolation, OSP/PSP & HITL guardrails, Ed25519 + Cosign/SLSA/SBOM verification, and zero telemetry.",
+      jsonLd: {
+        "@type": "TechArticle",
+        name: "FDBase Enterprise Security & InfoSec Review Packet",
+        headline: "FDBase Enterprise Security Review Packet",
+        description:
+          "Verifiable enterprise security architecture covering Dual-UID process isolation, PostgreSQL 17 Space ACL, HITL approvals, Ed25519 signed updates, Cosign/SLSA/SBOM, and zero telemetry.",
+      },
+    },
+  ],
+  [
+    "/changelog",
+    {
+      canonicalPath: "/changelog",
+      title: "更新日志 — FDBase Changelog",
+      description:
+        "追踪 FDBase 开源矩阵、核心微核、Open Enterprise Ontology、ADR-0005 扩展生态、桌面端与原生移动端各版本的工程里程碑与签名发布动态。",
+      twitterTitle: "FDBase Engineering Changelog & Releases",
+      twitterDescription:
+        "Chronological release milestones across the 7-repository FDBase Apache-2.0 matrix, signed registry, and live stable manifest feed.",
+      jsonLd: {
+        "@type": "WebPage",
+        name: "FDBase Engineering Changelog",
+        description:
+          "Chronological engineering release log for FDBase v0.8.0, v0.7.0, v0.6.0, and v0.5.0 with Atom/RSS feeds.",
+        mainEntity: {
+          "@type": "SoftwareApplication",
+          name: "FDBase",
+          softwareVersion: "0.8.0",
+          url: `${SITE_ORIGIN}/`,
+        },
+      },
+    },
+  ],
+  [
+    "/fde",
+    {
+      canonicalPath: "/fde",
+      title: "FDE 伙伴与行业交付中心 — FDBase",
+      description:
+        "连接前置部署工程师（FDE）、行业顾问与企业团队：一次封装行业 `.fdbpkg` 精装包即可在多家客户零分叉交付，或直达 FDE 学院学习认证。",
+      twitterTitle: "FDBase FDE Partner & Turnkey Delivery Hub",
+      twitterDescription:
+        "Dual-track hub for Forward Deployed Engineers building reusable .fdbpkg industry Fit-Outs and enterprise teams comparing free self-hosting with FDE delivery.",
+      jsonLd: {
+        "@type": "WebPage",
+        name: "FDBase Forward Deployed Engineer (FDE) Partner & Delivery Hub",
+        description:
+          "Connect Forward Deployed Engineers and enterprise teams around Apache-2.0 self-hosting, reusable .fdbpkg industry Fit-Outs, and FDE Academy training.",
+      },
+    },
+  ],
+  [
+    "/docs",
+    {
+      canonicalPath: "/docs",
+      title: "快速上手文档 — FDBase Docs",
+      description:
+        "5 篇高频实战指南：60 秒私有部署、安装首个知识库/IM 连接器、套用行业精装包并保留 L5 定制、配对桌面/移动端，以及构建与签名自定义 `.fdbpkg`。",
+      twitterTitle: "FDBase Quickstart Documentation & Guides",
+      twitterDescription:
+        "Five practical quickstart guides covering 60-second Docker self-hosting, connectors, Fit-Out packs, native clients, and building signed .fdbpkg extensions.",
+      jsonLd: {
+        "@type": "TechArticle",
+        name: "FDBase Quickstart Documentation",
+        headline: "FDBase Quickstart Guides & Reference",
+        description:
+          "Step-by-step quickstart documentation for deploying FDBase, installing verified extensions, applying industry Fit-Outs, pairing clients, and publishing signed .fdbpkg artifacts.",
+      },
+    },
+  ],
+]);
+
 export function resolveRouteSeo(rawPathname: string): RouteSeoMetadata | null {
   const pathname = normalizePathname(rawPathname);
+
+  const staticWave2 = WAVE2_STATIC_ROUTES.get(pathname);
+  if (staticWave2) {
+    return toRouteSeo(staticWave2);
+  }
+
+  if (pathname === "/solutions") {
+    return toRouteSeo(SOLUTIONS_OVERVIEW_SEO);
+  }
+
+  if (pathname.startsWith("/solutions/")) {
+    const slug = parseSingleSubSlug(pathname, "/solutions/");
+    const matched = slug ? SOLUTIONS_BY_SLUG.get(slug) : undefined;
+    if (matched) {
+      return toRouteSeo(matched);
+    }
+    return toRouteSeo(SOLUTIONS_OVERVIEW_SEO);
+  }
+
+  if (pathname === "/compare") {
+    return toRouteSeo(COMPARE_OVERVIEW_SEO);
+  }
+
+  if (pathname.startsWith("/compare/")) {
+    const slug = parseSingleSubSlug(pathname, "/compare/");
+    const matched = slug ? COMPARE_BY_SLUG.get(slug) : undefined;
+    if (matched) {
+      return toRouteSeo(matched);
+    }
+    return toRouteSeo(COMPARE_OVERVIEW_SEO);
+  }
 
   if (pathname === "/") {
     const title = "FDBase — 让 AI 真正帮公司干活";

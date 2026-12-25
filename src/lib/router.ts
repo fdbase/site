@@ -4,8 +4,23 @@ export type SiteRoute =
   | { name: "home" }
   | { name: "extensions" }
   | { name: "extension-detail"; slug: string }
+  | { name: "solutions"; slug?: string }
+  | { name: "playground" }
+  | { name: "compare"; slug?: string }
   | { name: "download" }
-  | { name: "architecture" };
+  | { name: "architecture" }
+  | { name: "security" }
+  | { name: "changelog" }
+  | { name: "fde" }
+  | { name: "docs" };
+
+function decodeSlugSegment(segment: string): string {
+  try {
+    return decodeURIComponent(segment);
+  } catch {
+    return segment;
+  }
+}
 
 export function normalizePathname(raw: string): string {
   const pathOnly = raw.split(/[?#]/)[0] || "/";
@@ -22,22 +37,50 @@ export function parseRoute(rawPathname: string): SiteRoute {
   if (pathname === "/extensions") {
     return { name: "extensions" };
   }
+  if (pathname.startsWith("/extensions/")) {
+    const rest = pathname.slice("/extensions/".length);
+    if (rest && !rest.includes("/")) {
+      return { name: "extension-detail", slug: decodeSlugSegment(rest) };
+    }
+  }
+  if (pathname === "/solutions") {
+    return { name: "solutions" };
+  }
+  if (pathname.startsWith("/solutions/")) {
+    const rest = pathname.slice("/solutions/".length);
+    if (rest && !rest.includes("/")) {
+      return { name: "solutions", slug: decodeSlugSegment(rest) };
+    }
+  }
+  if (pathname === "/playground") {
+    return { name: "playground" };
+  }
+  if (pathname === "/compare") {
+    return { name: "compare" };
+  }
+  if (pathname.startsWith("/compare/")) {
+    const rest = pathname.slice("/compare/".length);
+    if (rest && !rest.includes("/")) {
+      return { name: "compare", slug: decodeSlugSegment(rest) };
+    }
+  }
   if (pathname === "/download") {
     return { name: "download" };
   }
   if (pathname === "/architecture") {
     return { name: "architecture" };
   }
-
-  if (pathname.startsWith("/extensions/")) {
-    const rest = pathname.slice("/extensions/".length);
-    if (rest && !rest.includes("/")) {
-      try {
-        return { name: "extension-detail", slug: decodeURIComponent(rest) };
-      } catch {
-        return { name: "extension-detail", slug: rest };
-      }
-    }
+  if (pathname === "/security") {
+    return { name: "security" };
+  }
+  if (pathname === "/changelog") {
+    return { name: "changelog" };
+  }
+  if (pathname === "/fde") {
+    return { name: "fde" };
+  }
+  if (pathname === "/docs") {
+    return { name: "docs" };
   }
 
   return { name: "home" };

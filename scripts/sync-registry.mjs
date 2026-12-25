@@ -181,8 +181,8 @@ export type RegistryTier = "tier1" | "tier2" | "tier3";
 
 export interface RegistryArtifact {
   url: string;
-  sha256: string;
-  sizeBytes: number;
+  sha256: string | null;
+  sizeBytes: number | null;
   maxSizeBytes?: number;
 }
 
@@ -197,6 +197,7 @@ export interface RegistryEntry {
   status: string;
   certification?: string;
   category?: string;
+  templateKind?: string;
   scope?: string;
   license: string;
   repository: string;
@@ -207,7 +208,7 @@ export interface RegistryEntry {
   requiresPlugins?: string[];
   artifacts?: {
     fdbpkg?: RegistryArtifact | Record<string, RegistryArtifact>;
-    oci?: { image: string; digest: string };
+    oci?: { image: string; digest: string | null };
   };
 }
 

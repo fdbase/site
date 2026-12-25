@@ -5,8 +5,8 @@ export type RegistryTier = "tier1" | "tier2" | "tier3";
 
 export interface RegistryArtifact {
   url: string;
-  sha256: string;
-  sizeBytes: number;
+  sha256: string | null;
+  sizeBytes: number | null;
   maxSizeBytes?: number;
 }
 
@@ -21,6 +21,7 @@ export interface RegistryEntry {
   status: string;
   certification?: string;
   category?: string;
+  templateKind?: string;
   scope?: string;
   license: string;
   repository: string;
@@ -31,7 +32,7 @@ export interface RegistryEntry {
   requiresPlugins?: string[];
   artifacts?: {
     fdbpkg?: RegistryArtifact | Record<string, RegistryArtifact>;
-    oci?: { image: string; digest: string };
+    oci?: { image: string; digest: string | null };
   };
 }
 
@@ -42,7 +43,7 @@ export interface RegistrySnapshot {
 }
 
 export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
-  "generatedAt": "2026-12-25T17:28:32+08:00",
+  "generatedAt": "2026-12-25T20:25:06+08:00",
   "source": "https://fdbase.com/registry/index.json",
   "entries": [
     {
@@ -791,7 +792,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-conn-feishu-docs",
       "slug": "ext-conn-feishu-docs",
-      "version": "0.10.1",
+      "version": "0.12.0",
       "minHostVersion": "0.8.0",
       "tier": "tier2",
       "status": "published",
@@ -819,24 +820,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-feishu-docs-0.10.1-linux-amd64.fdbpkg",
-            "sha256": "4c6f3c70e3330b6aa98d239035a20c5104a65e600ab56f876eb0b24ea066f06f",
-            "sizeBytes": 2971604
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-feishu-docs-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "ebc42189d3ff7d03c0bdd39391721141631f902db65191194c33d658dd9dc89a",
+            "sizeBytes": 3003224
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-feishu-docs-0.10.1-linux-arm64.fdbpkg",
-            "sha256": "f8ed4ef9ffd2c561e3d3f1585ef11ffa4be10a42129bcb13a9fba45de4c570f7",
-            "sizeBytes": 2678539
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-feishu-docs-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "728ff8105c384658f4ea4cb264229cf50376c398c85f5c8eafcc931dc3a7d0cb",
+            "sizeBytes": 2706646
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-feishu-docs-0.10.1-darwin-arm64.fdbpkg",
-            "sha256": "bf0e0cf0daac55aca3f5fc70dc12ae53531e39caf911fe9d9bad9373e118c913",
-            "sizeBytes": 2766314
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-feishu-docs-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "fc50a735d459fdad1ba943d3c8658a437a4c6729ed0c7c3b9aa4240460039bc8",
+            "sizeBytes": 2797177
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-conn-feishu-docs:0.10.1",
-          "digest": "sha256:3d09131a8407d98766b741b997c4ce66b6cbc8b3275c9674a0dd16e2862e8adf"
+          "image": "ghcr.io/fdbase/ext-conn-feishu-docs:0.12.0",
+          "digest": "sha256:5b486a400926da39ec05cf40318e605c5dae621426235ebcf824ff9fe5f52954"
         }
       }
     },
@@ -1114,7 +1115,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-conn-notion",
       "slug": "ext-conn-notion",
-      "version": "0.10.1",
+      "version": "0.12.0",
       "minHostVersion": "0.8.0",
       "tier": "tier2",
       "status": "published",
@@ -1132,8 +1133,8 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
         "zh-CN": "Notion"
       },
       "description": {
-        "en": "Sync Notion pages and databases so team knowledge stays ready for AI.",
-        "zh-CN": "同步 Notion 页面与数据库。"
+        "en": "Sync Notion pages and databases with full block-tree rendering and offline Notion export ZIP import.",
+        "zh-CN": "高保真同步 Notion 全块树页面与数据库，并支持 Notion 离线导出 ZIP 安全导入。"
       },
       "egressDomains": [
         "api.notion.com",
@@ -1142,24 +1143,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-notion-0.10.1-linux-amd64.fdbpkg",
-            "sha256": "31f2af182dd5ab24c5f45ac359a24e5357b1200985738d73bc0543efff7c4db3",
-            "sizeBytes": 2971883
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-notion-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "6c1c3833f961c1d8b08b965055147270f35321afd7b82647ff72c552fb3ebdb6",
+            "sizeBytes": 3067290
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-notion-0.10.1-linux-arm64.fdbpkg",
-            "sha256": "6541a7c1e675ecbb2b2fedd599ceee8ca462dfce98152e39ea49b03f539b4a59",
-            "sizeBytes": 2677411
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-notion-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "555b6c5903aba693b6347ebece64af098d5a94ba1c5e14d8cdb46f9816e34ff6",
+            "sizeBytes": 2760878
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.10.1/ext-conn-notion-0.10.1-darwin-arm64.fdbpkg",
-            "sha256": "d13b741fc5902fbfb1c40a73e3e75577607bb3c74549ff327e53afb2aeaa7484",
-            "sizeBytes": 2765022
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-conn-notion-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "852a00cbfc9fa8a91ed4e02d96ce6917353ffcc31a7312b67866387493c6d3b9",
+            "sizeBytes": 2856088
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-conn-notion:0.10.1",
-          "digest": "sha256:2f86d53d713ad0f6b3703580e3d64522c6335a12fe3af49ef241c57cc38b049e"
+          "image": "ghcr.io/fdbase/ext-conn-notion:0.12.0",
+          "digest": "sha256:96b17564d3127c5c6928a5c206988e30a1acfbab38af48b05d432edb91b276d4"
         }
       }
     },
@@ -1168,10 +1169,10 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-doc",
       "slug": "ext-doc",
-      "version": "0.1.0",
+      "version": "0.12.0",
       "minHostVersion": "0.10.0",
       "tier": "tier2",
-      "status": "upcoming",
+      "status": "published",
       "certification": "gold",
       "category": "office",
       "license": "Apache-2.0",
@@ -1186,27 +1187,31 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
         "zh-CN": "富块文档工作台"
       },
       "description": {
-        "en": "Feishu/Notion-grade pure Apache-2.0 rich block document plugin with flat Block Map, Base62 Fractional Indexing, lossless .fdbdoc.md sync, block-level three-way merge, and zero-WebView mobile Tone IR.",
-        "zh-CN": "纯 Apache-2.0 飞书/Notion 级富块文档插件：支持扁平 Block Map、Base62 Fractional Indexing、.fdbdoc.md 双向无损同步、块级乐观锁三方合并与移动端零 WebView Tone IR 渲染。"
+        "en": "Feishu/Notion-grade pure Apache-2.0 rich block document plugin with flat Block Map, Base62 Fractional Indexing, lossless .fdbdoc.md sync, pure Go y-protocols binary relay realtime collaboration (Hot CRDT / Cold .fdbdoc.md), block-level three-way merge, and zero-WebView mobile Tone IR.",
+        "zh-CN": "纯 Apache-2.0 飞书/Notion 级富块文档插件：支持扁平 Block Map、Base62 Fractional Indexing、.fdbdoc.md 双向无损同步、纯 Go y-protocols 二进制帧透明中继实时协同（Hot CRDT / Cold .fdbdoc.md 状态机）、块级乐观锁三方合并与移动端零 WebView Tone IR 渲染。"
       },
       "egressDomains": [],
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/ext-doc/v0.1.0/ext-doc-0.1.0-linux-amd64.fdbpkg",
-            "sha256": "3ef1d99a33a58c917b15b49abcc38bb2c9e2a8536dfbe3130df1bf35814d1c1d",
-            "sizeBytes": 3553542
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-doc-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "c4085aa3b7ba05e53df3c838be6d3171f409315317cc580239893611a6b8f673",
+            "sizeBytes": 3314621
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/ext-doc/v0.1.0/ext-doc-0.1.0-linux-arm64.fdbpkg",
-            "sha256": "af2348120dd0a939c7bf002b026a521eb6f3ea820b7fd477dbdaa1534d85de70",
-            "sizeBytes": 3192517
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-doc-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "107f51f021d3ae02a44bbc955c7fd9f0199e7ef6eacba5f0b487a737abbb0054",
+            "sizeBytes": 2986390
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/ext-doc/v0.1.0/ext-doc-0.1.0-darwin-arm64.fdbpkg",
-            "sha256": "0df01a4222c8cbec8eddc21c2adfd4014787b435eb49468b3dbed61a01d302e9",
-            "sizeBytes": 3315022
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-doc-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "5d627e88487a1060b6217576f3ed2d98fc0d21c603f02077e397c9e4a1553bf9",
+            "sizeBytes": 3087377
           }
+        },
+        "oci": {
+          "image": "ghcr.io/fdbase/ext-doc:0.12.0",
+          "digest": "sha256:07a2d78295cb133ff57fa967fda1d9ceb61712e150916e17dde60bf546fff340"
         }
       }
     },
@@ -1319,6 +1324,57 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
     {
       "schemaVersion": "fdbase.registry.entry/v1",
       "species": "plugin",
+      "id": "fdbase.ext-local-asr",
+      "slug": "ext-local-asr",
+      "version": "0.9.0",
+      "minHostVersion": "0.10.0",
+      "tier": "tier2",
+      "status": "upcoming",
+      "certification": "gold",
+      "category": "asr",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/plugins",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "Local ASR & Speaker Diarization",
+        "zh-CN": "本地语音转写与声纹引擎"
+      },
+      "description": {
+        "en": "Privacy-first local speech-to-text, 192d CAM++ speaker diarization, 0.1s zero-GPU reprocessing, and vocabulary evolution plugin supporting Mac Tier C (zero resident VRAM) sidecars and Linux GPU Tier D OCI containers over ext/wire v2.",
+        "zh-CN": "隐私优先的本地语音转写、192 维 CAM++ 声纹分离、0.1 秒零 GPU 重处理与词库自进化插件，通过 ext/wire v2 双形态支持 Mac Tier C 零常驻显存 Sidecar 与 Linux GPU Tier D OCI 容器。"
+      },
+      "egressDomains": [],
+      "artifacts": {
+        "fdbpkg": {
+          "linux-amd64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-local-asr-0.9.0-linux-amd64.fdbpkg",
+            "sha256": null,
+            "sizeBytes": null
+          },
+          "linux-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-local-asr-0.9.0-linux-arm64.fdbpkg",
+            "sha256": null,
+            "sizeBytes": null
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-local-asr-0.9.0-darwin-arm64.fdbpkg",
+            "sha256": null,
+            "sizeBytes": null
+          }
+        },
+        "oci": {
+          "image": "ghcr.io/fdbase/ext-local-asr:0.9.0",
+          "digest": null
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "plugin",
       "id": "fdbase.ext-matrix-extractor",
       "slug": "ext-matrix-extractor",
       "version": "0.11.0",
@@ -1423,7 +1479,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-office-tools",
       "slug": "ext-office-tools",
-      "version": "0.11.0",
+      "version": "0.12.0",
       "minHostVersion": "0.10.0",
       "tier": "tier2",
       "status": "published",
@@ -1448,24 +1504,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-office-tools-0.11.0-linux-amd64.fdbpkg",
-            "sha256": "c7a5a688cfdc65ad8b24614a62fbee78af114e866b28da8b41d7ba092b62bdd0",
-            "sizeBytes": 5989253
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-tools-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "24466f6e7ad9e2dacf04990c165cec41764a57fce998c634756bc7ace9a59c54",
+            "sizeBytes": 5989250
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-office-tools-0.11.0-linux-arm64.fdbpkg",
-            "sha256": "ba82d145d1cecbf53c0c97fb9310dee0f2890f1f52f20c34ffdcb961a4cd151f",
-            "sizeBytes": 5428012
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-tools-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "ebb252e1b7e9fd72ab462c9ae3d224ecabd842607d100f4a25302a5da3b0d0b1",
+            "sizeBytes": 5427991
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/v0.11.0/ext-office-tools-0.11.0-darwin-arm64.fdbpkg",
-            "sha256": "f8a8687e14e50e797f6c41111aca026abe4645189ec607176749b06fb783a358",
-            "sizeBytes": 5641343
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-office-tools-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "43c11131478edefc07af7f20b64424640614378da636e04c42b2021a3497ddb6",
+            "sizeBytes": 5641352
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/ext-office-tools:0.11.0",
-          "digest": "sha256:147853640a1e1acf3ddc1cf7ab89bc580c9fdc4af20eb86899754b03ea1c56e0"
+          "image": "ghcr.io/fdbase/ext-office-tools:0.12.0",
+          "digest": "sha256:4a2cf19b2a8d112ea45bece6a06ca2d4d1265d8464550d731b5c6a83ade1b252"
         }
       }
     },
@@ -1731,12 +1787,63 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
     {
       "schemaVersion": "fdbase.registry.entry/v1",
       "species": "plugin",
-      "id": "fdbase.ext-slides",
-      "slug": "ext-slides",
-      "version": "0.1.0",
+      "id": "fdbase.ext-sheet",
+      "slug": "ext-sheet",
+      "version": "0.12.0",
       "minHostVersion": "0.10.0",
       "tier": "tier2",
-      "status": "upcoming",
+      "status": "published",
+      "certification": "gold",
+      "category": "office",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/plugins",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "Freeform Spreadsheet",
+        "zh-CN": "自由测算表"
+      },
+      "description": {
+        "en": "Pure Apache-2.0 freeform spreadsheet and financial modeling engine built on Univer Core IWorkbookData (.fdbsheet.json), bidirectional excelize/v2 .xlsx conversion, ext-tables promotion & live =FDB_TABLE() references, headless formula evaluation, and zero-WebView mobile Tone IR.",
+        "zh-CN": "纯 Apache-2.0 自由测算表与财务建模引擎：基于 Univer 开源内核标准 IWorkbookData（.fdbsheet.json），提供 excelize/v2 .xlsx 双向专项转换、与 ext-tables 选区一键晋升多维表及 =FDB_TABLE() 活数据引用、无头公式重算与移动端零 WebView Tone IR 渲染。"
+      },
+      "egressDomains": [],
+      "artifacts": {
+        "fdbpkg": {
+          "linux-amd64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-sheet-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "a27c5b4fa401daba7da0668d52f54d1de7b71d83e8114fdfff2c6e3a9c427274",
+            "sizeBytes": 6188606
+          },
+          "linux-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-sheet-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "39af38ec5285fae0a000425a2c238e42215db8dd205c4206c7d28e37aa933553",
+            "sizeBytes": 5609098
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-sheet-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "4e33ee3034dd7539e19f415b29c5a0983bf60bfb5d1ea34e9063269f839a19ee",
+            "sizeBytes": 5837222
+          }
+        },
+        "oci": {
+          "image": "ghcr.io/fdbase/ext-sheet:0.12.0",
+          "digest": "sha256:dc56b144e3aec26048e629ea0025341899c9ee7726051d2abf19b5360e38a80d"
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "plugin",
+      "id": "fdbase.ext-slides",
+      "slug": "ext-slides",
+      "version": "0.12.0",
+      "minHostVersion": "0.10.0",
+      "tier": "tier2",
+      "status": "published",
       "certification": "gold",
       "category": "office",
       "license": "Apache-2.0",
@@ -1758,20 +1865,134 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/ext-slides/v0.1.0/ext-slides-0.1.0-linux-amd64.fdbpkg",
-            "sha256": "04d1f090e719d55eed9d56ed1cf30c79e364b70f4d09cff5d780d1465dadb469",
-            "sizeBytes": 3544041
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-slides-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "90475cb94cdef6f8485b0a721697d2e876fd6b44555b08b83f0e8c8d0e4d9a7f",
+            "sizeBytes": 3236724
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/ext-slides/v0.1.0/ext-slides-0.1.0-linux-arm64.fdbpkg",
-            "sha256": "55caf6a07b62ec537e3a87b25ca3b06761086b56a45694a97e14a69e1ef059b0",
-            "sizeBytes": 3184739
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-slides-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "a3177a8777ce2fd9e5ee7545a203b4389e4b4c6da886b9e80194b393949d64a1",
+            "sizeBytes": 2918592
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/ext-slides/v0.1.0/ext-slides-0.1.0-darwin-arm64.fdbpkg",
-            "sha256": "5f6e190870f4887d9949b666f15dc5bfd360af9a6c994c72971e079f2d7e9896",
-            "sizeBytes": 3307990
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-slides-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "5f2769c1af9d67b3b6e2d5a4ab6790809201cbf951ca09ffc1eb80741e69b6a9",
+            "sizeBytes": 3016305
           }
+        },
+        "oci": {
+          "image": "ghcr.io/fdbase/ext-slides:0.12.0",
+          "digest": "sha256:aea724bb71d94e82447e6a4884fee1b67d84672facdfe3931c34330f791c3fa6"
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "plugin",
+      "id": "fdbase.ext-tencent-meeting",
+      "slug": "ext-tencent-meeting",
+      "version": "0.2.0",
+      "minHostVersion": "0.10.0",
+      "tier": "tier2",
+      "status": "published",
+      "certification": "gold",
+      "category": "connector",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/plugins",
+      "platforms": [
+        "web",
+        "desktop"
+      ],
+      "name": {
+        "en": "Tencent Meeting Importer",
+        "zh-CN": "腾讯会议导入插件"
+      },
+      "description": {
+        "en": "Import Tencent Meeting transcripts, AI minutes, and recordings into Spaces and Meetings.",
+        "zh-CN": "多通道导入腾讯会议逐字稿、AI 纪要与录制到知识库及会议中心。"
+      },
+      "egressDomains": [
+        "api.meeting.qq.com",
+        "meeting.tencent.com",
+        "work.medialab.qq.com",
+        "*.meeting.qq.com",
+        "*.cos.ap-guangzhou.myqcloud.com",
+        "*.cos.ap-shanghai.myqcloud.com",
+        "*.cos.ap-beijing.myqcloud.com",
+        "*.myqcloud.com"
+      ],
+      "artifacts": {
+        "fdbpkg": {
+          "linux-amd64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/ext-tencent-meeting/v0.2.0/ext-tencent-meeting-0.2.0-linux-amd64.fdbpkg",
+            "sha256": "68205c6a3bfc556cd952007fa28bc23d9905fdebb2eca7880a268701f53612fb",
+            "sizeBytes": 4548306
+          },
+          "linux-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/ext-tencent-meeting/v0.2.0/ext-tencent-meeting-0.2.0-linux-arm64.fdbpkg",
+            "sha256": "9a415fcc13e37e72417463ea00507b07985c53bb01fdd2ae9c8a7227c7e3e20b",
+            "sizeBytes": 4112637
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/ext-tencent-meeting/v0.2.0/ext-tencent-meeting-0.2.0-darwin-arm64.fdbpkg",
+            "sha256": "ce76ea594110148811132bdccb0210cfee13a311401632dd793aba5758b42c16",
+            "sizeBytes": 4282134
+          }
+        },
+        "oci": {
+          "image": "ghcr.io/fdbase/ext-tencent-meeting:0.2.0",
+          "digest": "sha256:aa85d453a53b332cdbd1db9f3ce813260486c14790d6e5bcab600529e770311e"
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "plugin",
+      "id": "fdbase.ext-webhook-ingest",
+      "slug": "ext-webhook-ingest",
+      "version": "0.10.0",
+      "minHostVersion": "0.10.0",
+      "tier": "tier2",
+      "status": "upcoming",
+      "certification": "gold",
+      "category": "audio_bridge",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/plugins",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "Universal Webhook & Omi Voice Ingest",
+        "zh-CN": "通用语音 Webhook 与 Omi 硬件接入"
+      },
+      "description": {
+        "en": "Pure-software inbound webhook receiver and Tier 1 Ed25519 declarative device card verifier for Omi open-source wearables, third-party voice recorders, and custom transcript/audio bridges, delivering deduplicated sessions and env32:v1 audio fingerprints to FDBase meetings.",
+        "zh-CN": "纯软件入站语音 Webhook 接收器与 Tier 1 Ed25519 声明式设备卡验签插件，原生兼容 Omi 开源硬件、第三方录音 App 与录音笔中转，支持 HMAC 防重放验签、音频魔数校验、env32:v1 包络指纹计算及 FDBase 跨端会议会话标准化投递。"
+      },
+      "egressDomains": [],
+      "artifacts": {
+        "fdbpkg": {
+          "linux-amd64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-webhook-ingest-0.10.0-linux-amd64.fdbpkg",
+            "sha256": null,
+            "sizeBytes": null
+          },
+          "linux-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-webhook-ingest-0.10.0-linux-arm64.fdbpkg",
+            "sha256": null,
+            "sizeBytes": null
+          },
+          "darwin-arm64": {
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-webhook-ingest-0.10.0-darwin-arm64.fdbpkg",
+            "sha256": null,
+            "sizeBytes": null
+          }
+        },
+        "oci": {
+          "image": "ghcr.io/fdbase/ext-webhook-ingest:0.10.0",
+          "digest": null
         }
       }
     },
@@ -1780,10 +2001,10 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.ext-whiteboard",
       "slug": "ext-whiteboard",
-      "version": "0.1.0",
+      "version": "0.12.0",
       "minHostVersion": "0.10.0",
       "tier": "tier2",
-      "status": "upcoming",
+      "status": "published",
       "certification": "gold",
       "category": "office",
       "license": "Apache-2.0",
@@ -1805,20 +2026,95 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/ext-whiteboard/v0.1.0/ext-whiteboard-0.1.0-linux-amd64.fdbpkg",
-            "sha256": "022f27414b9e4ecedec8fbfd97c4fa1d6699ca291633f2fa97c70b3589a18e78",
-            "sizeBytes": 3590250
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-whiteboard-0.12.0-linux-amd64.fdbpkg",
+            "sha256": "b95c45a4dd173b22720f56836763347e5dd81b5b3ac6cd64fd873a1eeed841e5",
+            "sizeBytes": 3285528
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/ext-whiteboard/v0.1.0/ext-whiteboard-0.1.0-linux-arm64.fdbpkg",
-            "sha256": "f7c9e5f09ac06fa590c8b5d22e9629af5d74586807d82137004953599ed40f1c",
-            "sizeBytes": 3227349
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-whiteboard-0.12.0-linux-arm64.fdbpkg",
+            "sha256": "df9ce63e3a583cf76f9781a19e13fc8bb7262089de5901432b928fd0a90640de",
+            "sizeBytes": 2958574
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/plugins/releases/download/ext-whiteboard/v0.1.0/ext-whiteboard-0.1.0-darwin-arm64.fdbpkg",
-            "sha256": "7ad68ddfced37bf73ce9d18f1cd077502fbcb71ef410eefbcc8aadefd264a0a5",
-            "sizeBytes": 3350799
+            "url": "https://github.com/fdbase/plugins/releases/download/v0.12.0/ext-whiteboard-0.12.0-darwin-arm64.fdbpkg",
+            "sha256": "5e6ee2f967964b9e63a1a9459b8fab6928e27ed8873bb070e9628408d6ccd418",
+            "sizeBytes": 3059352
           }
+        },
+        "oci": {
+          "image": "ghcr.io/fdbase/ext-whiteboard:0.12.0",
+          "digest": "sha256:5a1e998d8dbcd3c9e47d2cfa716a63cf5864dc0754eecf551760b85cdb9366b4"
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "template",
+      "templateKind": "device_card",
+      "id": "fdbase.card-omi-ble-opus",
+      "slug": "card-omi-ble-opus",
+      "version": "1.0.0",
+      "minHostVersion": "0.10.0",
+      "tier": "tier1",
+      "status": "upcoming",
+      "certification": "gold",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/templates",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "Omi BLE Opus Wearable",
+        "zh-CN": "Omi 蓝牙 Opus 穿戴设备"
+      },
+      "description": {
+        "en": "Zero-code BLE GATT protocol card for open-source BasedHardware Omi devices with Opus streaming, RTC sync, and SD offload.",
+        "zh-CN": "基于 BasedHardware/omi 开源协议的零代码蓝牙说明卡，支持 Opus 实时流、RTC 对时与 SD 卡离线同步。"
+      },
+      "requiresPlugins": [],
+      "artifacts": {
+        "fdbpkg": {
+          "url": "https://github.com/fdbase/templates/releases/download/v0.10.0/card-omi-ble-opus-1.0.0.fdbpkg",
+          "sha256": null,
+          "sizeBytes": null,
+          "maxSizeBytes": 16384
+        }
+      }
+    },
+    {
+      "schemaVersion": "fdbase.registry.entry/v1",
+      "species": "template",
+      "id": "fdbase.meeting-ontology-pack",
+      "slug": "meeting-ontology-pack",
+      "version": "1.0.0",
+      "minHostVersion": "0.10.0",
+      "tier": "tier1",
+      "status": "upcoming",
+      "certification": "gold",
+      "license": "Apache-2.0",
+      "repository": "https://github.com/fdbase/templates",
+      "platforms": [
+        "web",
+        "desktop",
+        "mobile"
+      ],
+      "name": {
+        "en": "Meeting Intelligence & Living Memory",
+        "zh-CN": "企业会议活记忆与本体行动包"
+      },
+      "description": {
+        "en": "Zero-code Tier 1 ontology, cross-meeting review workflows, and four-platform Tone IR cockpit connecting verified meeting transcripts and millisecond quote anchors to HITL-governed commitments, decisions, customer objections, and vocabulary evolution.",
+        "zh-CN": "零代码 Tier 1 会议本体、跨会复盘工作流与四端 Tone IR 驾驶舱模板包，将会议转写与毫秒级原话证据锚点直连受 L1 HITL 审批管控的承诺事项、会议决策、客户异议与词库进化审核闭环。"
+      },
+      "requiresPlugins": [],
+      "artifacts": {
+        "fdbpkg": {
+          "url": "https://github.com/fdbase/templates/releases/download/v0.10.0/meeting-ontology-pack-1.0.0.fdbpkg",
+          "sha256": null,
+          "sizeBytes": null,
+          "maxSizeBytes": 16777216
         }
       }
     },

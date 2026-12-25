@@ -6,8 +6,8 @@
   "workers_dev": false,
   "routes": [
     {
-      "pattern": "ingest.fdbase.com/*",
-      "zone_name": "fdbase.com"
+      "pattern": "ingest.fdbase.com",
+      "custom_domain": true
     }
   ],
   "d1_databases": [

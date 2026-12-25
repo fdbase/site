@@ -28,7 +28,7 @@ export interface DeployTab {
 }
 
 export interface SolutionBridgeCard {
-  slug: "trade" | "sales-crm" | "enterprise-kb";
+  slug: "trade" | "law-firm" | "sales-crm" | "enterprise-kb";
   href: string;
   tag: string;
   title: string;
@@ -42,7 +42,7 @@ export interface SiteCopy {
     home: string;
     extensions: string;
     solutions: string;
-    solutionSlugs: Record<"trade" | "sales-crm" | "enterprise-kb", string>;
+    solutionSlugs: Record<"trade" | "law-firm" | "sales-crm" | "enterprise-kb", string>;
     playground: string;
     compare: string;
     compareSlugs: Record<"foundry" | "workflow" | "im", string>;
@@ -156,6 +156,7 @@ export const LINKS = {
   registry: "https://github.com/fdbase/registry",
   registryFeed: "https://fdbase.com/registry/index.json",
   courses: "https://learn.fdbase.com",
+  businessEmail: "mailto:business@fdbase.com",
   author: "https://chendahuang.com",
 } as const;
 
@@ -177,7 +178,8 @@ export const COPY: Record<Locale, SiteCopy> = {
       extensions: "生态目录 — FDBase",
       solutions: "行业精装样板 — FDBase",
       solutionSlugs: {
-        trade: "外贸数据本体与报价精装 — FDBase 行业样板",
+        trade: "B2B 外贸中后端经营与防飞单商业精装 — FDBase 行业样板房",
+        "law-firm": "律所零信任智能办案与防串权商业精装 — FDBase 行业样板房",
         "sales-crm": "全渠道 B2B 销售与 AI 售前 CRM — FDBase 行业样板",
         "enterprise-kb": "零泄密企业私有知识库与会议沉淀 — FDBase 行业样板",
       },
@@ -252,26 +254,26 @@ export const COPY: Record<Locale, SiteCopy> = {
         {
           slug: "trade",
           href: "/solutions/trade",
-          tag: "外贸 · 本体与报价",
-          title: "外贸企业数据本体与报价精装",
-          detail: "打通 ERP、Excel 与合同 PDF，超限折扣强制人工审批，利润底价按岗位隔离。",
-          cta: "查看精装蓝图",
+          tag: "商业精装 01 · B2B 外贸",
+          title: "外贸中后端经营与防飞单样板房",
+          detail: "底价物理剥敏、超 10% 折扣审批、三单矩阵审单、买家免登录对账与老板 60 秒真实毛利晨报。",
+          cta: "查看 6 张实机截图",
         },
         {
-          slug: "sales-crm",
-          href: "/solutions/sales-crm",
-          tag: "销售 · 全渠道 CRM",
-          title: "全渠道 B2B 销售与 AI 售前跟进",
-          detail: "聚合微信、钉钉、Slack 与 WhatsApp 线索进入多维业务表，AI 拟稿、人工批价。",
-          cta: "查看精装蓝图",
+          slug: "law-firm",
+          href: "/solutions/law-firm",
+          tag: "商业精装 02 · 零信任律所",
+          title: "律所零信任智能办案与合规律所",
+          detail: "案件组物理防串权、直接利冲硬拦截、并购尽调逐页溯源、P0 审限红灯与律师离职零漏庭交接。",
+          cta: "查看 6 张实机截图",
         },
         {
           slug: "enterprise-kb",
           href: "/solutions/enterprise-kb",
-          tag: "知识 · 零泄密 RAG",
+          tag: "开源起步 · 零泄密知识库",
           title: "零泄密企业私有知识库与会议沉淀",
           detail: "同步飞书文档、Notion 与 Confluence 权限，公共群防越权检索，会议双轨本地转写。",
-          cta: "查看精装蓝图",
+          cta: "查看起步蓝图",
         },
       ],
       playgroundBadge: "免登录 · 30 秒体验",
@@ -416,7 +418,8 @@ make dev-server`,
       extensions: "Extensions Directory — FDBase",
       solutions: "Industry Solutions — FDBase",
       solutionSlugs: {
-        trade: "Foreign Trade & Quoting Ontology — FDBase Solutions",
+        trade: "B2B Foreign Trade Operations & Anti-Leakage Fit-Out — FDBase",
+        "law-firm": "Zero-Trust Law Firm Legal Operations Fit-Out — FDBase",
         "sales-crm": "Omnichannel B2B Sales & AI Pre-Sales CRM — FDBase Solutions",
         "enterprise-kb": "Zero-Leak Enterprise Knowledge Base & Meetings — FDBase Solutions",
       },
@@ -491,23 +494,23 @@ make dev-server`,
         {
           slug: "trade",
           href: "/solutions/trade",
-          tag: "Trade · Ontology",
-          title: "Foreign Trade Ontology",
-          detail: "Unify ERP, Excel, and contract PDFs with HITL discount gates and role-masked margins.",
-          cta: "Inspect blueprint",
+          tag: "Commercial Fit-Out 01 · Trade",
+          title: "B2B Foreign Trade Operations",
+          detail: "Physical factory cost masking, >10% discount HITL, 3-doc audit, passwordless buyer portal, and true margin cockpit.",
+          cta: "Inspect 6 live screens",
         },
         {
-          slug: "sales-crm",
-          href: "/solutions/sales-crm",
-          tag: "Sales · Omnichannel",
-          title: "Omnichannel B2B CRM",
-          detail: "Route WeChat, DingTalk, Slack, and WhatsApp leads into live tables with human-approved quotes.",
-          cta: "Inspect blueprint",
+          slug: "law-firm",
+          href: "/solutions/law-firm",
+          tag: "Commercial Fit-Out 02 · Law Firm",
+          title: "Zero-Trust Law Firm Ops",
+          detail: "Chinese-wall group isolation, conflict hard blocks, page-cited DD matrix, P0 deadlines, and zero-miss handovers.",
+          cta: "Inspect 6 live screens",
         },
         {
           slug: "enterprise-kb",
           href: "/solutions/enterprise-kb",
-          tag: "Knowledge · Zero-Leak",
+          tag: "Starter · Zero-Leak KB",
           title: "Zero-Leak Enterprise KB",
           detail: "Mirror Feishu, Notion, and Confluence ACLs with public-channel RAG guards and meeting capture.",
           cta: "Inspect blueprint",

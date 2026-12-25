@@ -8,6 +8,10 @@ import {
   ChevronRight,
   Globe2,
   Layers,
+  Lock,
+  Mail,
+  Scale,
+  Server,
   ShieldCheck,
   Terminal,
   Workflow,
@@ -15,8 +19,13 @@ import {
 import type { MouseEvent } from "react";
 import { useMemo } from "react";
 import { ExtensionIcon } from "../components/ExtensionIcon";
+import { FitoutGallery } from "../components/FitoutGallery";
 import { LINKS, type Locale } from "../content";
 import { getExtensionSummary, getExtensionTitle } from "../data/extensionCopy";
+import {
+  COMMERCIAL_SHOWROOMS,
+  type CommercialFitoutShowroom,
+} from "../data/fitoutShowrooms";
 import {
   getEntryInstallCommand,
   type RegistryEntry,
@@ -36,7 +45,7 @@ export interface SolutionsPageProps {
   onNavigate: (path: string) => void;
 }
 
-type SolutionSlug = "trade" | "sales-crm" | "enterprise-kb";
+type SolutionSlug = "trade" | "law-firm" | "sales-crm" | "enterprise-kb";
 type SwitcherValue = "overview" | SolutionSlug;
 
 const CONTAINER = "mx-auto w-full max-w-[1040px] px-5 sm:px-8";
@@ -83,6 +92,7 @@ interface SolutionMetric {
 
 interface SolutionDefinition {
   slug: SolutionSlug;
+  commercial: boolean;
   profileName: string;
   tabLabel: BilingualText;
   eyebrow: BilingualText;
@@ -105,96 +115,97 @@ interface SolutionDefinition {
 const SOLUTIONS: readonly SolutionDefinition[] = [
   {
     slug: "trade",
-    profileName: "trade-quoting",
-    tabLabel: { zh: "外贸与报价", en: "Foreign Trade" },
-    eyebrow: { zh: "行业精装 01", en: "Fit-Out 01" },
+    commercial: true,
+    profileName: "fitout-foreign-trade",
+    tabLabel: { zh: "1 号外贸精装", en: "Foreign Trade" },
+    eyebrow: { zh: "商业精装 01 · B2B 外贸", en: "Commercial Fit-Out 01 · Trade" },
     title: {
-      zh: "外贸企业数据本体与报价精装",
-      en: "Foreign Trade & Quoting Ontology",
+      zh: "B2B 外贸中后端经营与防飞单商业精装样板房",
+      en: "B2B Foreign Trade Mid/Back-Office & Anti-Leakage Fit-Out",
     },
     subtitle: {
-      zh: "把 ERP 客户档案、Excel 成本表和 PDF 合同连成同一套可核验数据，AI 帮业务员秒出报价，但绝不私自破底价。",
-      en: "Unify ERP customers, Excel cost sheets, and PDF contracts into one governed data layer—so AI drafts quotes fast without ever breaking your margin floor.",
+      zh: "与前端获客营销解耦，死守中后端询盘录单、锁汇报价、工厂底价物理剥敏、超 10% 折扣 L1 审批、多单证矩阵审单、海外买家免登录对账、离职一键交接与老板 60 秒真实毛利闭环。",
+      en: "Decoupled from frontend lead channels—governs inquiry intake, FX-locked quoting, factory cost masking, >10% discount HITL, cross-doc auditing, passwordless buyer reconciliation, atomic handover, and executive true-margin reporting on your own server.",
     },
     cardSummary: {
-      zh: "打通客户、SKU 成本、历史合同与汇率利润测算，超过折扣红线自动暂停等待财务与经理拍板。",
-      en: "Connect customers, SKU costs, contracts, and margin checks—with automatic human approval before risky discounts go out.",
+      zh: "内置 7 张强类型外贸多维表、4 个受控审批动作、6 大旗舰插件与 4 角色防飞单隔离，80% 通用骨架 + 20% L5 软装 1–2 周私有化交付。",
+      en: "7 strongly-typed trade tables, 4 governed actions, 6 flagship plugins, and 4-role zero-trust isolation—80% universal backbone + 20% L5 overlay deployed privately in 1–2 weeks.",
     },
     audience: {
-      zh: "外贸老板 · 业务总监 · 交付工程师 (FDE)",
-      en: "Export CEOs · Sales Ops · Forward-Deployed Engineers",
+      zh: "外贸/工贸一体企业老板 · 外贸总监 · 财务与企业 IT",
+      en: "Export CEOs · Trade Directors · Finance & Enterprise IT",
     },
     metrics: [
       {
-        value: { zh: "15 分钟", en: "15 min" },
-        label: { zh: "模板装配上线", en: "Fit-Out deployment" },
+        value: { zh: "1–2 周", en: "1–2 weeks" },
+        label: { zh: "L5 软装私有化交付", en: "Private L5 rollout" },
       },
       {
         value: { zh: "0 泄露", en: "0 leaks" },
-        label: { zh: "底价与成本按岗掩码", en: "Role-masked cost floors" },
+        label: { zh: "底价与跨区订单物理剥敏", en: "OSP/PSP cost & region walls" },
       },
       {
         value: { zh: "100% 留痕", en: "100% audited" },
-        label: { zh: "超额折扣先批后写回", en: "HITL before ERP writeback" },
+        label: { zh: "超红线折扣与离职交接 HITL", en: "HITL discount & handover gate" },
       },
     ],
     painTitle: {
-      zh: "数据散在 ERP、表格和 PDF 里，AI 乱报价没人敢担责",
-      en: "Fragmented ERP, spreadsheets, and PDFs make AI quoting too risky",
+      zh: "底价外泄、乱给折扣、单证出错扣关、销冠离职带走客户",
+      en: "Leaked factory costs, unapproved discounts, customs mismatches, and departing-rep poaching",
     },
     painSummary: {
-      zh: "外贸报价不是聊天问答，而是跨系统算账。没有统一对象关系和审批护栏，大模型越勤快越容易出事故。",
-      en: "Export quoting is cross-system math, not open-ended chat. Without linked records and approval guardrails, faster AI means faster pricing mistakes.",
+      zh: "限制中国 10–200 人 B2B 外贸企业利润的瓶颈往往不在买线索，而在中后端经营失控与核心资产流失。",
+      en: "For 10–200 person B2B exporters, margin erosion rarely starts with lead volume—it stems from ungoverned mid/back-office execution and data leakage.",
     },
     painPoints: [
       {
-        zh: "老客户分级在 ERP、最新工厂出厂价在采购 Excel、年度返点条款埋在 PDF 合同里，业务员做一份复杂报价动辄半天。",
-        en: "Customer tiers live in ERP, factory costs sit in Excel, and rebate clauses hide in PDF contracts—turning complex quotes into half-day manual work.",
+        zh: "询盘散落邮箱、WhatsApp 与广交会语音，工厂发来的报价 Excel 合并单元格满天飞，手工抄错单价或装柜量直接蚀本。",
+        en: "Inquiries scatter across email, WhatsApp, and voice notes while messy factory Excel quotes cause costly manual quoting mistakes.",
       },
       {
-        zh: "普通 AI 助手接入文档后分不清岗位权限，初级业务员一问就把毛利底价和工厂拿货价全套了出来。",
-        en: "Generic AI bots ignore role boundaries, exposing factory unit costs and minimum margins to junior reps.",
+        zh: "报价表共享在群里或网盘，业务员能看到工厂含税底价与返点；销冠离职带走客户上下文，交接耗时数月。",
+        en: "Shared spreadsheets expose factory tax-inclusive costs and rebates; when a top rep leaves, client history walks out the door.",
       },
       {
-        zh: "客户在 WhatsApp 或邮件里临时砍价 15%，如果 AI 直接生成正式报价单或改写 ERP，一单就能把季度利润亏穿。",
-        en: "When a buyer negotiates a 15% discount over WhatsApp, unguarded AI writebacks can wipe out a quarter's margin in one message.",
+        zh: "合同、PI、箱单、提单人工肉眼核对极易漏掉净重或 HS Code 错位；月底扣除汇损与账期成本才发现这单实算倒亏。",
+        en: "Manual comparison of Contract/PI/PL/BL misses weight or HS Code errors, and FX losses only surface weeks later.",
       },
     ],
     failureCase: {
-      zh: "典型事故场景：业务员让 AI 参考历史合同给 VIP 客户报 15% 折扣。没有护栏时，AI 直接拼出报价并写回订单；在 FDBase 内，系统会自动隐藏成本明细、识别超 10% 折扣阈值，并弹出带改动对比的审批卡交由经理确认。",
-      en: "Typical failure mode: a rep asks AI to grant a 15% VIP discount based on past contracts. Without guardrails, AI writes the price straight back. In FDBase, cost floors stay masked, the >10% policy halts execution, and a diff-based approval card routes to the manager.",
+      zh: "实机防线验证：德国买家 Hans GmbH 发来询盘要求降价 14% 且走 90 天 OA 账期。欧美业务员陈明在列表与 AI 对话中物理看不到工厂含税底价与中东/东南亚订单；申请 14% 折扣时系统确定性挂起，老板端显示含退税真实净利 16.2% 后一键批准，三单核验同步标红箱单 120 kg 净重差与提单 HS Code 错位。",
+      en: "Live guardrail proof: when Hans GmbH requests a 14% discount and 90-day OA, EU rep Chen Ming cannot view factory base costs or ME/SEA orders in UI or AI chat; the 14% request pauses for boss sign-off showing 16.2% true net margin while matrix audit flags a 120 kg packing-list weight gap and B/L HS Code typo.",
     },
     ontologySummary: {
-      zh: "通过外贸数据本体与报价精装包，把原本割裂的四类核心业务对象按强类型关系绑定，AI 查询与操作全部基于真实记录。",
-      en: "The trade ontology and quoting packs bind four fragmented business records into typed, verifiable links that AI queries directly.",
+      zh: "以 7 张不可变 fld_* 多维表 + 2 类 VFS 单证原件构建外贸业务本体，6 款旗舰官方插件按需协同，所有高危写操作必须经 4 个受控 Kinetic Action 放行。",
+      en: "Seven immutable fld_* tables and two VFS document assets form a governed trade ontology orchestrated with 6 official flagship plugins and 4 Kinetic Actions.",
     },
     ontologyNodes: [
       {
-        name: { zh: "客户档案 Customer", en: "Customer" },
+        name: { zh: "客户与工厂 Partners", en: "Customers & Suppliers" },
         detail: {
-          zh: "VIP 等级 · 信用额度 · 结算币种",
-          en: "VIP tier · Credit limit · Currency",
+          zh: "大区 OSP 隔离 · 授信与返点 PSP 剥敏",
+          en: "Regional OSP · Masked credit & factory rebates",
         },
       },
       {
-        name: { zh: "商品与成本 SKU", en: "Product & Cost" },
+        name: { zh: "SKU 与工厂底价", en: "SKU & Base Cost" },
         detail: {
-          zh: "阶梯出厂价 · MOQ · 毛利底线（受控）",
-          en: "Tiered cost · MOQ · Margin floor (masked)",
+          zh: "对外指导卖价公开 · 工厂底价物理屏蔽",
+          en: "Public guide price · Confidential factory cost",
         },
       },
       {
-        name: { zh: "报价单与订单 Quote", en: "Quote & Order" },
+        name: { zh: "锁汇报价与订单", en: "FX Quotes & Orders" },
         detail: {
-          zh: "FOB/CIF 条款 · 折扣比例 · 利润核算",
-          en: "Incoterms · Discount % · Margin check",
+          zh: "锁汇汇率 · 超 10% 折扣 HITL · 真实净利",
+          en: "Locked FX · >10% discount HITL · True profit",
         },
       },
       {
-        name: { zh: "合同与单证 Contract", en: "Contract PDF" },
+        name: { zh: "单证核验与收汇", en: "Docs, Portal & AR/FX" },
         detail: {
-          zh: "框架协议 · 装箱单 · 历史回款记录",
-          en: "Master agreement · Packing list · History",
+          zh: "三单矩阵标红 · 免登录签认 · 逾期汇损",
+          en: "3-doc matrix · Passwordless sign-off · FX AR",
         },
       },
     ],
@@ -202,54 +213,204 @@ const SOLUTIONS: readonly SolutionDefinition[] = [
       {
         mode: "mask",
         trigger: {
-          zh: "一线外贸业务员查询报价依据",
-          en: "Sales rep queries quote rationale",
+          zh: "一线业务员经界面或 AI 对话追问底价 / 返点 / 净利",
+          en: "Sales rep queries factory cost, rebate, or net profit",
         },
         policy: {
-          zh: "自动放行公开目录价与允许折扣区间；工厂采购底价与真实毛利率在发给 AI 前已被物理隐藏。",
-          en: "Exposes catalog prices and permitted discount bands while stripping factory cost and margin floors before the LLM ever sees them.",
+          zh: "OSP 按大区（EU / ME / SEA）物理过滤跨区订单，PSP 在进入界面与大模型上下文前彻底剥离工厂底价、授信底线、工厂返点与真实净利。",
+          en: "OSP isolates rows by region (EU/ME/SEA) while PSP strips factory cost, credit limit, rebates, and true net profit before UI or LLM rendering.",
         },
       },
       {
         mode: "hitl",
         trigger: {
-          zh: "折扣 > 10% 或低于目标毛利率",
-          en: "Discount > 10% or below target margin",
+          zh: "折扣 > 10%、毛利 < 15%、超 60 天账期或业务员离职交接",
+          en: "Discount >10%, margin <15%, >60d OA, or sales handover",
         },
         policy: {
-          zh: "AI 执行确定性暂停，在钉钉或工作台推送改动前后对比卡，经理一键批准后才生成正式单证并写回 ERP。",
-          en: "Execution pauses deterministically and sends a before/after diff card to DingTalk or the workbench; ERP writeback runs only after human sign-off.",
+          zh: "执行确定性暂停并路由至主管或老板审批台（支持微信端批复），完整呈现含退税与汇损净利测算，批复后写入不可篡改审计账本。",
+          en: "Pauses deterministically for manager/CEO sign-off (web or WeChat) with post-rebate margin math and immutable audit logging.",
         },
       },
       {
         mode: "acl",
         trigger: {
-          zh: "WhatsApp / 钉钉群内外部沟通协同",
-          en: "WhatsApp & DingTalk channel collaboration",
+          zh: "海外买家免登录对账与电子签认（External Portal）",
+          en: "Overseas buyer passwordless reconciliation portal",
         },
         policy: {
-          zh: "外部客户沟通仅触达已批准报价单版本，内部审批与合同原件严格留在公司自托管 PostgreSQL 17 内。",
-          en: "External messaging accesses only approved quote snapshots while internal approvals and source contracts remain inside your self-hosted PG17.",
+          zh: "生成 7 天限时 HMAC-SHA256 链接与 SHA-256 防篡改指纹，严格按白名单输出己方船名/提单/尾款明细，彻底隔离内部备注与底价。",
+          en: "Issues 7-day HMAC links with SHA-256 integrity hashes exposing strictly allowlisted order details while isolating internal whisper notes.",
         },
       },
     ],
     extensionSlugs: [
-      "ontology-trade-starter",
-      "trade-quote-starter",
-      "ext-conn-feishu-docs",
+      "ext-ambient-capture",
+      "ext-matrix-extractor",
+      "ext-external-portal",
+      "ext-atomic-handover",
+      "ext-ceo-cockpit",
+      "ext-office-tools",
+      "channel-wechat-clawbot",
       "channel-whatsapp-cloud",
+    ],
+    installNote: {
+      zh: "FDBase 底座与基础插件开源免费自托管；本 1 号外贸商业精装包以组织 Ed25519 签名 .fdbpkg 形式向付费客户与授权 FDE 交付。",
+      en: "FDBase core and base plugins are open-source; this commercial Foreign Trade Fit-Out is delivered as an Ed25519-signed .fdbpkg bundle under commercial license.",
+    },
+  },
+  {
+    slug: "law-firm",
+    commercial: true,
+    profileName: "fitout-law-firm",
+    tabLabel: { zh: "2 号律所精装", en: "Law Firm" },
+    eyebrow: { zh: "商业精装 02 · 零信任律所", en: "Commercial Fit-Out 02 · Law Firm" },
+    title: {
+      zh: "律所零信任智能办案、尽调溯源与防漏庭商业精装样板房",
+      en: "Zero-Trust Law Firm Matter Governance & DD Audit Fit-Out",
+    },
+    subtitle: {
+      zh: "部署在律所自己机房里的零信任办案底座：管住 LIT / CORP / IP_INTL 案件组物理防串权、利益冲突 L1 拦截、批量合同与并购尽调逐页跳回 PDF 原页、死守开庭举证与保全续封红线、防律师离职漏庭飞单。",
+      en: "On-premise zero-trust legal operations: Chinese-wall isolation across LIT / CORP / IP_INTL groups, conflict-of-interest HITL blocks, page-cited batch M&A DD auditing, P0 court/preservation deadline alerts, and zero-miss lawyer departure handovers.",
+    },
+    cardSummary: {
+      zh: "内置 6 张强类型律所业务表、2 类 VFS 卷宗原件、4 道执业风控铁闸与 4 角色双向隔离墙，80% 综合所骨架 + 20% L5 专项换皮 1–2 周机房落地。",
+      en: "6 strongly-typed legal tables, 2 VFS dossier assets, 4 practice risk gates, and mutual Chinese-wall isolation—deployed privately in your firm server room in 1–2 weeks.",
+    },
+    audience: {
+      zh: "律所管委会主任 · 风控与并购合伙人 · 律所行政与 IT",
+      en: "Managing Partners · Risk & M&A Partners · Legal Ops & IT",
+    },
+    metrics: [
+      {
+        value: { zh: "零串权", en: "Zero leak" },
+        label: { zh: "LIT / CORP / IP 物理隔离墙", en: "Mutual Chinese-wall OSP" },
+      },
+      {
+        value: { zh: "逐页溯源", en: "Page-cited" },
+        label: { zh: "批量合同/尽调直跳 PDF 原页", en: "Exact PDF page provenance" },
+      },
+      {
+        value: { zh: "7/3/1 天", en: "7/3/1 days" },
+        label: { zh: "开庭/举证/保全续封 P0 升级", en: "P0 statutory escalation" },
+      },
+    ],
+    painTitle: {
+      zh: "绝密卷宗不敢上公有云、跨组串权、尽调漏雷、漏审限与离职漏庭",
+      en: "Confidential dossiers cannot touch public clouds; group leaks, missed DD traps, and dropped court dates risk malpractice",
+    },
+    painSummary: {
+      zh: "律所对 AI 的底线从来不是“写一份泛泛的起诉状”，而是绝密并购案零串权、引用条文零幻觉、法定审限与利益冲突零事故。",
+      en: "Law firms do not adopt AI for generic drafting—they require hard Chinese walls, verifiable page citations, and zero missed conflict or statutory redlines.",
+    },
+    painPoints: [
+      {
+        zh: "把并购协议或上市公司未公开尽调材料粘进公有云大模型存在严重合规风险；所内网盘权限粗放极易导致诉讼组与并购组串权。",
+        en: "Pasting M&A agreements into public LLMs violates client confidentiality, while flat file shares leak deals across practice groups.",
+      },
+      {
+        zh: "新案咨询仅靠微信群喊一声查利冲极易漏掉常法客户的全资子公司；几十份尽调合同人工肉眼审查容易漏看无限连带回购与解约陷阱。",
+        en: "Informal chat conflict checks miss retainer subsidiaries, and manual review of 30+ DD PDFs risks missing unlimited buyback or change-of-control clauses.",
+      },
+      {
+        zh: "漏掉举证期、上诉期或财产保全续封（银行 1 年 / 动产 2 年 / 不动产 3 年）属于重大执业事故；主办律师离职交接一旦漏庭后果不可逆。",
+        en: "Missing hearings, appeal cutoffs, or preservation renewals triggers malpractice liability, especially during sudden lawyer departures.",
+      },
+    ],
+    failureCase: {
+      zh: "实机防线验证：诉讼部律师周毅在列表、主键直访与 AI 对话中彻底看不到并购绝密案 CORP-2026-019 及合伙人分成；新案相对方命中常法客户“东海精密科技”全资子公司时系统硬拦截挂起；并购尽调三件套 10 秒标红无限连带回购、控制权变更 15 日解约与核心专利 45 天到期。",
+      en: "Live guardrail proof: litigation counsel Zhou Yi is physically blocked from listing or fetching M&A deal CORP-2026-019 and partner splits; an inquiry opposing a retainer client's subsidiary halts for risk-partner clearance; batch DD flags unlimited buyback, 15-day lease termination, and 45-day IP expiry with page anchors.",
+    },
+    ontologySummary: {
+      zh: "围绕 6 张不可变 fld_* 律所核心表与 VFS 电子卷宗构建零信任本体，配合 6 款官方插件与 4 个受控执业动作，所有查询与写回受底层安全微核强制校验。",
+      en: "Six immutable fld_* tables and VFS dossiers form a zero-trust legal ontology paired with 6 flagship plugins and 4 governed practice actions enforced by the core microkernel.",
+    },
+    ontologyNodes: [
+      {
+        name: { zh: "客户与利冲筛查", en: "Clients & Conflicts" },
+        detail: {
+          zh: "关联相对方穿透 · 脱敏命中标记 · 直接利冲硬阻断",
+          en: "Affiliate screening · Masked hit flags · Direct-hit block",
+        },
+      },
+      {
+        name: { zh: "在办案与隔离墙", en: "Matters & Chinese Wall" },
+        detail: {
+          zh: "LIT / CORP / IP 双向 OSP · 合伙人分成 PSP 剥敏",
+          en: "Mutual group OSP · Confidential partner split PSP",
+        },
+      },
+      {
+        name: { zh: "尽调矩阵与 P0 审限", en: "DD Matrix & Deadlines" },
+        detail: {
+          zh: "PDF 原页锚点标红 · 7/3/1 与 30 天保全续封预警",
+          en: "PDF page anchors · 7/3/1 & 30-day preservation alerts",
+        },
+      },
+      {
+        name: { zh: "工时回款与委托人门户", en: "Billing & Client Portal" },
+        detail: {
+          zh: "小时费率/真实创收剥敏 · 委托人免登录交证据签函",
+          en: "Masked rates/margins · Passwordless evidence & e-sign",
+        },
+      },
+    ],
+    guardrails: [
+      {
+        mode: "acl",
+        trigger: {
+          zh: "跨案件组查案、直访卷宗或公共群 @AI 提问",
+          en: "Cross-group queries, direct dossier fetch, or shared @AI chat",
+        },
+        policy: {
+          zh: "OSP 按 LIT / CORP / IP_INTL 强制双向物理隔离（含 VFS 电子卷宗原件），同时 PSP 剥离合伙人分成比例、小时费率、真实创收与客户敏感电话。",
+          en: "OSP enforces mutual isolation across LIT/CORP/IP_INTL (including VFS PDFs) while PSP strips partner splits, hourly rates, net margins, and client phones.",
+        },
+      },
+      {
+        mode: "hitl",
+        trigger: {
+          zh: "直接/潜在利冲、≥500 万标的、风险代理、超 15% 折扣或离职交接",
+          en: "Conflict hits, >=CNY 5M claims, contingency fees, >15% discounts, handovers",
+        },
+        policy: {
+          zh: "无书面豁免函的直接利冲确定性硬拒绝；风险代理、大额折扣、律师函签发与律师离职交接必须经合伙人或管委会主任审批并落盘审计。",
+          en: "Direct conflicts without signed waivers are hard-rejected; contingency fees, large discounts, demand letters, and handovers require partner/director sign-off.",
+        },
+      },
+      {
+        mode: "mask",
+        trigger: {
+          zh: "委托人免登录证据清单与律师函签认门户",
+          en: "Passwordless client evidence & demand-letter portal",
+        },
+        policy: {
+          zh: "通过白名单字段仅展示己方案件清单与待签函件（附 SHA-256 指纹），物理隔离所内办案讨论（whisper）、工时费率与其他客户信息。",
+          en: "Allowlisted portal exposes strictly the client's checklist and draft letters with SHA-256 hashes—zero leakage of internal whispers or billing rates.",
+        },
+      },
+    ],
+    extensionSlugs: [
+      "ext-matrix-extractor",
+      "ext-external-portal",
+      "ext-ambient-capture",
+      "ext-atomic-handover",
+      "ext-ceo-cockpit",
+      "ext-office-tools",
+      "channel-wechat-clawbot",
       "channel-dingtalk",
     ],
     installNote: {
-      zh: "单二进制 + PostgreSQL 17 启动后，执行以下装配命令即可获得完整外贸数据表、报价规则、文档连接器与消息通道；后续业务自加字段独立保存在租户层，升级永不覆盖。",
-      en: "After starting the single Go binary + PostgreSQL 17, run this script to install the trade ontology, quoting rules, doc sync, and channels. Custom fields added later stay in the tenant layer and survive every upgrade.",
+      zh: "FDBase 底座与基础插件开源免费自托管；本 2 号律所商业精装包以组织 Ed25519 签名 .fdbpkg 形式向付费律所与授权 FDE 交付。",
+      en: "FDBase core and base plugins are open-source; this commercial Law Firm Fit-Out is delivered as an Ed25519-signed .fdbpkg bundle under commercial license.",
     },
   },
   {
     slug: "sales-crm",
+    commercial: false,
     profileName: "sales-crm",
     tabLabel: { zh: "B2B 销售 CRM", en: "Sales CRM" },
-    eyebrow: { zh: "行业精装 02", en: "Fit-Out 02" },
+    eyebrow: { zh: "开源起步蓝图 · 销售", en: "Open-Source Starter · Sales" },
     title: {
       zh: "全渠道 B2B 销售与 AI 售前跟进",
       en: "Omnichannel B2B Sales & AI Pre-Sales CRM",
@@ -389,9 +550,10 @@ const SOLUTIONS: readonly SolutionDefinition[] = [
   },
   {
     slug: "enterprise-kb",
+    commercial: false,
     profileName: "enterprise-kb",
     tabLabel: { zh: "私有知识库与会议", en: "Private KB & Meetings" },
-    eyebrow: { zh: "行业精装 03", en: "Fit-Out 03" },
+    eyebrow: { zh: "开源起步蓝图 · 知识库", en: "Open-Source Starter · KB" },
     title: {
       zh: "零泄密企业私有知识库与会议沉淀",
       en: "Zero-Leak Enterprise Private Knowledge Base & Meetings",
@@ -530,8 +692,18 @@ const SOLUTIONS: readonly SolutionDefinition[] = [
   },
 ];
 
-function isValidSolutionSlug(value?: string): value is SolutionSlug {
-  return value === "trade" || value === "sales-crm" || value === "enterprise-kb";
+function normalizeSolutionSlug(value?: string): SolutionSlug | null {
+  if (!value) return null;
+  if (value === "foreign-trade") return "trade";
+  if (
+    value === "trade" ||
+    value === "law-firm" ||
+    value === "sales-crm" ||
+    value === "enterprise-kb"
+  ) {
+    return value;
+  }
+  return null;
 }
 
 function getTierBadgeText(tier: RegistryTier, locale: Locale): string {
@@ -560,10 +732,7 @@ function getEgressLabel(entry: RegistryEntry, locale: Locale): {
   }
   return {
     isOffline: false,
-    text:
-      locale === "zh"
-        ? `${domains[0]} +${domains.length - 1}`
-        : `${domains[0]} +${domains.length - 1}`,
+    text: `${domains[0]} +${domains.length - 1}`,
   };
 }
 
@@ -595,11 +764,17 @@ function buildInstallScript(
   ].join("\n");
 }
 
+function buildMailtoHref(subject: string): string {
+  return `${LINKS.businessEmail}?subject=${encodeURIComponent(subject)}`;
+}
+
 function SolutionIcon({ slug }: { slug: SolutionSlug }) {
   const cls = "h-5 w-5 text-[var(--tone-ink)]";
   switch (slug) {
     case "trade":
       return <Globe2 className={cls} strokeWidth={1.6} />;
+    case "law-firm":
+      return <Scale className={cls} strokeWidth={1.6} />;
     case "sales-crm":
       return <BriefcaseBusiness className={cls} strokeWidth={1.6} />;
     case "enterprise-kb":
@@ -622,11 +797,11 @@ function GuardrailModeLabel({
         : "Human Sign-Off · HITL"
       : mode === "mask"
         ? isZh
-          ? "字段掩码 · Mask"
-          : "Field Masking"
+          ? "字段剥敏 · PSP"
+          : "Field Masking · PSP"
         : isZh
-          ? "权限隔离 · ACL"
-          : "ACL Parity";
+          ? "行级隔离 · OSP/ACL"
+          : "Row Isolation · OSP/ACL";
 
   return (
     <span className="inline-flex items-center rounded-[var(--tone-radius-sm)] border border-[var(--tone-border)] bg-[var(--tone-bg-subtle)] px-2 py-0.5 font-mono text-[12px] font-medium text-[var(--tone-ink-secondary)]">
@@ -663,11 +838,21 @@ export function SolutionsPage({
     [isZh],
   );
 
-  const isUnknownSlug = Boolean(slug && !isValidSolutionSlug(slug));
-  const activeSolution = isValidSolutionSlug(slug)
-    ? SOLUTIONS.find((item) => item.slug === slug) ?? null
+  const normalizedSlug = normalizeSolutionSlug(slug);
+  const isUnknownSlug = Boolean(slug && !normalizedSlug);
+  const activeSolution = normalizedSlug
+    ? SOLUTIONS.find((item) => item.slug === normalizedSlug) ?? null
     : null;
   const activeTab: SwitcherValue = activeSolution ? activeSolution.slug : "overview";
+
+  const commercialSolutions = useMemo(
+    () => SOLUTIONS.filter((item) => item.commercial),
+    [],
+  );
+  const starterSolutions = useMemo(
+    () => SOLUTIONS.filter((item) => !item.commercial),
+    [],
+  );
 
   const handleSwitcherChange = (next: SwitcherValue) => {
     if (next === "overview") {
@@ -686,8 +871,8 @@ export function SolutionsPage({
           </h1>
           <p className="mx-auto mt-2 max-w-[460px] text-[14.5px] text-[var(--tone-ink-secondary)]">
             {isZh
-              ? "请选择以下官方精装方案，或返回总览查看全部行业蓝图。"
-              : "Choose one of the turnkey industry Fit-Out blueprints below, or return to the overview."}
+              ? "请选择以下商业精装样板房或开源起步蓝图，或返回方案总览查看全部行业。"
+              : "Choose one of our live commercial Fit-Out showrooms or starter blueprints below."}
           </p>
           <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <ToneButton
@@ -726,6 +911,11 @@ export function SolutionsPage({
     );
   }
 
+  const activeShowroom: CommercialFitoutShowroom | null =
+    activeSolution && (activeSolution.slug === "trade" || activeSolution.slug === "law-firm")
+      ? COMMERCIAL_SHOWROOMS[activeSolution.slug]
+      : null;
+
   return (
     <div className={`${CONTAINER} pt-10 pb-20 sm:pt-14 sm:pb-24`}>
       {/* Top Breadcrumb for detail slugs */}
@@ -752,20 +942,26 @@ export function SolutionsPage({
       )}
 
       {/* Header */}
-      <header className="max-w-[780px]">
+      <header className="max-w-[820px]">
+        {activeShowroom && (
+          <div className="mb-3 inline-flex items-center gap-2 rounded-[var(--tone-radius-pill)] border border-[var(--tone-border)] bg-[var(--tone-bg-subtle)] px-3 py-1 text-[12px] font-medium text-[var(--tone-ink-secondary)]">
+            <Lock className="h-3.5 w-3.5 text-[var(--tone-ink)]" strokeWidth={1.7} />
+            <span>{pick(activeShowroom.badge)}</span>
+          </div>
+        )}
         <h1 className="text-[clamp(1.85rem,3.6vw,2.65rem)] leading-[1.15] font-semibold text-[var(--tone-ink)]">
           {activeSolution
             ? pick(activeSolution.title)
             : isZh
-              ? "开箱即用的企业 AI 行业精装方案"
-              : "Turnkey Industry Solutions on One Sovereign Base"}
+              ? "实机可验的行业精装样板房与起步方案"
+              : "Live Commercial Fit-Out Showrooms & Starter Blueprints"}
         </h1>
         <p className="mt-3.5 text-[15.5px] leading-[1.7] text-[var(--tone-ink-secondary)]">
           {activeSolution
             ? pick(activeSolution.subtitle)
             : isZh
-              ? "不必从零搭积木，也不必受制于黑盒 SaaS。基于同一套单二进制 + PostgreSQL 17 底座，按行业装入数据本体、审批护栏与认证扩展，当天即可交付上线。"
-              : "Skip fragile DIY glue and locked-in SaaS. Start from the same single-binary + PostgreSQL 17 core, install a verified industry Fit-Out pack, and ship governed AI workflows on day one."}
+              ? "FDBase 核心底座与基础插件开源免费自托管；面向高频复杂垂直行业，宁波星核创智提供闭源商业精装样板房（签名 .fdbpkg），先看 1440×900 真实运行界面，再预约 1 对 1 演示与 1–2 周机房落地。"
+              : "FDBase core and base plugins are open-source and free to self-host. For demanding vertical workflows, we deliver signed commercial Fit-Out bundles (.fdbpkg)—inspect real 1440×900 live screens first, then book a 1-on-1 demo."}
         </p>
         {activeSolution && (
           <p className="mt-2.5 text-[13px] text-[var(--tone-ink-muted)]">
@@ -774,12 +970,12 @@ export function SolutionsPage({
         )}
       </header>
 
-      {/* Full-width Switcher Bar: 2x2 grid on mobile (<md), single-row ToneSegmentedControl on md+ */}
+      {/* Switcher Bar */}
       <nav
         aria-label={isZh ? "切换行业方案" : "Switch industry solution"}
         className="mt-7 border-y border-[var(--tone-border-subtle)] py-4"
       >
-        <div className="grid grid-cols-2 gap-2 md:hidden">
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:hidden">
           {switcherOptions.map((opt) => {
             const optPath = opt.value === "overview" ? "/solutions" : `/solutions/${opt.value}`;
             const isActive = opt.value === activeTab;
@@ -816,60 +1012,203 @@ export function SolutionsPage({
       {/* OVERVIEW MODE */}
       {!activeSolution ? (
         <>
+          {/* Flagship Commercial Fit-Out Showrooms (2 Featured Cards with Live Screenshots) */}
           <section
-            aria-label={isZh ? "全部行业方案" : "All industry solutions"}
-            className="mt-9 grid gap-5 md:grid-cols-3"
+            aria-labelledby="commercial-showrooms-heading"
+            className="mt-10"
           >
-            {SOLUTIONS.map((sol) => {
-              const path = `/solutions/${sol.slug}`;
-              const resolved = sol.extensionSlugs
-                .map((itemSlug) => entryMap.get(itemSlug))
-                .filter((item): item is RegistryEntry => Boolean(item));
-              const resolvedCount =
-                resolved.length > 0 ? resolved.length : sol.extensionSlugs.length;
-
-              return (
-                <a
-                  key={sol.slug}
-                  href={path}
-                  onClick={(e) => handleInternalLinkClick(e, path, onNavigate)}
-                  className="tone-card tone-pressable tone-press-card tone-focus group flex min-w-0 flex-col justify-between p-6 hover:border-[var(--tone-border-strong)]"
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <div>
+                <h2
+                  id="commercial-showrooms-heading"
+                  className="text-[20px] leading-[1.3] font-semibold text-[var(--tone-ink)]"
                 >
-                  <div>
-                    <div className="flex items-center justify-between gap-3">
-                      <SolutionIcon slug={sol.slug} />
-                      <span className="tone-tabular font-mono text-[12px] text-[var(--tone-ink-muted)]">
-                        {pick(sol.eyebrow)}
-                      </span>
-                    </div>
+                  {isZh
+                    ? "商业行业精装样板房（实机截图可验 · 签名 .fdbpkg 交付）"
+                    : "Commercial Industry Fit-Out Showrooms (Live Verified · Signed .fdbpkg)"}
+                </h2>
+                <p className="mt-1.5 text-[14px] text-[var(--tone-ink-secondary)]">
+                  {isZh
+                    ? "底座 FDBase 开源透明；以下商业精装包由宁波星核创智闭源交付，按行业沉淀数据本体、零信任权限与审批闭环。"
+                    : "Built on the open-source FDBase core; delivered as commercially licensed, Ed25519-signed vertical bundles."}
+                </p>
+              </div>
+              <a
+                href={buildMailtoHref(
+                  isZh
+                    ? "预约 1 对 1 演示：FDBase 商业行业精装样板房"
+                    : "Book 1-on-1 Demo: FDBase Commercial Fit-Out Showrooms",
+                )}
+                className="tone-focus tone-link-transition inline-flex items-center gap-1.5 rounded-[var(--tone-radius-sm)] text-[13.5px] font-medium text-[var(--tone-ink)] hover:text-[var(--tone-ink-secondary)]"
+              >
+                <Mail className="h-3.5 w-3.5" strokeWidth={1.7} />
+                <span>{isZh ? "预约 1 对 1 演示" : "Book 1-on-1 Demo"}</span>
+              </a>
+            </div>
 
-                    <h2 className="mt-4 text-[18px] leading-[1.32] font-semibold text-[var(--tone-ink)]">
-                      {pick(sol.title)}
-                    </h2>
-                    <p className="mt-2.5 text-[14px] leading-[1.68] text-[var(--tone-ink-secondary)]">
-                      {pick(sol.cardSummary)}
-                    </p>
-                  </div>
+            <div className="mt-6 grid gap-6 lg:grid-cols-2">
+              {commercialSolutions.map((sol) => {
+                const showroom = COMMERCIAL_SHOWROOMS[sol.slug as "trade" | "law-firm"];
+                const path = `/solutions/${sol.slug}`;
+                return (
+                  <article
+                    key={sol.slug}
+                    className="tone-card flex min-w-0 flex-col overflow-hidden"
+                  >
+                    <a
+                      href={path}
+                      onClick={(e) => handleInternalLinkClick(e, path, onNavigate)}
+                      className="tone-focus group block aspect-[16/10] w-full overflow-hidden border-b border-[var(--tone-border-subtle)] bg-[var(--tone-bg-stage)]"
+                    >
+                      <img
+                        src={showroom.heroCoverSrc}
+                        alt={pick(sol.title)}
+                        width={1440}
+                        height={900}
+                        loading="eager"
+                        decoding="async"
+                        className="h-full w-full object-cover object-top transition-transform duration-200 group-hover:scale-[1.01]"
+                      />
+                    </a>
 
-                  <div className="mt-6 border-t border-[var(--tone-border-subtle)] pt-4">
-                    <div className="flex items-center justify-between gap-2 text-[13px] text-[var(--tone-ink-muted)]">
-                      <span className="tone-tabular font-mono text-[12px]">
-                        {isZh
-                          ? `含 ${resolvedCount} 个官方认证扩展`
-                          : `${resolvedCount} verified extensions`}
-                      </span>
-                      <span className="tone-link-transition inline-flex items-center gap-1 font-medium text-[var(--tone-ink)] group-hover:text-[var(--tone-accent-ink)]">
-                        <span>{isZh ? "查看蓝图" : "View blueprint"}</span>
-                        <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.7} />
-                      </span>
+                    <div className="flex flex-1 flex-col justify-between p-6">
+                      <div>
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <span className="inline-flex items-center gap-1.5 rounded-[var(--tone-radius-sm)] border border-[var(--tone-border)] bg-[var(--tone-bg-subtle)] px-2 py-0.5 font-mono text-[12px] font-medium text-[var(--tone-ink)]">
+                            <Lock className="h-3 w-3" strokeWidth={1.8} />
+                            <span>{pick(showroom.badge)}</span>
+                          </span>
+                          <span className="tone-tabular font-mono text-[12px] text-[var(--tone-ink-muted)]">
+                            {isZh ? "6 张实机画面" : "6 live screens"}
+                          </span>
+                        </div>
+
+                        <h3 className="mt-3.5 text-[18.5px] leading-[1.32] font-semibold text-[var(--tone-ink)]">
+                          <a
+                            href={path}
+                            onClick={(e) => handleInternalLinkClick(e, path, onNavigate)}
+                            className="tone-focus rounded-[var(--tone-radius-sm)] hover:underline"
+                          >
+                            {pick(sol.title)}
+                          </a>
+                        </h3>
+
+                        <p className="mt-2 text-[14px] leading-[1.68] text-[var(--tone-ink-secondary)]">
+                          {pick(sol.cardSummary)}
+                        </p>
+
+                        {/* 5 Core Pain-Point Tags */}
+                        <ul
+                          aria-label={isZh ? "核心痛点与防线" : "Key capabilities"}
+                          className="mt-4 flex flex-wrap gap-1.5"
+                        >
+                          {showroom.painTags.map((tag) => (
+                            <li
+                              key={tag.en}
+                              className="rounded-[var(--tone-radius-sm)] border border-[var(--tone-border-subtle)] bg-[var(--tone-bg-subtle)] px-2.5 py-1 text-[12px] font-medium text-[var(--tone-ink-secondary)]"
+                            >
+                              {pick(tag)}
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+
+                      <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--tone-border-subtle)] pt-4">
+                        <span className="text-[12.5px] text-[var(--tone-ink-muted)]">
+                          {isZh ? "1–2 周机房落地 · L5 永不覆盖" : "1–2 wk rollout · L5 safe"}
+                        </span>
+                        <ToneButton
+                          variant="primary"
+                          size="sm"
+                          render={
+                            <a
+                              href={path}
+                              onClick={(e) => handleInternalLinkClick(e, path, onNavigate)}
+                            />
+                          }
+                        >
+                          <span>{isZh ? "查看 6 张实机截图与方案" : "Inspect 6 Live Screens"}</span>
+                          <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.7} />
+                        </ToneButton>
+                      </div>
                     </div>
-                  </div>
-                </a>
-              );
-            })}
+                  </article>
+                );
+              })}
+            </div>
           </section>
 
-          {/* Architectural Composing Strip (flat recessed band, no nested cards) */}
+          {/* Open-Source Starter Blueprints (Existing Solutions Preserved) */}
+          <section
+            aria-labelledby="starter-blueprints-heading"
+            className="mt-12 border-t border-[var(--tone-border-subtle)] pt-10"
+          >
+            <div>
+              <h2
+                id="starter-blueprints-heading"
+                className="text-[18px] leading-[1.3] font-semibold text-[var(--tone-ink)]"
+              >
+                {isZh ? "开源免费起步蓝图（Apache-2.0 生态组合）" : "Open-Source Starter Blueprints (Apache-2.0)"}
+              </h2>
+              <p className="mt-1 text-[14px] text-[var(--tone-ink-secondary)]">
+                {isZh
+                  ? "适合企业 IT 与开发者直接从官方扩展商店一键装配自建。"
+                  : "Install directly from the signed open-source registry for self-hosted teams."}
+              </p>
+            </div>
+
+            <div className="mt-5 grid gap-5 md:grid-cols-2">
+              {starterSolutions.map((sol) => {
+                const path = `/solutions/${sol.slug}`;
+                const resolved = sol.extensionSlugs
+                  .map((itemSlug) => entryMap.get(itemSlug))
+                  .filter((item): item is RegistryEntry => Boolean(item));
+                const resolvedCount =
+                  resolved.length > 0 ? resolved.length : sol.extensionSlugs.length;
+
+                return (
+                  <a
+                    key={sol.slug}
+                    href={path}
+                    onClick={(e) => handleInternalLinkClick(e, path, onNavigate)}
+                    className="tone-card tone-pressable tone-press-card tone-focus group flex min-w-0 flex-col justify-between p-6 hover:border-[var(--tone-border-strong)]"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-3">
+                        <SolutionIcon slug={sol.slug} />
+                        <span className="tone-tabular font-mono text-[12px] text-[var(--tone-ink-muted)]">
+                          {pick(sol.eyebrow)}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-4 text-[17.5px] leading-[1.32] font-semibold text-[var(--tone-ink)]">
+                        {pick(sol.title)}
+                      </h3>
+                      <p className="mt-2 text-[14px] leading-[1.68] text-[var(--tone-ink-secondary)]">
+                        {pick(sol.cardSummary)}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 border-t border-[var(--tone-border-subtle)] pt-4">
+                      <div className="flex items-center justify-between gap-2 text-[13px] text-[var(--tone-ink-muted)]">
+                        <span className="tone-tabular font-mono text-[12px]">
+                          {isZh
+                            ? `含 ${resolvedCount} 个开源认证扩展`
+                            : `${resolvedCount} open-source extensions`}
+                        </span>
+                        <span className="tone-link-transition inline-flex items-center gap-1 font-medium text-[var(--tone-ink)]">
+                          <span>{isZh ? "查看蓝图" : "View blueprint"}</span>
+                          <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.7} />
+                        </span>
+                      </div>
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
+          </section>
+
+          {/* Architectural Composing Strip */}
           <section
             aria-label={isZh ? "组合与交付原则" : "How Fit-Out packs compose"}
             className="mt-12 rounded-[var(--tone-radius-lg)] border border-[var(--tone-border-subtle)] bg-[var(--tone-bg-subtle)] p-6 sm:p-8"
@@ -878,12 +1217,12 @@ export function SolutionsPage({
               <div>
                 <div className="flex items-center gap-2 text-[14.5px] font-semibold text-[var(--tone-ink)]">
                   <Layers className="h-4 w-4 text-[var(--tone-ink-secondary)]" strokeWidth={1.7} />
-                  <h3>{isZh ? "同库叠加，无数据孤岛" : "Stack on one database"}</h3>
+                  <h3>{isZh ? "底座开源透明，精装按需选购" : "Open-source core, commercial fit-outs"}</h3>
                 </div>
                 <p className="mt-2 text-[13.5px] leading-[1.68] text-[var(--tone-ink-secondary)]">
                   {isZh
-                    ? "外贸报价、销售 CRM 与私有知识库共享同一个 PostgreSQL 17 实例，客户与合同对象天然互通，不必再买三套 SaaS 做对接。"
-                    : "Trade quoting, Sales CRM, and Private KB run on the same PostgreSQL 17 instance—sharing customers and contracts natively without brittle sync scripts."}
+                    ? "核心服务端与基础插件全部开源可审计、单企业私有化自用免费；垂直行业商业精装包以签名 .fdbpkg 按商业授权交付。"
+                    : "Core server and base plugins remain open-source and auditable; vertical Fit-Out packs ship as commercially licensed signed .fdbpkg bundles."}
                 </p>
               </div>
 
@@ -897,8 +1236,8 @@ export function SolutionsPage({
                 </div>
                 <p className="mt-2 text-[13.5px] leading-[1.68] text-[var(--tone-ink-secondary)]">
                   {isZh
-                    ? "行级权限、成本字段掩码、公共群最小交集检索与人工审批护栏由底座统一执行，AI 无论从哪个通道进入都绕不开。"
-                    : "Row-level policies, cost masking, public-channel guards, and HITL approvals are enforced by the core regardless of which chat or UI triggers AI."}
+                    ? "行级隔离（OSP）、敏感字段剥敏（PSP）、公共群最小交集检索与 L1 人工审批护栏由底座统一执行，AI 无论从哪个入口进入都绕不开。"
+                    : "Row-level OSP, field-level PSP masking, public-channel guards, and L1 HITL approvals are enforced by the core across every UI and chat entry."}
                 </p>
               </div>
 
@@ -908,12 +1247,12 @@ export function SolutionsPage({
                     className="h-4 w-4 text-[var(--tone-ink-secondary)]"
                     strokeWidth={1.7}
                   />
-                  <h3>{isZh ? "定制字段升级永不覆盖" : "Customizations survive upgrades"}</h3>
+                  <h3>{isZh ? "80% 骨架 + 20% L5 永不覆盖" : "80% backbone + 20% L5 overlay"}</h3>
                 </div>
                 <p className="mt-2 text-[13.5px] leading-[1.68] text-[var(--tone-ink-secondary)]">
                   {isZh
-                    ? "三层叠加机制将官方精装包与企业自定义字段、审批规则完全分离，FDE 交付后随时放心升级新版本。"
-                    : "Three-layer overlays keep official Fit-Out packs separate from tenant custom fields and workflows, so upgrades never overwrite your delivery."}
+                    ? "三层叠加机制将行业精装包与企业自定义字段、红线规则完全分离，交付后随时平滑升级新版本或一键原子回滚。"
+                    : "RFC 7396 three-layer overlays keep vertical Fit-Out packs separate from tenant custom fields, ensuring zero-overwrite upgrades and 1-click rollbacks."}
                 </p>
               </div>
             </div>
@@ -921,22 +1260,39 @@ export function SolutionsPage({
 
           {/* Bottom Next Step CTAs */}
           <section className="mt-12 flex flex-wrap items-center justify-between gap-5 border-t border-[var(--tone-border-subtle)] pt-8">
-            <div className="max-w-[520px]">
+            <div className="max-w-[540px]">
               <h2 className="text-[18px] font-semibold text-[var(--tone-ink)]">
                 {isZh
-                  ? "想先看真实运行效果，再决定怎么装配？"
-                  : "Want to test the guardrails before deploying?"}
+                  ? "想预约 1 对 1 实机演示，或了解 1–2 周私有化交付？"
+                  : "Ready for a live 1-on-1 demo or commercial Fit-Out quote?"}
               </h2>
               <p className="mt-1 text-[14px] text-[var(--tone-ink-secondary)]">
                 {isZh
-                  ? "30 秒免登录体验外贸报价拦截、公共群防泄密与三层升级演练，或查看客观选型对比。"
-                  : "Try the 30-second zero-login interactive playground or read our engineering comparisons."}
+                  ? "联系 business@fdbase.com 预约按您真实单据/合同现场演示，或先在浏览器 30 秒免登录试跑核心护栏。"
+                  : "Contact business@fdbase.com for a tailored demo using your own workflows, or try our 30-second zero-login browser playground."}
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-3">
               <ToneButton
                 variant="primary"
+                size="md"
+                render={
+                  <a
+                    href={buildMailtoHref(
+                      isZh
+                        ? "预约 1 对 1 演示：FDBase 商业行业精装样板房"
+                        : "Book 1-on-1 Demo: FDBase Commercial Fit-Outs",
+                    )}
+                  />
+                }
+              >
+                <Mail className="h-4 w-4" strokeWidth={1.6} />
+                <span>{isZh ? "预约 1 对 1 演示" : "Book 1-on-1 Demo"}</span>
+              </ToneButton>
+
+              <ToneButton
+                variant="secondary"
                 size="md"
                 render={
                   <a
@@ -949,34 +1305,22 @@ export function SolutionsPage({
                 <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
               </ToneButton>
 
-              <ToneButton
-                variant="secondary"
-                size="md"
-                render={
-                  <a
-                    href="/fde"
-                    onClick={(e) => handleInternalLinkClick(e, "/fde", onNavigate)}
-                  />
-                }
-              >
-                <span>{isZh ? "FDE 交付与实战" : "FDE Delivery"}</span>
-              </ToneButton>
-
               <a
-                href="/compare"
-                onClick={(e) => handleInternalLinkClick(e, "/compare", onNavigate)}
+                href="/fde"
+                onClick={(e) => handleInternalLinkClick(e, "/fde", onNavigate)}
                 className="tone-focus tone-link-transition tone-touch-target inline-flex items-center gap-1 rounded-[var(--tone-radius-sm)] px-1.5 text-[14px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
               >
-                <span>{isZh ? "选型对比" : "Compare"}</span>
+                <span>{isZh ? "FDE 交付体系" : "FDE Delivery"}</span>
                 <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
               </a>
             </div>
           </section>
         </>
       ) : (
-        /* DETAIL SOLUTION MODE (4-Step Business-First Narrative) */
+        /* DETAIL SOLUTION MODE */
         <SolutionDetailView
           solution={activeSolution}
+          showroom={activeShowroom}
           locale={locale}
           entryMap={entryMap}
           onNavigate={onNavigate}
@@ -988,6 +1332,7 @@ export function SolutionsPage({
 
 interface SolutionDetailViewProps {
   solution: SolutionDefinition;
+  showroom: CommercialFitoutShowroom | null;
   locale: Locale;
   entryMap: Map<string, RegistryEntry>;
   onNavigate: (path: string) => void;
@@ -995,6 +1340,7 @@ interface SolutionDetailViewProps {
 
 function SolutionDetailView({
   solution,
+  showroom,
   locale,
   entryMap,
   onNavigate,
@@ -1020,6 +1366,10 @@ function SolutionDetailView({
     [solution.slug],
   );
 
+  // Step counter shifts gracefully when commercial showroom renders the 6-shot live gallery first
+  const stepOffset = showroom ? 1 : 0;
+  const fmtStep = (n: number) => String(n).padStart(2, "0");
+
   return (
     <div className="mt-8 space-y-14">
       {/* Key Outcomes Strip */}
@@ -1034,27 +1384,80 @@ function SolutionDetailView({
         ))}
       </dl>
 
-      {/* STEP 1: Pain Point Before FDBase */}
-      <section aria-labelledby="step-1-heading">
+      {/* COMMERCIAL SHOWROOM STEP 01: Interactive 6-Shot Live Gallery */}
+      {showroom && (
+        <section aria-labelledby="gallery-heading" className="space-y-4">
+          <div className="flex flex-wrap items-baseline justify-between gap-2">
+            <div className="flex items-baseline gap-3">
+              <span className="tone-tabular font-mono text-[12px] font-semibold text-[var(--tone-ink-muted)]">
+                01
+              </span>
+              <h2
+                id="gallery-heading"
+                className="text-[20px] leading-[1.3] font-semibold text-[var(--tone-ink)]"
+              >
+                {isZh ? "6 张 1440×900 真实实机运行界面（点击放大细节）" : "6 Live 1440×900 Product Screens (Click to Zoom)"}
+              </h2>
+            </div>
+            <span className="text-[12.5px] text-[var(--tone-ink-muted)]">
+              {pick(showroom.demoCompany)}
+            </span>
+          </div>
+
+          <FitoutGallery
+            locale={locale}
+            slides={showroom.screenshots}
+            entryMap={entryMap}
+            onNavigate={onNavigate}
+          />
+        </section>
+      )}
+
+      {/* POSITIONING & PAIN POINTS */}
+      <section aria-labelledby="step-pain-heading">
         <div className="flex items-baseline gap-3">
           <span className="tone-tabular font-mono text-[12px] font-semibold text-[var(--tone-ink-muted)]">
-            01
+            {fmtStep(1 + stepOffset)}
           </span>
           <h2
-            id="step-1-heading"
+            id="step-pain-heading"
             className="text-[20px] leading-[1.3] font-semibold text-[var(--tone-ink)]"
           >
-            {isZh ? "用 FDBase 之前的业务卡点" : "The Bottleneck Before FDBase"}
+            {showroom
+              ? isZh
+                ? "清晰边界与核心经营痛点"
+                : "Scope Boundaries & Core Pain Points"
+              : isZh
+                ? "用 FDBase 之前的业务卡点"
+                : "The Bottleneck Before FDBase"}
           </h2>
         </div>
 
-        <p className="mt-2.5 max-w-[760px] text-[15px] leading-[1.7] text-[var(--tone-ink-secondary)]">
-          <strong className="font-semibold text-[var(--tone-ink)]">
-            {pick(solution.painTitle)}
-          </strong>
-          {isZh ? " — " : " — "}
-          {pick(solution.painSummary)}
-        </p>
+        {showroom ? (
+          <div className="mt-3 space-y-4">
+            <p className="max-w-[780px] text-[15px] leading-[1.7] text-[var(--tone-ink-secondary)]">
+              {pick(showroom.positioningLead)}
+            </p>
+            <div className="grid gap-3 sm:grid-cols-2">
+              {showroom.notList.map((item) => (
+                <div
+                  key={item.en}
+                  className="rounded-[var(--tone-radius-md)] border border-[var(--tone-border-subtle)] bg-[var(--tone-bg-subtle)] px-4 py-3 text-[13.5px] leading-[1.6] text-[var(--tone-ink-secondary)]"
+                >
+                  {pick(item)}
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : (
+          <p className="mt-2.5 max-w-[760px] text-[15px] leading-[1.7] text-[var(--tone-ink-secondary)]">
+            <strong className="font-semibold text-[var(--tone-ink)]">
+              {pick(solution.painTitle)}
+            </strong>
+            {" — "}
+            {pick(solution.painSummary)}
+          </p>
+        )}
 
         <ul className="mt-5 divide-y divide-[var(--tone-border-subtle)] border-y border-[var(--tone-border-subtle)]">
           {solution.painPoints.map((point, idx) => (
@@ -1074,18 +1477,65 @@ function SolutionDetailView({
         </div>
       </section>
 
-      {/* STEP 2: Turnkey Fit-Out Blueprint */}
-      <section aria-labelledby="step-2-heading" className="space-y-9">
+      {/* COMMERCIAL SHOWROOM: 4-Role Zero-Trust Access Matrix */}
+      {showroom && (
+        <section aria-labelledby="step-roles-heading" className="space-y-4">
+          <div className="flex items-baseline gap-3">
+            <span className="tone-tabular font-mono text-[12px] font-semibold text-[var(--tone-ink-muted)]">
+              03
+            </span>
+            <h2
+              id="step-roles-heading"
+              className="text-[20px] leading-[1.3] font-semibold text-[var(--tone-ink)]"
+            >
+              {isZh ? "4 角色零信任权限对比（UI / API / AI 同源生效）" : "4-Role Zero-Trust Access Matrix"}
+            </h2>
+          </div>
+
+          <div className="overflow-x-auto rounded-[var(--tone-radius-lg)] border border-[var(--tone-border)] bg-[var(--tone-bg-surface)]">
+            <table className="w-full min-w-[680px] border-collapse text-left text-[13.5px]">
+              <thead>
+                <tr className="border-b border-[var(--tone-border-subtle)] bg-[var(--tone-bg-subtle)] text-[12.5px] font-semibold text-[var(--tone-ink-secondary)]">
+                  <th className="px-4 py-3">{isZh ? "角色与身份属性" : "Persona & Attributes"}</th>
+                  <th className="px-4 py-3">{isZh ? "允许访问范围" : "Allowed Scope"}</th>
+                  <th className="px-4 py-3">{isZh ? "物理拦截 / 剥敏内容" : "Physically Masked / Blocked"}</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[var(--tone-border-subtle)]">
+                {showroom.roles.map((row) => (
+                  <tr key={row.persona.en} className="align-top">
+                    <td className="px-4 py-3.5">
+                      <p className="font-semibold text-[var(--tone-ink)]">{pick(row.persona)}</p>
+                      <p className="mt-1 font-mono text-[12px] text-[var(--tone-ink-muted)]">
+                        {row.attrs}
+                      </p>
+                    </td>
+                    <td className="px-4 py-3.5 leading-[1.6] text-[var(--tone-ink-secondary)]">
+                      {pick(row.visible)}
+                    </td>
+                    <td className="px-4 py-3.5 leading-[1.6] text-[var(--tone-ink)]">
+                      {pick(row.blocked)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+      )}
+
+      {/* ONTOLOGY + GUARDRAILS + VERIFIED PLUGINS */}
+      <section aria-labelledby="step-blueprint-heading" className="space-y-9">
         <div>
           <div className="flex items-baseline gap-3">
             <span className="tone-tabular font-mono text-[12px] font-semibold text-[var(--tone-ink-muted)]">
-              02
+              {fmtStep(showroom ? 4 : 2)}
             </span>
             <h2
-              id="step-2-heading"
+              id="step-blueprint-heading"
               className="text-[20px] leading-[1.3] font-semibold text-[var(--tone-ink)]"
             >
-              {isZh ? "开箱即用的精装交付蓝图" : "Turnkey Fit-Out Blueprint"}
+              {isZh ? "数据本体、权限护栏与配套官方插件" : "Ontology, Guardrails & Official Plugins"}
             </h2>
           </div>
           <p className="mt-2.5 max-w-[760px] text-[15px] leading-[1.7] text-[var(--tone-ink-secondary)]">
@@ -1093,7 +1543,7 @@ function SolutionDetailView({
           </p>
         </div>
 
-        {/* 2A: Ontology Object Chain */}
+        {/* Ontology Object Chain */}
         <div>
           <h3 className="text-[14.5px] font-semibold text-[var(--tone-ink)]">
             {isZh ? "核心业务对象与关联关系（Ontology）" : "Connected Business Objects (Ontology)"}
@@ -1129,7 +1579,7 @@ function SolutionDetailView({
           </ol>
         </div>
 
-        {/* 2B: Guarded HITL Actions & Policies */}
+        {/* Guarded HITL Actions & Policies */}
         <div>
           <h3 className="text-[14.5px] font-semibold text-[var(--tone-ink)]">
             {isZh ? "权限护栏与人工审批规则（HITL）" : "Access Policies & Human-in-the-Loop Guardrails"}
@@ -1159,188 +1609,323 @@ function SolutionDetailView({
           </div>
         </div>
 
-        {/* 2C: Selected Verified Extensions (Live from Registry entries) */}
-        <div>
-          <div className="flex flex-wrap items-baseline justify-between gap-2">
-            <h3 className="text-[14.5px] font-semibold text-[var(--tone-ink)]">
-              {isZh
-                ? "配套官方认证扩展（点击查看安全详情与校验和）"
-                : "Verified Extensions Included (Click for Security & Checksums)"}
-            </h3>
-            <a
-              href="/extensions"
-              onClick={(e) => handleInternalLinkClick(e, "/extensions", onNavigate)}
-              className="tone-focus tone-link-transition inline-flex items-center gap-1 rounded-[var(--tone-radius-sm)] text-[13px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
-            >
-              <span>{isZh ? "浏览全部应用商店" : "Browse full store"}</span>
-              <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
-            </a>
-          </div>
-
-          <div className="mt-3.5 grid gap-4 md:grid-cols-2">
-            {resolvedEntries.map((entry) => {
-              const extPath = `/extensions/${entry.slug}`;
-              const egress = getEgressLabel(entry, locale);
-              return (
-                <a
-                  key={entry.slug}
-                  href={extPath}
-                  onClick={(e) => handleInternalLinkClick(e, extPath, onNavigate)}
-                  className="tone-card tone-pressable tone-press-card tone-focus group flex min-w-0 items-start gap-3.5 p-4 hover:border-[var(--tone-border-strong)]"
-                >
-                  <ExtensionIcon slug={entry.slug} species={entry.species} size="md" />
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center justify-between gap-2">
-                      <h4 className="truncate text-[15px] leading-[1.3] font-semibold text-[var(--tone-ink)]">
-                        {getExtensionTitle(entry, locale)}
-                      </h4>
-                      <span className="tone-tabular shrink-0 font-mono text-[12px] text-[var(--tone-ink-muted)]">
-                        v{entry.version}
-                      </span>
-                    </div>
-
-                    <p className="mt-1 line-clamp-2 text-[13.5px] leading-[1.55] text-[var(--tone-ink-secondary)]">
-                      {getExtensionSummary(entry, locale)}
-                    </p>
-
-                    <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12px]">
-                      <span className="rounded-[var(--tone-radius-sm)] border border-[var(--tone-border-subtle)] bg-[var(--tone-bg-subtle)] px-2 py-0.5 font-mono text-[var(--tone-ink-secondary)]">
-                        {getTierBadgeText(entry.tier, locale)}
-                      </span>
-                      <span
-                        className={
-                          egress.isOffline
-                            ? "inline-flex items-center gap-1 font-medium text-[var(--tone-success)]"
-                            : "inline-flex items-center gap-1 font-mono text-[var(--tone-ink-muted)]"
-                        }
-                      >
-                        {egress.isOffline && (
-                          <ShieldCheck
-                            aria-hidden="true"
-                            className="h-3.5 w-3.5 shrink-0"
-                            strokeWidth={1.8}
-                          />
-                        )}
-                        <span className="truncate">{egress.text}</span>
-                      </span>
-                    </div>
-                  </div>
-                </a>
-              );
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* STEP 3: Ready-to-run Install Script */}
-      <section aria-labelledby="step-3-heading">
-        <div className="flex items-baseline gap-3">
-          <span className="tone-tabular font-mono text-[12px] font-semibold text-[var(--tone-ink-muted)]">
-            03
-          </span>
-          <h2
-            id="step-3-heading"
-            className="text-[20px] leading-[1.3] font-semibold text-[var(--tone-ink)]"
-          >
-            {isZh ? "一键装配脚本" : "Ready-to-Run Install Script"}
-          </h2>
-        </div>
-
-        <p className="mt-2.5 max-w-[760px] text-[14.5px] leading-[1.7] text-[var(--tone-ink-secondary)]">
-          {pick(solution.installNote)}
-        </p>
-
-        <div className="mt-4 overflow-hidden rounded-[var(--tone-radius-lg)] border border-[var(--tone-border)] bg-[var(--tone-bg-subtle)]">
-          <div className="flex items-center justify-between gap-3 border-b border-[var(--tone-border-subtle)] bg-[var(--tone-bg-surface)] px-4 py-2.5">
-            <div className="flex items-center gap-2 font-mono text-[12px] text-[var(--tone-ink-muted)]">
-              <Terminal aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.7} />
-              <span>profile/{solution.profileName}.sh</span>
+        {/* Selected Verified Extensions (Live from Registry entries) */}
+        {resolvedEntries.length > 0 && (
+          <div>
+            <div className="flex flex-wrap items-baseline justify-between gap-2">
+              <h3 className="text-[14.5px] font-semibold text-[var(--tone-ink)]">
+                {isZh
+                  ? "协同装配的官方开源扩展（点击查看安全详情与校验和）"
+                  : "Official Open-Source Plugins Composed (Security & Checksums)"}
+              </h3>
+              <a
+                href="/extensions"
+                onClick={(e) => handleInternalLinkClick(e, "/extensions", onNavigate)}
+                className="tone-focus tone-link-transition inline-flex items-center gap-1 rounded-[var(--tone-radius-sm)] text-[13px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
+              >
+                <span>{isZh ? "浏览全部生态目录" : "Browse full store"}</span>
+                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
+              </a>
             </div>
-            <ToneCopyButton
-              value={installScript}
-              label={isZh ? "复制命令" : "Copy script"}
-              copiedLabel={isZh ? "已复制" : "Copied"}
-              failedLabel={isZh ? "复制失败" : "Failed"}
-              variant="secondary"
-              size="sm"
-              locale={locale}
-            />
+
+            <div className="mt-3.5 grid gap-4 md:grid-cols-2">
+              {resolvedEntries.map((entry) => {
+                const extPath = `/extensions/${entry.slug}`;
+                const egress = getEgressLabel(entry, locale);
+                return (
+                  <a
+                    key={entry.slug}
+                    href={extPath}
+                    onClick={(e) => handleInternalLinkClick(e, extPath, onNavigate)}
+                    className="tone-card tone-pressable tone-press-card tone-focus group flex min-w-0 items-start gap-3.5 p-4 hover:border-[var(--tone-border-strong)]"
+                  >
+                    <ExtensionIcon slug={entry.slug} species={entry.species} size="md" />
+                    <div className="min-w-0 flex-1">
+                      <div className="flex items-center justify-between gap-2">
+                        <h4 className="truncate text-[15px] leading-[1.3] font-semibold text-[var(--tone-ink)]">
+                          {getExtensionTitle(entry, locale)}
+                        </h4>
+                        <span className="tone-tabular shrink-0 font-mono text-[12px] text-[var(--tone-ink-muted)]">
+                          v{entry.version}
+                        </span>
+                      </div>
+
+                      <p className="mt-1 line-clamp-2 text-[13.5px] leading-[1.55] text-[var(--tone-ink-secondary)]">
+                        {getExtensionSummary(entry, locale)}
+                      </p>
+
+                      <div className="mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[12px]">
+                        <span className="rounded-[var(--tone-radius-sm)] border border-[var(--tone-border-subtle)] bg-[var(--tone-bg-subtle)] px-2 py-0.5 font-mono text-[var(--tone-ink-secondary)]">
+                          {getTierBadgeText(entry.tier, locale)}
+                        </span>
+                        <span
+                          className={
+                            egress.isOffline
+                              ? "inline-flex items-center gap-1 font-medium text-[var(--tone-success)]"
+                              : "inline-flex items-center gap-1 font-mono text-[var(--tone-ink-muted)]"
+                          }
+                        >
+                          {egress.isOffline && (
+                            <ShieldCheck
+                              aria-hidden="true"
+                              className="h-3.5 w-3.5 shrink-0"
+                              strokeWidth={1.8}
+                            />
+                          )}
+                          <span className="truncate">{egress.text}</span>
+                        </span>
+                      </div>
+                    </div>
+                  </a>
+                );
+              })}
+            </div>
           </div>
-          <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-[1.7] text-[var(--tone-ink)]">
-            <code>{installScript}</code>
-          </pre>
-        </div>
+        )}
       </section>
 
-      {/* STEP 4: Next Step CTAs */}
+      {/* COMMERCIAL: 80/20 L5 Tenant Overlay + Private Delivery OR STARTER: Ready-to-Run Install Script */}
+      {showroom ? (
+        <section aria-labelledby="step-overlay-heading" className="space-y-5">
+          <div className="flex items-baseline gap-3">
+            <span className="tone-tabular font-mono text-[12px] font-semibold text-[var(--tone-ink-muted)]">
+              05
+            </span>
+            <h2
+              id="step-overlay-heading"
+              className="text-[20px] leading-[1.3] font-semibold text-[var(--tone-ink)]"
+            >
+              {isZh
+                ? "80% 通用骨架 + 20% L5 软装无损换皮（1–2 周私有化交付）"
+                : "80% Universal Backbone + 20% L5 Tenant Overlay (1–2 Week Rollout)"}
+            </h2>
+          </div>
+
+          <p className="max-w-[780px] text-[14.5px] leading-[1.7] text-[var(--tone-ink-secondary)]">
+            {pick(showroom.overlaySummary)}
+          </p>
+
+          <div className="grid gap-4 md:grid-cols-3">
+            {showroom.overlayVariants.map((variant) => (
+              <div
+                key={variant.industry.en}
+                className="flex flex-col justify-between rounded-[var(--tone-radius-md)] border border-[var(--tone-border)] bg-[var(--tone-bg-surface)] p-4"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2">
+                    <h3 className="text-[15px] font-semibold text-[var(--tone-ink)]">
+                      {pick(variant.industry)}
+                    </h3>
+                    <span className="tone-tabular font-mono text-[12px] text-[var(--tone-ink-muted)]">
+                      {pick(variant.leadTime)}
+                    </span>
+                  </div>
+                  <p className="mt-2.5 text-[13px] leading-[1.58] text-[var(--tone-ink-secondary)]">
+                    <strong className="font-medium text-[var(--tone-ink)]">
+                      {isZh ? "L5 扩展字段：" : "L5 fields: "}
+                    </strong>
+                    {pick(variant.fields)}
+                  </p>
+                  <p className="mt-1.5 text-[13px] leading-[1.58] text-[var(--tone-ink-secondary)]">
+                    <strong className="font-medium text-[var(--tone-ink)]">
+                      {isZh ? "规则与核验：" : "Rules: "}
+                    </strong>
+                    {pick(variant.rules)}
+                  </p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="grid gap-4 sm:grid-cols-2">
+            <div className="flex items-start gap-3 rounded-[var(--tone-radius-md)] border border-[var(--tone-border-subtle)] bg-[var(--tone-bg-subtle)] p-4">
+              <Server className="mt-0.5 h-4 w-4 shrink-0 text-[var(--tone-ink)]" strokeWidth={1.7} />
+              <div className="text-[13.5px] leading-[1.6] text-[var(--tone-ink-secondary)]">
+                <p className="font-semibold text-[var(--tone-ink)]">
+                  {isZh ? "私有化机房与交付周期" : "On-Premise Footprint & Delivery"}
+                </p>
+                <p className="mt-1">{pick(showroom.deliveryCycle)}</p>
+                <p className="mt-1 text-[var(--tone-ink-muted)]">{pick(showroom.hardwareSpec)}</p>
+              </div>
+            </div>
+
+            <div className="flex items-start gap-3 rounded-[var(--tone-radius-md)] border border-[var(--tone-border-subtle)] bg-[var(--tone-bg-subtle)] p-4">
+              <Lock className="mt-0.5 h-4 w-4 shrink-0 text-[var(--tone-ink)]" strokeWidth={1.7} />
+              <div className="text-[13.5px] leading-[1.6] text-[var(--tone-ink-secondary)]">
+                <p className="font-semibold text-[var(--tone-ink)]">
+                  {isZh ? "Open Core 开源与商业边界" : "Open Core Licensing Boundary"}
+                </p>
+                <p className="mt-1">
+                  {isZh
+                    ? "FDBase 底座与官方基础插件开源免费自托管（单一企业内部无人数限制）；本行业精装样板房（.fdbpkg）为宁波星核创智科技有限公司闭源商业交付方案，采用 Ed25519 离线签名交付。"
+                    : "FDBase core and base plugins are open-source and free to self-host internally; this vertical Fit-Out (.fdbpkg) is a proprietary commercial package delivered with Ed25519 offline signing by Ningbo Xinghe Chuangzhi Technology Co., Ltd."}
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : (
+        <section aria-labelledby="step-3-heading">
+          <div className="flex items-baseline gap-3">
+            <span className="tone-tabular font-mono text-[12px] font-semibold text-[var(--tone-ink-muted)]">
+              03
+            </span>
+            <h2
+              id="step-3-heading"
+              className="text-[20px] leading-[1.3] font-semibold text-[var(--tone-ink)]"
+            >
+              {isZh ? "一键装配脚本" : "Ready-to-Run Install Script"}
+            </h2>
+          </div>
+
+          <p className="mt-2.5 max-w-[760px] text-[14.5px] leading-[1.7] text-[var(--tone-ink-secondary)]">
+            {pick(solution.installNote)}
+          </p>
+
+          <div className="mt-4 overflow-hidden rounded-[var(--tone-radius-lg)] border border-[var(--tone-border)] bg-[var(--tone-bg-subtle)]">
+            <div className="flex items-center justify-between gap-3 border-b border-[var(--tone-border-subtle)] bg-[var(--tone-bg-surface)] px-4 py-2.5">
+              <div className="flex items-center gap-2 font-mono text-[12px] text-[var(--tone-ink-muted)]">
+                <Terminal aria-hidden="true" className="h-3.5 w-3.5" strokeWidth={1.7} />
+                <span>profile/{solution.profileName}.sh</span>
+              </div>
+              <ToneCopyButton
+                value={installScript}
+                label={isZh ? "复制命令" : "Copy script"}
+                copiedLabel={isZh ? "已复制" : "Copied"}
+                failedLabel={isZh ? "复制失败" : "Failed"}
+                variant="secondary"
+                size="sm"
+                locale={locale}
+              />
+            </div>
+            <pre className="overflow-x-auto p-4 font-mono text-[13px] leading-[1.7] text-[var(--tone-ink)]">
+              <code>{installScript}</code>
+            </pre>
+          </div>
+        </section>
+      )}
+
+      {/* FINAL STEP: Commercial Demo / Licensing CTA or Open-Source Next Steps */}
       <section
-        aria-labelledby="step-4-heading"
+        aria-labelledby="step-cta-heading"
         className="rounded-[var(--tone-radius-lg)] border border-[var(--tone-border)] bg-[var(--tone-bg-subtle)] p-6 sm:p-8"
       >
         <div className="flex items-baseline gap-3">
           <span className="tone-tabular font-mono text-[12px] font-semibold text-[var(--tone-ink-muted)]">
-            04
+            {fmtStep(showroom ? 6 : 4)}
           </span>
           <h2
-            id="step-4-heading"
+            id="step-cta-heading"
             className="text-[20px] leading-[1.3] font-semibold text-[var(--tone-ink)]"
           >
-            {isZh ? "立即验证或启动交付" : "Verify Live or Start Delivery"}
+            {showroom
+              ? isZh
+                ? "预约 1 对 1 实机演示或获取商业精装报价"
+                : "Book a 1-on-1 Live Demo or Request Commercial Licensing"
+              : isZh
+                ? "立即验证或启动交付"
+                : "Verify Live or Start Delivery"}
           </h2>
         </div>
 
-        <p className="mt-2 max-w-[680px] text-[14.5px] leading-[1.68] text-[var(--tone-ink-secondary)]">
-          {isZh
-            ? "在浏览器里零登录试跑权限拦截与审批回路，探索 FDE 交付实战体系，或直接下载客户端与自托管镜像完成私有部署。"
-            : "Test permission guardrails and HITL approval loops live in your browser, explore the FDE delivery program, or download FDBase to self-host on your own infrastructure."}
+        <p className="mt-2 max-w-[700px] text-[14.5px] leading-[1.68] text-[var(--tone-ink-secondary)]">
+          {showroom
+            ? isZh
+              ? "欢迎携带您的脱敏样本表/合同预约 30 分钟实机演示，原厂工程师现场跑通底价/案件组隔离、矩阵审单与 L5 定制；商务联系 business@fdbase.com。"
+              : "Bring your own sanitized spreadsheets or contracts for a 30-minute live walkthrough of zero-trust isolation, matrix auditing, and L5 rollout. Contact business@fdbase.com."
+            : isZh
+              ? "在浏览器里零登录试跑权限拦截与审批回路，探索 FDE 交付实战体系，或直接下载客户端与自托管镜像完成私有部署。"
+              : "Test permission guardrails and HITL approval loops live in your browser, explore the FDE delivery program, or download FDBase to self-host on your own infrastructure."}
         </p>
 
         <div className="mt-6 flex flex-wrap items-center gap-3">
-          <ToneButton
-            variant="primary"
-            size="md"
-            render={
+          {showroom ? (
+            <>
+              <ToneButton
+                variant="primary"
+                size="md"
+                render={<a href={buildMailtoHref(pick(showroom.demoMailSubject))} />}
+              >
+                <Mail className="h-4 w-4" strokeWidth={1.6} />
+                <span>{isZh ? "预约 1 对 1 实机演示" : "Book 1-on-1 Demo"}</span>
+              </ToneButton>
+
+              <ToneButton
+                variant="secondary"
+                size="md"
+                render={<a href={buildMailtoHref(pick(showroom.quoteMailSubject))} />}
+              >
+                <span>{isZh ? "获取商业精装报价" : "Request Commercial Quote"}</span>
+                <ArrowUpRight className="h-4 w-4" strokeWidth={1.6} />
+              </ToneButton>
+
               <a
                 href="/playground"
                 onClick={(e) => handleInternalLinkClick(e, "/playground", onNavigate)}
-              />
-            }
-          >
-            <span>{isZh ? "在线试跑交互演示" : "Try Live Playground"}</span>
-            <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
-          </ToneButton>
+                className="tone-focus tone-link-transition tone-touch-target inline-flex items-center gap-1 rounded-[var(--tone-radius-sm)] px-2 text-[14px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
+              >
+                <span>{isZh ? "30 秒免登录试跑护栏" : "Try 30s Playground"}</span>
+                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
+              </a>
 
-          <ToneButton
-            variant="secondary"
-            size="md"
-            render={
               <a
-                href="/fde"
-                onClick={(e) => handleInternalLinkClick(e, "/fde", onNavigate)}
-              />
-            }
-          >
-            <span>{isZh ? "探索 FDE 交付体系" : "Explore FDE Program"}</span>
-          </ToneButton>
+                href="/download"
+                onClick={(e) => handleInternalLinkClick(e, "/download", onNavigate)}
+                className="tone-focus tone-link-transition tone-touch-target inline-flex items-center gap-1 rounded-[var(--tone-radius-sm)] px-2 text-[14px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
+              >
+                <span>{isZh ? "免费自托管开源底座" : "Self-Host Open-Source Core"}</span>
+                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
+              </a>
+            </>
+          ) : (
+            <>
+              <ToneButton
+                variant="primary"
+                size="md"
+                render={
+                  <a
+                    href="/playground"
+                    onClick={(e) => handleInternalLinkClick(e, "/playground", onNavigate)}
+                  />
+                }
+              >
+                <span>{isZh ? "在线试跑交互演示" : "Try Live Playground"}</span>
+                <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
+              </ToneButton>
 
-          <a
-            href="/download"
-            onClick={(e) => handleInternalLinkClick(e, "/download", onNavigate)}
-            className="tone-focus tone-link-transition tone-touch-target inline-flex items-center gap-1 rounded-[var(--tone-radius-sm)] px-2 text-[14px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
-          >
-            <span>{isZh ? "下载与自托管" : "Download & Self-Host"}</span>
-            <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
-          </a>
+              <ToneButton
+                variant="secondary"
+                size="md"
+                render={
+                  <a
+                    href="/fde"
+                    onClick={(e) => handleInternalLinkClick(e, "/fde", onNavigate)}
+                  />
+                }
+              >
+                <span>{isZh ? "探索 FDE 交付体系" : "Explore FDE Program"}</span>
+              </ToneButton>
 
-          <a
-            href={LINKS.courses}
-            target="_blank"
-            rel="noreferrer"
-            className="tone-focus tone-link-transition tone-touch-target inline-flex items-center gap-1 rounded-[var(--tone-radius-sm)] px-2 text-[14px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
-          >
-            <span>{isZh ? "实战营课程" : "FDE Courses"}</span>
-            <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
-          </a>
+              <a
+                href="/download"
+                onClick={(e) => handleInternalLinkClick(e, "/download", onNavigate)}
+                className="tone-focus tone-link-transition tone-touch-target inline-flex items-center gap-1 rounded-[var(--tone-radius-sm)] px-2 text-[14px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
+              >
+                <span>{isZh ? "下载与自托管" : "Download & Self-Host"}</span>
+                <ArrowRight className="h-3.5 w-3.5" strokeWidth={1.6} />
+              </a>
+
+              <a
+                href={LINKS.courses}
+                target="_blank"
+                rel="noreferrer"
+                className="tone-focus tone-link-transition tone-touch-target inline-flex items-center gap-1 rounded-[var(--tone-radius-sm)] px-2 text-[14px] font-medium text-[var(--tone-ink-secondary)] hover:text-[var(--tone-ink)]"
+              >
+                <span>{isZh ? "实战营课程" : "FDE Courses"}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" strokeWidth={1.6} />
+              </a>
+            </>
+          )}
         </div>
       </section>
 
@@ -1348,7 +1933,7 @@ function SolutionDetailView({
       <section className="border-t border-[var(--tone-border-subtle)] pt-10">
         <div className="flex items-baseline justify-between gap-3">
           <h2 className="text-[17px] font-semibold text-[var(--tone-ink)]">
-            {isZh ? "其他行业精装方案" : "More Industry Fit-Outs"}
+            {isZh ? "其他行业精装方案" : "More Industry Solutions"}
           </h2>
           <a
             href="/solutions"
@@ -1360,7 +1945,7 @@ function SolutionDetailView({
           </a>
         </div>
 
-        <div className="mt-4 grid gap-4 md:grid-cols-2">
+        <div className="mt-4 grid gap-4 md:grid-cols-3">
           {otherSolutions.map((item) => {
             const itemPath = `/solutions/${item.slug}`;
             return (
@@ -1374,10 +1959,10 @@ function SolutionDetailView({
                   <SolutionIcon slug={item.slug} />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <h3 className="text-[15px] font-semibold text-[var(--tone-ink)]">
-                    {pick(item.title)}
+                  <h3 className="text-[14.5px] font-semibold text-[var(--tone-ink)]">
+                    {pick(item.tabLabel)}
                   </h3>
-                  <p className="mt-1 text-[13.5px] leading-[1.58] text-[var(--tone-ink-secondary)]">
+                  <p className="mt-1 line-clamp-2 text-[13px] leading-[1.58] text-[var(--tone-ink-secondary)]">
                     {pick(item.cardSummary)}
                   </p>
                 </div>

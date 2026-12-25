@@ -49,7 +49,9 @@ export function parseRoute(rawPathname: string): SiteRoute {
   if (pathname.startsWith("/solutions/")) {
     const rest = pathname.slice("/solutions/".length);
     if (rest && !rest.includes("/")) {
-      return { name: "solutions", slug: decodeSlugSegment(rest) };
+      const decoded = decodeSlugSegment(rest);
+      const canonicalSlug = decoded === "foreign-trade" ? "trade" : decoded;
+      return { name: "solutions", slug: canonicalSlug };
     }
   }
   if (pathname === "/playground") {

@@ -172,20 +172,25 @@ const SOLUTIONS_OVERVIEW_SEO: StaticRouteSeoConfig = {
   canonicalPath: "/solutions",
   title: "行业样板与解决方案 — FDBase",
   description:
-    "按行业直接套用开箱即用的企业数据本体、权限控制与人工审批样板：外贸报价与合同、全渠道 B2B 销售 CRM、零泄密企业私有知识库。",
-  twitterTitle: "FDBase Industry Solutions — Turnkey Enterprise AI Fit-Outs",
+    "FDBase 商业行业精装样板房（1 号外贸中后端防飞单、2 号零信任律所办案，12 张 1440×900 实机界面可验）与开源起步蓝图（全渠道 B2B CRM、零泄密私有知识库）。",
+  twitterTitle: "FDBase Industry Solutions — Commercial Fit-Out Showrooms & Starters",
   twitterDescription:
-    "Launch faster with zero-code industry blueprints for foreign trade quoting, omnichannel B2B sales CRM, and ACL-mirrored enterprise knowledge bases.",
+    "Inspect live commercial Fit-Out showrooms for B2B Foreign Trade and Zero-Trust Law Firms (signed .fdbpkg) alongside open-source starter blueprints.",
   jsonLd: {
     "@type": "CollectionPage",
     name: "FDBase Industry Solutions",
     description:
-      "Turnkey Apache-2.0 industry Fit-Out blueprints combining Open Enterprise Ontology, HITL approvals, and verified FDBase extensions.",
+      "Commercial vertical Fit-Out showrooms (B2B Foreign Trade, Zero-Trust Law Firm) and open-source starter blueprints built on FDBase.",
     hasPart: [
       {
         "@type": "SoftwareApplication",
-        name: "Foreign Trade & Quoting Ontology",
+        name: "B2B Foreign Trade Mid/Back-Office & Anti-Leakage Fit-Out",
         url: `${SITE_ORIGIN}/solutions/trade`,
+      },
+      {
+        "@type": "SoftwareApplication",
+        name: "Zero-Trust Law Firm Matter Governance & DD Audit Fit-Out",
+        url: `${SITE_ORIGIN}/solutions/law-firm`,
       },
       {
         "@type": "SoftwareApplication",
@@ -201,35 +206,48 @@ const SOLUTIONS_OVERVIEW_SEO: StaticRouteSeoConfig = {
   },
 };
 
+const TRADE_SOLUTION_SEO: StaticRouteSeoConfig = {
+  canonicalPath: "/solutions/trade",
+  title: "B2B 外贸中后端经营与防飞单商业精装 — FDBase 行业样板房",
+  description:
+    "与前端获客解耦的 B2B 外贸商业精装样板房（签名 .fdbpkg 交付）：6 张 1440×900 实机画面展示底价物理剥敏、超 10% 折扣 L1 审批、三单一致性审单、买家免登录对账、离职一键交接与老板真实毛利驾驶舱。",
+  twitterTitle: "B2B Foreign Trade Operations & Anti-Leakage Fit-Out — FDBase",
+  twitterDescription:
+    "Commercial B2B export Fit-Out (.fdbpkg): factory cost masking, >10% discount HITL, 3-doc matrix audit, passwordless buyer portal, atomic handover, and executive margin cockpit.",
+  jsonLd: {
+    "@type": "SoftwareApplication",
+    name: "FDBase B2B Foreign Trade Commercial Fit-Out",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Linux, macOS, Windows, Android, iOS, Web",
+    softwareVersion: "1.1.0",
+    description:
+      "Commercial Layer-4 Fit-Out (.fdbpkg) for B2B export mid/back-office operations on the open-source FDBase core: regional OSP isolation, factory cost PSP masking, HITL discount gates, cross-doc matrix audit, passwordless buyer reconciliation, and CEO margin cockpit.",
+  },
+};
+
+const LAW_FIRM_SOLUTION_SEO: StaticRouteSeoConfig = {
+  canonicalPath: "/solutions/law-firm",
+  title: "律所零信任智能办案与防串权商业精装 — FDBase 行业样板房",
+  description:
+    "部署在律所自有服务器机房的零信任商业精装样板房（签名 .fdbpkg 交付）：6 张 1440×900 实机画面展示 LIT/CORP/IP 案件组物理防串权、直接利冲硬拦截、批量合同尽调逐页溯源、P0 审限红灯、委托人免登录门户与律师离职零漏庭交接。",
+  twitterTitle: "Zero-Trust Law Firm Legal Operations Fit-Out — FDBase",
+  twitterDescription:
+    "On-premise commercial Law Firm Fit-Out (.fdbpkg): Chinese-wall matter isolation, conflict hard blocks, page-cited M&A DD matrix, P0 deadlines, client portal, and zero-miss handovers.",
+  jsonLd: {
+    "@type": "SoftwareApplication",
+    name: "FDBase Zero-Trust Law Firm Commercial Fit-Out",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Linux, macOS, Windows, Android, iOS, Web",
+    softwareVersion: "1.1.0",
+    description:
+      "Commercial Layer-4 Fit-Out (.fdbpkg) for commercial law firms on the open-source FDBase core: mutual LIT/CORP/IP_INTL Chinese-wall isolation, conflict-of-interest HITL blocks, page-cited batch contract auditing, P0 statutory deadlines, passwordless client portal, and atomic departure handovers.",
+  },
+};
+
 const SOLUTIONS_BY_SLUG = new Map<string, StaticRouteSeoConfig>([
-  [
-    "trade",
-    {
-      canonicalPath: "/solutions/trade",
-      title: "外贸企业数据本体与报价精装 — FDBase 行业样板",
-      description:
-        "打通 ERP 客户档案、外贸订单、合同 PDF 与利润红线，组合 ontology-trade-starter 与 trade-quote-starter，实现大额折扣人工审批与零泄密 AI 报价。",
-      twitterTitle: "Foreign Trade & Quoting Ontology — FDBase Solution",
-      twitterDescription:
-        "Unify ERP customers, export orders, Incoterms quoting, and contract PDFs with HITL discount approvals and zero-egress Tier 1 blueprints.",
-      jsonLd: {
-        "@type": "SoftwareApplication",
-        name: "FDBase Foreign Trade & Quoting Ontology Solution",
-        applicationCategory: "BusinessApplication",
-        operatingSystem: "Linux, macOS, Windows, Android, iOS, Web",
-        softwareVersion: "0.8.0",
-        license: "https://www.apache.org/licenses/LICENSE-2.0",
-        codeRepository: "https://github.com/fdbase/templates",
-        description:
-          "Turnkey foreign trade ontology and quoting Fit-Out combining ontology-trade-starter, trade-quote-starter, Feishu Docs, and WhatsApp/DingTalk approvals.",
-        offers: {
-          "@type": "Offer",
-          price: "0",
-          priceCurrency: "USD",
-        },
-      },
-    },
-  ],
+  ["trade", TRADE_SOLUTION_SEO],
+  ["foreign-trade", TRADE_SOLUTION_SEO],
+  ["law-firm", LAW_FIRM_SOLUTION_SEO],
   [
     "sales-crm",
     {

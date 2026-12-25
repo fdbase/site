@@ -219,6 +219,7 @@ export function App() {
     } else if (route.name === "solutions") {
       if (
         route.slug === "trade" ||
+        route.slug === "law-firm" ||
         route.slug === "sales-crm" ||
         route.slug === "enterprise-kb"
       ) {

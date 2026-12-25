@@ -1,0 +1,67 @@
+# FDBase
+
+> Open-source enterprise data ontology and action foundation for Forward Deployed Engineers (FDEs). Single static Go binary + standard PostgreSQL 17, Apache-2.0 licensed and free for white-labeling.
+
+FDBase unifies Semantic enterprise data ontology, Kinetic HITL writeback actions, and Dynamic AI agent guardrails on standard PostgreSQL 17 without Neo4j, Spark, or Kafka. Extensions are strictly governed by ADR-0005 (Four-Species Customization Taxonomy & 3-Tier `.fdbpkg` Packaging) and distributed through an Ed25519-signed registry.
+
+## Core Pages
+
+- [Home](https://fdbase.com/): Overview, live workspace preview, curated extensions, and interactive stack configurator.
+- [Extensions Directory](https://fdbase.com/extensions): All 17 Ed25519-signed Apache-2.0 extensions (11 Gold plugins, 3 zero-code templates, 3 OKLCH themes) with transparent network egress allowlists and SHA-256 supply-chain ledgers.
+- [Download & Deployment](https://fdbase.com/download): Desktop thin shell + Rust edge daemon, pure-native Android/iOS clients, and 4-mode server deployment (Docker Compose, Linux systemd, Kubernetes Helm OCI, OEM Air-Gapped Appliance).
+- [Architecture & Security](https://fdbase.com/architecture): 5-layer clean stack (L1 immutable security microkernel to L5 tenant overlay), Open Enterprise Ontology, ADR-0005, dual-UID 10001/10002 isolation, and Ed25519 offline signing.
+- [Full Machine Reference](https://fdbase.com/llms-full.txt): Complete structured catalog including all 17 extensions, tiers, egress allowlists, artifacts, and install commands.
+
+## 7-Repository Open-Source Matrix (Apache-2.0)
+
+- [fdbase/fdbase](https://github.com/fdbase/fdbase): Core Go control plane, L1/L2 open protocols, 19 built-in L3 modules, Web Studio, `extsdk`, and `fdbase-conformance`.
+- [fdbase/desktop](https://github.com/fdbase/desktop): Cross-platform Electron thin shell (`< 3,000 LOC`) + native Rust `edge/` daemon (`~9.1 MiB`, zero embedded PG17/Docker).
+- [fdbase/mobile](https://github.com/fdbase/mobile): Pure-native Android (Kotlin 2 + Jetpack Compose) and iOS (Swift 6 + SwiftUI) clients implementing native 14+9 L1 Tone IR.
+- [fdbase/plugins](https://github.com/fdbase/plugins): Official Gold-certified Tier 2 out-of-process plugins (7 IM channel drivers + 7-in-1 bundle + 3 enterprise KB connectors).
+- [fdbase/templates](https://github.com/fdbase/templates): Official zero-code Tier 1 industry starter templates and pure-JSON OKLCH Tone UI v1.3 themes.
+- [fdbase/registry](https://github.com/fdbase/registry): Ed25519-signed ecosystem catalog feeding `https://fdbase.com/registry/index.json`.
+- [fdbase/site](https://github.com/fdbase/site): Official website (`https://fdbase.com`) and Cloudflare R2 edge gateway for `/releases/*` and `/registry/*`.
+
+## Verified Extensions Index (17 — Ed25519 Signed, Apache-2.0)
+
+### Plugins (11 — Tier 2 Out-of-Process)
+- [channel-bundle](https://fdbase.com/extensions/channel-bundle): 7-in-1 official IM channel plugin bundle (`v0.8.0`)
+- [channel-dingtalk](https://fdbase.com/extensions/channel-dingtalk): DingTalk Open Platform channel plugin (`v0.8.0`)
+- [channel-discord](https://fdbase.com/extensions/channel-discord): Discord Bot API & Interactions channel plugin (`v0.8.0`)
+- [channel-slack](https://fdbase.com/extensions/channel-slack): Slack Block Kit approval channel plugin (`v0.8.0`)
+- [channel-teams](https://fdbase.com/extensions/channel-teams): Microsoft Teams Bot Framework channel plugin (`v0.8.0`)
+- [channel-telegram](https://fdbase.com/extensions/channel-telegram): Telegram Bot API channel plugin (`v0.8.0`)
+- [channel-wechat-clawbot](https://fdbase.com/extensions/channel-wechat-clawbot): WeChat ClawBot 1v1 compliant channel plugin (`v0.8.0`)
+- [channel-whatsapp-cloud](https://fdbase.com/extensions/channel-whatsapp-cloud): Meta WhatsApp Business Cloud channel plugin (`v0.8.0`)
+- [ext-conn-confluence](https://fdbase.com/extensions/ext-conn-confluence): Confluence Cloud & Data Center KB connector (`v0.8.0`)
+- [ext-conn-feishu-docs](https://fdbase.com/extensions/ext-conn-feishu-docs): Feishu/Lark Docs & Wiki KB connector (`v0.8.0`)
+- [ext-conn-notion](https://fdbase.com/extensions/ext-conn-notion): Notion Pages & Databases KB connector (`v0.8.0`)
+
+### Templates (3 — Tier 1 Zero-Code, Zero Egress)
+- [ontology-trade-starter](https://fdbase.com/extensions/ontology-trade-starter): Foreign Trade Ontology Fit-Out Starter (`v1.1.0`)
+- [sales-crm-starter](https://fdbase.com/extensions/sales-crm-starter): SMB Sales Leads & Pipeline CRM Starter Pack (`v0.3.0`)
+- [trade-quote-starter](https://fdbase.com/extensions/trade-quote-starter): Trade Quote & Export Docs Starter Pack (`v0.3.0`)
+
+### Themes (3 — Tier 1 OKLCH Tone UI, Zero Egress)
+- [enterprise-slate](https://fdbase.com/extensions/enterprise-slate): Enterprise Slate white-label brand theme (`v1.0.0`)
+- [tone-dark](https://fdbase.com/extensions/tone-dark): Tone UI low-glare dark workspace theme (`v1.0.0`)
+- [tone-light](https://fdbase.com/extensions/tone-light): Tone UI official default high-contrast light theme (`v1.0.0`)
+
+## Quick Install Commands
+
+```bash
+# Deploy FDBase Server (FDE Ontology profile)
+git clone https://github.com/fdbase/fdbase.git && cd fdbase
+FDBASE_PROFILE=fde docker compose up -d
+
+# Install any verified extension from the signed registry
+fdbase ext install <slug>
+```
+
+## Live Feeds & Resources
+
+- Live Workspace Demo: https://box.fdbase.com
+- FDE Academy: https://learn.fdbase.com
+- Signed Registry JSON Feed: https://fdbase.com/registry/index.json
+- Detached Ed25519 Signature: https://fdbase.com/registry/index.json.sig
+- Release Manifest: https://fdbase.com/releases/manifest.json

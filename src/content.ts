@@ -15,6 +15,13 @@ export interface StageTab {
   screenshotId: string;
 }
 
+export interface ValuePillar {
+  index: string;
+  tag: string;
+  title: string;
+  detail: string;
+}
+
 export interface OntologyPillar {
   tag: string;
   title: string;
@@ -78,10 +85,20 @@ export interface DeployTab {
 
 export interface SiteCopy {
   metaTitle: string;
+  routeTitles: {
+    home: string;
+    extensions: string;
+    download: string;
+    architecture: string;
+  };
   nav: {
+    extensions: string;
+    download: string;
+    architecture: string;
+    liveDemo: string;
+    courses: string;
     ontology: string;
     modules: string;
-    architecture: string;
     ecosystem: string;
     deploy: string;
     menuOpen: string;
@@ -95,8 +112,15 @@ export interface SiteCopy {
     lead: string;
     primaryCta: string;
     secondaryCta: string;
+    deployCta: string;
     inspectLabel: string;
     stageTabs: StageTab[];
+  };
+  valuePillarsSection: {
+    title: string;
+    subtitle: string;
+    architectureCta: string;
+    pillars: ValuePillar[];
   };
   ontologySection: {
     title: string;
@@ -109,6 +133,11 @@ export interface SiteCopy {
     title: string;
     subtitle: string;
     items: ModuleCard[];
+  };
+  quickDeploySection: {
+    title: string;
+    subtitle: string;
+    downloadCta: string;
   };
   architectureSection: {
     title: string;
@@ -137,6 +166,9 @@ export interface SiteCopy {
   footer: {
     license: string;
     links: {
+      extensions: string;
+      download: string;
+      architecture: string;
       live: string;
       courses: string;
       github: string;
@@ -159,6 +191,7 @@ export const LINKS = {
   githubOrg: "https://github.com/fdbase",
   github: "https://github.com/fdbase/fdbase",
   desktop: "https://github.com/fdbase/desktop",
+  desktopReleases: "https://github.com/fdbase/desktop/releases",
   mobile: "https://github.com/fdbase/mobile",
   plugins: "https://github.com/fdbase/plugins",
   templates: "https://github.com/fdbase/templates",
@@ -187,11 +220,21 @@ export const GALLERY_ORDER: readonly string[] = [
 export const COPY: Record<Locale, SiteCopy> = {
   zh: {
     metaTitle: "FDBase — FDE 开源企业数据本体与行动基座",
+    routeTitles: {
+      home: "FDBase — FDE 开源企业数据本体与行动基座",
+      extensions: "生态目录（17 项签名扩展）— FDBase",
+      download: "客户端与部署中心 — FDBase",
+      architecture: "五层架构与零信任安全白皮书 — FDBase",
+    },
     nav: {
+      extensions: "生态目录",
+      download: "客户端与部署",
+      architecture: "架构与安全",
+      liveDemo: "在线体验",
+      courses: "FDE 实战营",
       ontology: "数据本体",
-      modules: "Studio 与套件",
-      architecture: "架构与定制",
-      ecosystem: "开源生态",
+      modules: "产品界面",
+      ecosystem: "七仓生态",
       deploy: "部署",
       menuOpen: "打开菜单",
       menuClose: "关闭菜单",
@@ -200,10 +243,11 @@ export const COPY: Record<Locale, SiteCopy> = {
       eyebrowPrefix: "v0.8.0 七仓开源矩阵 · ",
       eyebrowLicense: "Apache-2.0",
       eyebrowSuffix: " · 单二进制 + PostgreSQL 17",
-      title: "开源企业级数据本体与行动基座，跑在自己的 PostgreSQL 17 上",
-      lead: "一份 ontology.yaml 收敛 SQL、ERP 与合同 PDF，自动生成 REST API、MCP 工具、强类型 OSDK 与受 HITL 审批保护的业务写回。",
-      primaryCta: "体验在线 Studio",
-      secondaryCta: "部署 FDBase",
+      title: "开源企业数据本体与 AI 行动基座，跑在自己的 PostgreSQL 17 上",
+      lead: "一份 ontology.yaml 统一业务库、ERP 与合同文件，直接交付受权限与审批保护的 API、MCP 工具与行业精装系统——零图库、零大数据集群。",
+      primaryCta: "体验在线工作台",
+      secondaryCta: "浏览生态目录",
+      deployCta: "60 秒部署",
       inspectLabel: "全屏查看",
       stageTabs: [
         { id: "devstudio-mcp", label: "Studio & MCP", screenshotId: "devstudio-mcp" },
@@ -211,6 +255,34 @@ export const COPY: Record<Locale, SiteCopy> = {
         { id: "tables-grid", label: "结构化数据引擎", screenshotId: "tables-grid" },
         { id: "workflows-canvas", label: "自动化编排", screenshotId: "workflows-canvas" },
         { id: "hub-ai", label: "AI 员工（可选）", screenshotId: "hub-ai" },
+      ],
+    },
+    valuePillarsSection: {
+      title: "为一线交付工程师打造的三大硬能力",
+      subtitle: "不堆叠重型中间件，让企业数据建模、AI 安全写回与客户精装交付在同一套 PG17 基座上闭环。",
+      architectureCta: "阅读五层架构与安全白皮书",
+      pillars: [
+        {
+          index: "01",
+          tag: "Standard PG17 · Zero Graph DB",
+          title: "标准 PG17 上的企业数据本体",
+          detail:
+            "一份声明式 ontology.yaml 统一原生业务表、合同 PDF 与外部 ERP 投影，自动生成 REST API、MCP 语义工具与强类型 OSDK，无需运维 Neo4j、Spark 或 Kafka。",
+        },
+        {
+          index: "02",
+          tag: "OSP/PSP · HITL · Dual-UID",
+          title: "不可绕过的 AI 安全护栏与审批",
+          detail:
+            "彻底终结 AI 裸写 SQL：行级数据过滤、底价字段掩码、暂存 Diff 与人工 HITL 审批总闸全部锁死在安全微核层，兼顾高效自动化与零越权泄漏。",
+        },
+        {
+          index: "03",
+          tag: "Ed25519 .fdbpkg · L5 Overlay",
+          title: "零 Fork 行业精装与无损升级",
+          detail:
+            "用 Ed25519 签名的 .fdbpkg 打包代码插件、零代码模板与 OKLCH 免费白标主题；客户字段扩展与审批阈值沉淀在独立软装层，升版回滚永不覆盖。",
+        },
       ],
     },
     ontologySection: {
@@ -281,8 +353,8 @@ export const COPY: Record<Locale, SiteCopy> = {
       ],
     },
     modulesSection: {
-      title: "FDBase Studio 控制面与可选 Workspace 套件",
-      subtitle: "默认聚焦数据本体、连接器、HITL 治理与开发者调试；重型办公界面收敛为可插拔可选套件。",
+      title: "真实运行界面：Web Studio 与移动触屏",
+      subtitle: "默认聚焦数据治理与开发者调试，办公套件按需开启；点击任意截图可全屏查看细节。",
       items: [
         {
           id: "dashboard",
@@ -322,6 +394,11 @@ export const COPY: Record<Locale, SiteCopy> = {
         },
       ],
     },
+    quickDeploySection: {
+      title: "60 秒定制你的部署栈",
+      subtitle: "按需选择 Profile、交付形态与签名扩展，实时生成可复制的一键命令。",
+      downloadCta: "查看桌面端、纯原生移动端与完整部署中心",
+    },
     architectureSection: {
       title: "五层自由度架构 · ADR\u20110005 四大定制物种",
       subtitle:
@@ -335,7 +412,7 @@ export const COPY: Record<Locale, SiteCopy> = {
         {
           layer: "L4",
           label: "签名精装与套件",
-          summary: "独立仓 Ed25519 签名 .fdbpkg 行业精装包 · 可选 Workspace 套件 · 官方 10 款 Gold 插件与 3 套零代码模板",
+          summary: "独立仓 Ed25519 签名 .fdbpkg 行业精装包 · 可选 Workspace 套件 · 官方 11 款 Gold 插件与 3 套零代码模板",
         },
         {
           layer: "L3",
@@ -434,7 +511,7 @@ export const COPY: Record<Locale, SiteCopy> = {
     },
     ecosystemSection: {
       title: "七仓开源生态矩阵",
-      subtitle: "全部以 Apache\u20112.0 托管于 github.com/fdbase，共享 L2 协议与签名供应链。",
+      subtitle: "全部以 Apache\u20112.0 托管于 github.com/fdbase，共享 L2 协议与 Ed25519 签名供应链。",
       meta: "7 公开仓库 · v0.8.0 正式签发 · 17/17 Registry 已发布",
       repos: [
         {
@@ -464,10 +541,10 @@ export const COPY: Record<Locale, SiteCopy> = {
         {
           slug: "plugins",
           name: "fdbase/plugins",
-          badge: "v0.8.0 · 10 Gold",
+          badge: "v0.8.0 · 11 Gold",
           href: LINKS.plugins,
           summary:
-            "10 款 Gold 认证云端插件：7 条全渠道 IM 通道（Slack、Telegram、钉钉、企微、Discord、WhatsApp、Teams）与 3 款知识库连接器（飞书、Notion、Confluence）。",
+            "11 款 Gold 认证云端插件：7 条全渠道 IM 通道（Slack、Telegram、钉钉、企微、Discord、WhatsApp、Teams）+ 7 合 1 聚合包与 3 款知识库连接器（飞书、Notion、Confluence）。",
         },
         {
           slug: "templates",
@@ -491,7 +568,7 @@ export const COPY: Record<Locale, SiteCopy> = {
           badge: "fdbase.com · R2 Gateway",
           href: LINKS.site,
           summary:
-            "官方网站（fdbase.com）与 Cloudflare R2 零遥测边缘分发网关（/releases/* 与 /registry/*），Service Binding 协同托管。",
+            "官方网站（https://fdbase.com）与 Cloudflare R2 边缘分发网关，零遥测承载 /releases/* 与 /registry/* 签名产物。",
         },
       ],
     },
@@ -541,8 +618,11 @@ helm upgrade --install fdbase deploy/helm/fdbase --set ha.enabled=true --set rep
     footer: {
       license: "Apache-2.0",
       links: {
-        live: "在线 Studio",
-        courses: "FDE 课程",
+        extensions: "生态目录",
+        download: "客户端与部署",
+        architecture: "架构与安全",
+        live: "在线体验",
+        courses: "FDE 实战营",
         github: "GitHub 组织",
         registry: "签名 Registry",
         desktop: "桌面端",
@@ -641,10 +721,20 @@ helm upgrade --install fdbase deploy/helm/fdbase --set ha.enabled=true --set rep
 
   en: {
     metaTitle: "FDBase — Open-Source Enterprise Data & Action Foundation for FDEs",
+    routeTitles: {
+      home: "FDBase — Open-Source Enterprise Data & Action Foundation",
+      extensions: "Extensions Directory (17 Signed Packages) — FDBase",
+      download: "Download Clients & Deployment Center — FDBase",
+      architecture: "Five-Layer Architecture & Security Whitepaper — FDBase",
+    },
     nav: {
-      ontology: "Ontology",
-      modules: "Studio & Suites",
+      extensions: "Extensions",
+      download: "Download",
       architecture: "Architecture",
+      liveDemo: "Live Demo",
+      courses: "FDE Academy",
+      ontology: "Ontology",
+      modules: "Surfaces",
       ecosystem: "Ecosystem",
       deploy: "Deploy",
       menuOpen: "Open menu",
@@ -654,10 +744,11 @@ helm upgrade --install fdbase deploy/helm/fdbase --set ha.enabled=true --set rep
       eyebrowPrefix: "v0.8.0 7-Repo Ecosystem · ",
       eyebrowLicense: "Apache-2.0",
       eyebrowSuffix: " · Single Go Binary + PostgreSQL 17",
-      title: "Open enterprise data & action foundation on standard PostgreSQL 17",
-      lead: "One ontology.yaml unifies SQL tables, ERPs, and contract PDFs into REST APIs, MCP tools, typed OSDKs, and HITL-governed writebacks.",
-      primaryCta: "Open Live Studio",
-      secondaryCta: "Deploy FDBase",
+      title: "Open enterprise data ontology & AI action foundation on PostgreSQL 17",
+      lead: "One ontology.yaml unifies SQL tables, ERPs, and contract PDFs into policy-governed REST APIs, MCP tools, and signed industry fit-outs — zero graph DB or Spark cluster.",
+      primaryCta: "Try Live Workspace",
+      secondaryCta: "Explore Extensions",
+      deployCta: "Deploy in 60s",
       inspectLabel: "Inspect full screen",
       stageTabs: [
         { id: "devstudio-mcp", label: "Studio & MCP", screenshotId: "devstudio-mcp" },
@@ -665,6 +756,35 @@ helm upgrade --install fdbase deploy/helm/fdbase --set ha.enabled=true --set rep
         { id: "tables-grid", label: "Data Engine", screenshotId: "tables-grid" },
         { id: "workflows-canvas", label: "Workflows", screenshotId: "workflows-canvas" },
         { id: "hub-ai", label: "AI Hub (Optional)", screenshotId: "hub-ai" },
+      ],
+    },
+    valuePillarsSection: {
+      title: "Three core foundations built for real-world FDE delivery",
+      subtitle:
+        "Skip heavy middleware sprawl. Model enterprise data, enforce AI writeback guardrails, and ship upgradable customer fit-outs on one standard PG17 base.",
+      architectureCta: "Read full 5-layer architecture & security whitepaper",
+      pillars: [
+        {
+          index: "01",
+          tag: "Standard PG17 · Zero Graph DB",
+          title: "Enterprise Data Ontology on Standard PG17",
+          detail:
+            "Declare SQL tables, unstructured VFS PDFs, and external ERP projections in one ontology.yaml. Auto-generate REST APIs, MCP tools, and typed OSDKs without Neo4j, Spark, or Kafka.",
+        },
+        {
+          index: "02",
+          tag: "OSP/PSP · HITL · Dual-UID",
+          title: "Unbypassable AI Guardrails & Approvals",
+          detail:
+            "End raw AI SQL writes. Row-level filtering, sensitive field masking, staging diffs, and Human-in-the-Loop approvals live inside the locked microkernel — blocking prompt-injection leaks.",
+        },
+        {
+          index: "03",
+          tag: "Ed25519 .fdbpkg · L5 Overlay",
+          title: "Zero-Fork Industry Fit-Out (.fdbpkg)",
+          detail:
+            "Deliver Ed25519-signed plugins, zero-code templates, and free OKLCH white-label themes cleanly separated from tenant customizations that survive every upgrade.",
+        },
       ],
     },
     ontologySection: {
@@ -735,9 +855,9 @@ helm upgrade --install fdbase deploy/helm/fdbase --set ha.enabled=true --set rep
       ],
     },
     modulesSection: {
-      title: "FDBase Studio & optional Workspace suite",
+      title: "Real product surfaces: Web Studio & Mobile PWA",
       subtitle:
-        "Focused by default on data ontology, connectors, approvals, and developer DX — with office apps cleanly modularized as an optional suite.",
+        "Focused by default on data ontology, approvals, and developer tooling — with optional office suites ready when needed. Click any surface to inspect full screen.",
       items: [
         {
           id: "dashboard",
@@ -777,6 +897,12 @@ helm upgrade --install fdbase deploy/helm/fdbase --set ha.enabled=true --set rep
         },
       ],
     },
+    quickDeploySection: {
+      title: "Deploy in 60 seconds",
+      subtitle:
+        "Pick your profile, deployment mode, and verified extensions to generate an exact, copy-ready install script.",
+      downloadCta: "Explore Desktop, pure-native Mobile & full deployment center",
+    },
     architectureSection: {
       title: "Five-layer architecture · ADR\u20110005 four-species customization",
       subtitle:
@@ -790,7 +916,7 @@ helm upgrade --install fdbase deploy/helm/fdbase --set ha.enabled=true --set rep
         {
           layer: "L4",
           label: "Turnkey .fdbpkg Fit-Out",
-          summary: "Independent Ed25519-signed .fdbpkg vertical packs · optional Workspace suite · 10 Gold plugins & 3 zero-code starters",
+          summary: "Independent Ed25519-signed .fdbpkg vertical packs · optional Workspace suite · 11 Gold plugins & 3 zero-code starters",
         },
         {
           layer: "L3",
@@ -920,10 +1046,10 @@ helm upgrade --install fdbase deploy/helm/fdbase --set ha.enabled=true --set rep
         {
           slug: "plugins",
           name: "fdbase/plugins",
-          badge: "v0.8.0 · 10 Gold",
+          badge: "v0.8.0 · 11 Gold",
           href: LINKS.plugins,
           summary:
-            "10 Gold-certified cloud plugins: 7 IM channels (Slack, Telegram, DingTalk, WeChat, Discord, WhatsApp, Teams) + 3 KB connectors (Feishu Docs, Notion, Confluence).",
+            "11 Gold-certified cloud plugins: 7 IM channel drivers (Slack, Telegram, DingTalk, WeChat, Discord, WhatsApp, Teams) + 7-in-1 IM bundle + 3 KB connectors (Feishu Docs, Notion, Confluence).",
         },
         {
           slug: "templates",
@@ -947,7 +1073,7 @@ helm upgrade --install fdbase deploy/helm/fdbase --set ha.enabled=true --set rep
           badge: "fdbase.com · R2 Gateway",
           href: LINKS.site,
           summary:
-            "Official marketing website (fdbase.com) and Cloudflare R2 zero-telemetry edge gateway serving /releases/* and /registry/*.",
+            "Official website (https://fdbase.com) and Cloudflare R2 edge gateway serving /releases/* and /registry/* with zero telemetry.",
         },
       ],
     },
@@ -997,8 +1123,11 @@ helm upgrade --install fdbase deploy/helm/fdbase --set ha.enabled=true --set rep
     footer: {
       license: "Apache-2.0",
       links: {
-        live: "Live Studio",
-        courses: "FDE Courses",
+        extensions: "Extensions",
+        download: "Download",
+        architecture: "Architecture",
+        live: "Live Demo",
+        courses: "FDE Academy",
         github: "GitHub Org",
         registry: "Signed Registry",
         desktop: "Desktop",

@@ -1,0 +1,220 @@
+# FDBase — Complete Technical & Extensions Reference
+
+> Canonical AI-agent reference for FDBase (`https://fdbase.com`), an Apache-2.0 open-source enterprise data ontology and action foundation built as a single static Go binary on standard PostgreSQL 17.
+
+## 1. Platform Overview
+
+- **Website**: https://fdbase.com
+- **Live Demo**: https://box.fdbase.com
+- **FDE Academy**: https://learn.fdbase.com
+- **Signed Registry Feed**: https://fdbase.com/registry/index.json
+- **Detached Ed25519 Signature**: https://fdbase.com/registry/index.json.sig
+- **Current Release Line**: `v0.8.0`
+- **License**: Apache-2.0 (free white-labeling, zero proprietary lock-in)
+- **Runtime Profiles**: `base` (Minimal Kernel), `fde` (Open Enterprise Ontology, default), `workspace` (Full Suite)
+
+## 2. Five-Layer Clean Architecture
+
+1. **L5 — Tenant Overlay**: Workspace-level overrides, role/field dynamic policies (OSP/PSP), and white-label brand bindings without forking core code.
+2. **L4 — Turnkey Industry Fit-Out (`.fdbpkg`)**: Zero-code declarative blueprints combining ontology schemas, views, Tone IR bindings, HITL actions, and sandboxed AI evals.
+3. **L3 — Unprivileged Bricks**: 19 built-in L3 modules plus out-of-process plugins executed under lowered UID `10002` (`cap_drop: [ALL]`) communicating over `ext/wire v2` JSON-RPC 2.0 Reverse WebSocket.
+4. **L2 — Locked Open Protocols**: Open Enterprise Ontology (`fdbase.ontology/v1`), OSDK, MCP, `ext/wire v2`, and 14+9 L1 Tone IR rendered natively across Web, Desktop, Android, and iOS.
+5. **L1 — Immutable Security Microkernel**: Single static Go binary (`UID 10001`) backed by standard PostgreSQL 17 with Materialized Projections, HITL Writeback, dual-layer Ed25519 offline signing, and public `#channel` minimal-intersection RAG guardrails.
+
+## 3. ADR-0005 Four-Species Customization & 3-Tier Packaging
+
+- **Species 1 — Plugins (`tier2` / `tier3`)**: Executable code plugins. `tier2` packages per-OS/Arch static binaries (`linux-amd64`, `linux-arm64`, `darwin-arm64`, <= 50 MiB, zero Docker) plus optional pinned OCI image; `tier3` references pinned `ghcr.io/fdbase/...` OCI containers (`@sha256:...`).
+- **Species 2 — Templates (`tier1`)**: Pure-declarative zero-code industry blueprints (`<= 16 MiB`, zero JS/WASM/binaries), declaring optional plugin dependencies via `requiresPlugins`.
+- **Species 3 — Themes (`tier1`)**: Pure-JSON OKLCH Tone UI v1.3 `--tone-*` token packs (`<= 16 MiB`, strictly zero JavaScript or CSS injection).
+- **Species 4 — Headless Clients**: External web/desktop/mobile/agent apps consuming OSDK and MCP with full OSP/PSP policy enforcement.
+
+## 4. 7-Repository Open-Source Matrix
+
+| Repository | URL | Role |
+| :--- | :--- | :--- |
+| `fdbase/fdbase` | https://github.com/fdbase/fdbase | Core Go control plane, L1/L2 open protocols, 19 L3 modules, Web Studio, `extsdk`, `fdbase-conformance` |
+| `fdbase/desktop` | https://github.com/fdbase/desktop | Cross-platform Electron thin shell (`< 3,000 LOC`) + native Rust `edge/` daemon (`~9.1 MiB`, CoreAudio dual-track recording, Watch Folder VFS sync, `Option+Space` Quick Capture, Ed25519 OTA) |
+| `fdbase/mobile` | https://github.com/fdbase/mobile | Pure-native Android (Kotlin 2 + Jetpack Compose, API 36, 14-module DAG, Tink+Keystore, SPKI pinning, Room WAL) & iOS (Swift 6 + SwiftUI, Keychain) with native 14+9 L1 Tone IR |
+| `fdbase/plugins` | https://github.com/fdbase/plugins | Official Gold-certified cloud code plugins (7 IM channel drivers + 7-in-1 bundle + 3 enterprise KB connectors) |
+| `fdbase/templates` | https://github.com/fdbase/templates | Official zero-code Tier 1 industry starter templates & pure-JSON OKLCH Tone UI v1.3 themes |
+| `fdbase/registry` | https://github.com/fdbase/registry | Ed25519-signed ecosystem catalog (`https://fdbase.com/registry/index.json`) |
+| `fdbase/site` | https://github.com/fdbase/site | Official marketing website (`https://fdbase.com`) & Cloudflare R2 edge gateway (`/releases/*`, `/registry/*`) |
+
+## 5. Deployment Modes
+
+```bash
+# 1. Docker Compose (recommended for evaluation & single-node production)
+git clone https://github.com/fdbase/fdbase.git && cd fdbase
+FDBASE_PROFILE=fde docker compose up -d
+
+# 2. Kubernetes Helm OCI
+helm upgrade --install fdbase oci://ghcr.io/fdbase/charts/fdbase \
+  --namespace fdbase --create-namespace \
+  --set profile=fde
+
+# 3. Linux systemd (bare-metal / Pigsty PostgreSQL 17)
+curl -fsSL https://fdbase.com/releases/install.sh | FDBASE_PROFILE=fde sh
+
+# 4. Air-gapped / offline registry mode
+FDBASE_REGISTRY_OFFLINE=true fdbased
+```
+
+## 6. Official Signed Registry Catalog (17 Verified Extensions)
+
+All 17 entries below are `published`, `gold`-certified, Apache-2.0 licensed, cross-platform (`web`, `desktop`, `mobile`), and verified in `https://fdbase.com/registry/index.json`.
+
+### Plugins (11 — Tier 2 Static Binaries + Pinned OCI)
+
+#### 1. `channel-bundle` — FDBase Official IM Channel Bundle (7-in-1) / FDBase 官方 IM 通道合集插件（七合一）
+- **ID**: `fdbase.channel-bundle` | **Version**: `0.8.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Category**: `channel` | **Certification**: `gold`
+- **URL**: https://fdbase.com/extensions/channel-bundle
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install channel-bundle`
+- **Description**: Official all-in-one out-of-process IM channel plugin bundling Slack, Telegram, DingTalk, WeChat ClawBot, Discord, WhatsApp Cloud, and Microsoft Teams drivers over ext/wire v2 Reverse WebSocket.
+- **Egress Allowlist**: `slack.com`, `hooks.slack.com`, `files.slack.com`, `api.telegram.org`, `oapi.dingtalk.com`, `api.dingtalk.com`, `api.weixin.qq.com`, `qyapi.weixin.qq.com`, `discord.com`, `gateway.discord.gg`, `cdn.discordapp.com`, `graph.facebook.com`, `login.microsoftonline.com`, `smba.trafficmanager.net`, `api.botframework.com`
+- **OCI**: `ghcr.io/fdbase/channel-plugin:0.8.0@sha256:6e1e42698564bff97db80a0a85b1f7e803181d733e6d96e4d66e73690de10d3d`
+
+#### 2. `channel-dingtalk` — DingTalk Channel Plugin / 钉钉官方通道插件
+- **ID**: `fdbase.channel-dingtalk` | **Version**: `0.8.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Category**: `channel` | **Certification**: `gold`
+- **URL**: https://fdbase.com/extensions/channel-dingtalk
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install channel-dingtalk`
+- **Description**: Official out-of-process FDBase Channel Plugin for DingTalk Open Platform with ActionCard interactive approval cards, <=32B callback tokens, JSON-RPC 2.0 Reverse WebSocket transport, and Mode B HMAC webhook verification.
+- **Egress Allowlist**: `oapi.dingtalk.com`, `api.dingtalk.com`
+- **OCI**: `ghcr.io/fdbase/channel-plugin:0.8.0@sha256:6e1e42698564bff97db80a0a85b1f7e803181d733e6d96e4d66e73690de10d3d`
+
+#### 3. `channel-discord` — Discord Channel Plugin / Discord 官方通道插件
+- **ID**: `fdbase.channel-discord` | **Version**: `0.8.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Category**: `channel` | **Certification**: `gold`
+- **URL**: https://fdbase.com/extensions/channel-discord
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install channel-discord`
+- **Description**: Official out-of-process FDBase Channel Plugin for Discord Bot API and Interactions Webhooks with Embed + ActionRow Button approval cards, <=32B custom_id callback tokens, and JSON-RPC 2.0 Reverse WebSocket transport.
+- **Egress Allowlist**: `discord.com`, `gateway.discord.gg`, `cdn.discordapp.com`
+- **OCI**: `ghcr.io/fdbase/channel-plugin:0.8.0@sha256:6e1e42698564bff97db80a0a85b1f7e803181d733e6d96e4d66e73690de10d3d`
+
+#### 4. `channel-slack` — Slack Channel Plugin / Slack 官方通道插件
+- **ID**: `fdbase.channel-slack` | **Version**: `0.8.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Category**: `channel` | **Certification**: `gold`
+- **URL**: https://fdbase.com/extensions/channel-slack
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install channel-slack`
+- **Description**: Official out-of-process FDBase Channel Plugin for Slack workspaces with Block Kit interactive approval cards, <=32B callback tokens, and JSON-RPC 2.0 Reverse WebSocket transport.
+- **Egress Allowlist**: `slack.com`, `hooks.slack.com`, `files.slack.com`
+- **OCI**: `ghcr.io/fdbase/channel-plugin:0.8.0@sha256:6e1e42698564bff97db80a0a85b1f7e803181d733e6d96e4d66e73690de10d3d`
+
+#### 5. `channel-teams` — Microsoft Teams Channel Plugin / Microsoft Teams 官方通道插件
+- **ID**: `fdbase.channel-teams` | **Version**: `0.8.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Category**: `channel` | **Certification**: `gold`
+- **URL**: https://fdbase.com/extensions/channel-teams
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install channel-teams`
+- **Description**: Official out-of-process FDBase Channel Plugin for Microsoft Teams Bot Framework with Adaptive Cards 1.5 interactive approvals, <=32B Action.Submit callback tokens, and JSON-RPC 2.0 Reverse WebSocket transport.
+- **Egress Allowlist**: `login.microsoftonline.com`, `smba.trafficmanager.net`, `api.botframework.com`
+- **OCI**: `ghcr.io/fdbase/channel-plugin:0.8.0@sha256:6e1e42698564bff97db80a0a85b1f7e803181d733e6d96e4d66e73690de10d3d`
+
+#### 6. `channel-telegram` — Telegram Channel Plugin / Telegram 官方通道插件
+- **ID**: `fdbase.channel-telegram` | **Version**: `0.8.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Category**: `channel` | **Certification**: `gold`
+- **URL**: https://fdbase.com/extensions/channel-telegram
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install channel-telegram`
+- **Description**: Official out-of-process FDBase Channel Plugin for Telegram Bot API supporting InlineKeyboard approval buttons with strict <=32B callback_data tokens and JSON-RPC 2.0 Reverse WebSocket transport.
+- **Egress Allowlist**: `api.telegram.org`
+- **OCI**: `ghcr.io/fdbase/channel-plugin:0.8.0@sha256:6e1e42698564bff97db80a0a85b1f7e803181d733e6d96e4d66e73690de10d3d`
+
+#### 7. `channel-wechat-clawbot` — WeChat ClawBot Official 1v1 Channel Plugin / 微信 ClawBot 官方 1v1 合规通道插件
+- **ID**: `fdbase.channel-wechat-clawbot` | **Version**: `0.8.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Category**: `channel` | **Certification**: `gold`
+- **URL**: https://fdbase.com/extensions/channel-wechat-clawbot
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install channel-wechat-clawbot`
+- **Description**: Official compliant out-of-process FDBase Channel Plugin for WeChat ClawBot 1v1 messaging using official ClawBot bot APIs only, with 3-tier card degradation (/批准 /驳回 reply commands + signed mobile PWA links), <=32B callback tokens, and JSON-RPC 2.0 Reverse WebSocket transport.
+- **Egress Allowlist**: `api.weixin.qq.com`, `qyapi.weixin.qq.com`
+- **OCI**: `ghcr.io/fdbase/channel-plugin:0.8.0@sha256:6e1e42698564bff97db80a0a85b1f7e803181d733e6d96e4d66e73690de10d3d`
+
+#### 8. `channel-whatsapp-cloud` — WhatsApp Business Cloud Channel Plugin / WhatsApp Business Cloud 官方通道插件
+- **ID**: `fdbase.channel-whatsapp-cloud` | **Version**: `0.8.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Category**: `channel` | **Certification**: `gold`
+- **URL**: https://fdbase.com/extensions/channel-whatsapp-cloud
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install channel-whatsapp-cloud`
+- **Description**: Official compliant out-of-process FDBase Channel Plugin for the Meta WhatsApp Business Cloud API using official Graph API endpoints only, with Interactive Reply Buttons carrying <=32B callback tokens and JSON-RPC 2.0 Reverse WebSocket transport.
+- **Egress Allowlist**: `graph.facebook.com`
+- **OCI**: `ghcr.io/fdbase/channel-plugin:0.8.0@sha256:6e1e42698564bff97db80a0a85b1f7e803181d733e6d96e4d66e73690de10d3d`
+
+#### 9. `ext-conn-confluence` — Confluence Cloud & Data Center Connector / Confluence Cloud / Data Center 知识库连接器
+- **ID**: `fdbase.ext-conn-confluence` | **Version**: `0.8.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Category**: `connector` | **Certification**: `gold`
+- **URL**: https://fdbase.com/extensions/ext-conn-confluence
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-conn-confluence`
+- **Description**: Tier C ext/wire v2 enterprise KB connector for Confluence Cloud and Data Center with CQL incremental cursors, XHTML Storage Format to Markdown conversion, zero-Base64 attachments, and page restriction ACL mirroring.
+- **Egress Allowlist**: `*.atlassian.net`, `api.atlassian.com`
+- **OCI**: `ghcr.io/fdbase/ext-conn-confluence:0.8.0@sha256:259fa3c93cd5e780229ee45e41041e628337fe1a355a0e8faff572955db80d04`
+
+#### 10. `ext-conn-feishu-docs` — Feishu Docs & Wiki Connector / 飞书云文档与知识库连接器
+- **ID**: `fdbase.ext-conn-feishu-docs` | **Version**: `0.8.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Category**: `connector` | **Certification**: `gold`
+- **URL**: https://fdbase.com/extensions/ext-conn-feishu-docs
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-conn-feishu-docs`
+- **Description**: Tier C ext/wire v2 enterprise KB connector for Feishu/Lark Docs and Wiki spaces with incremental page-token cursors, zero-Base64 AttachmentRef streaming, and user/department ACL mirroring.
+- **Egress Allowlist**: `open.feishu.cn`, `open.larksuite.com`
+- **OCI**: `ghcr.io/fdbase/ext-conn-feishu-docs:0.8.0@sha256:5c2d80c52f70490e904ffc0ea2c256bb116f212734416d57392f0ec361f7b3b2`
+
+#### 11. `ext-conn-notion` — Notion Pages & Databases Connector / Notion 页面与数据库知识库连接器
+- **ID**: `fdbase.ext-conn-notion` | **Version**: `0.8.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Category**: `connector` | **Certification**: `gold`
+- **URL**: https://fdbase.com/extensions/ext-conn-notion
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-conn-notion`
+- **Description**: Tier C ext/wire v2 enterprise KB connector for Notion Pages and Databases with recursive block-to-Markdown rendering, start_cursor incremental pagination, zero-Base64 file attachments, and member ACL mapping.
+- **Egress Allowlist**: `api.notion.com`, `prod-files-secure.s3.us-west-2.amazonaws.com`
+- **OCI**: `ghcr.io/fdbase/ext-conn-notion:0.8.0@sha256:bdc04eb41082e48663b32a464e256d8570cbd3defcb32f194c7608449ec92b34`
+
+### Templates (3 — Tier 1 Pure-Declarative Zero-Code Fit-Out Packs)
+
+#### 12. `ontology-trade-starter` — Foreign Trade Ontology Fit-Out Starter / 外贸企业数据本体精装样板套件
+- **ID**: `fdbase.ontology-trade-starter` | **Version**: `1.1.0` | **Min Host**: `0.3.0` | **Tier**: `tier1` | **Certification**: `gold`
+- **URL**: https://fdbase.com/extensions/ontology-trade-starter
+- **Repository**: https://github.com/fdbase/templates
+- **Install**: `fdbase ext install ontology-trade-starter`
+- **Description**: Gold-certified Open Enterprise Ontology reference Fit-Out pack combining ERP Customer projections, native Sales Orders, VFS Contract PDFs, typed LinkTypes, OSP/PSP policies, HITL discount Actions, Tone IR ontology bindings, and sandboxed AI evals.
+- **Egress Allowlist**: None (Zero external network egress — pure declarative / offline safe)
+- **Requires Plugins**: None (standalone)
+
+#### 13. `sales-crm-starter` — SMB Sales Leads & Pipeline CRM Starter Pack / SMB 销售线索与商机漏斗套件
+- **ID**: `fdbase.pack-sales-crm-starter` | **Version**: `0.3.0` | **Min Host**: `0.3.0` | **Tier**: `tier1` | **Certification**: `gold`
+- **URL**: https://fdbase.com/extensions/sales-crm-starter
+- **Repository**: https://github.com/fdbase/templates
+- **Install**: `fdbase ext install sales-crm-starter`
+- **Description**: Pure-declarative Tier 1 .fdbpkg starter pack for SMB sales teams featuring lead intake, Kanban deal pipeline, SVG funnel analytics, AI deal qualification, and HITL special-discount approval.
+- **Egress Allowlist**: None (Zero external network egress — pure declarative / offline safe)
+- **Requires Plugins**: None (standalone)
+
+#### 14. `trade-quote-starter` — Trade Quote & Export Docs Starter Pack / 外贸全链路报价与单证套件
+- **ID**: `fdbase.pack-trade-quote-starter` | **Version**: `0.3.0` | **Min Host**: `0.3.0` | **Tier**: `tier1` | **Certification**: `gold`
+- **URL**: https://fdbase.com/extensions/trade-quote-starter
+- **Repository**: https://github.com/fdbase/templates
+- **Install**: `fdbase ext install trade-quote-starter`
+- **Description**: Pure-declarative Tier 1 .fdbpkg industry starter pack for export quotation, Incoterms 2020 margin guardrails, HS tariff lookup, Proforma Invoice generation, and HITL discount approval.
+- **Egress Allowlist**: None (Zero external network egress — pure declarative / offline safe)
+- **Requires Plugins**: None (standalone)
+
+### Themes (3 — Tier 1 Pure-JSON OKLCH Tone UI Packs)
+
+#### 15. `enterprise-slate` — Enterprise Slate (White-Label Base) / 企业冷灰白标基础主题
+- **ID**: `fdbase.theme-enterprise-slate` | **Version**: `1.0.0` | **Min Host**: `0.3.0` | **Tier**: `tier1` | **Scope**: `brand` | **Certification**: `gold`
+- **URL**: https://fdbase.com/extensions/enterprise-slate
+- **Repository**: https://github.com/fdbase/templates
+- **Install**: `fdbase ext install enterprise-slate`
+- **Description**: Neutral enterprise slate brand theme tailored for tenant white-labeling, customizable logos, and crisp tabular density with zero JS injection.
+- **Egress Allowlist**: None (Zero external network egress — pure declarative / offline safe)
+
+#### 16. `tone-dark` — Tone UI Dark / Tone UI 深色主题
+- **ID**: `fdbase.theme-tone-dark` | **Version**: `1.0.0` | **Min Host**: `0.3.0` | **Tier**: `tier1` | **Scope**: `both` | **Certification**: `gold`
+- **URL**: https://fdbase.com/extensions/tone-dark
+- **Repository**: https://github.com/fdbase/templates
+- **Install**: `fdbase ext install tone-dark`
+- **Description**: Official low-glare dark workspace theme built on Tone UI `--tone-*` CSS tokens for extended operator and FDE sessions.
+- **Egress Allowlist**: None (Zero external network egress — pure declarative / offline safe)
+
+#### 17. `tone-light` — Tone UI Light (Official Default) / Tone UI 浅色默认主题
+- **ID**: `fdbase.theme-tone-light` | **Version**: `1.0.0` | **Min Host**: `0.3.0` | **Tier**: `tier1` | **Scope**: `both` | **Certification**: `gold`
+- **URL**: https://fdbase.com/extensions/tone-light
+- **Repository**: https://github.com/fdbase/templates
+- **Install**: `fdbase ext install tone-light`
+- **Description**: Official high-contrast light theme built strictly on Tone UI `--tone-*` semantic CSS tokens with zero executable JavaScript.
+- **Egress Allowlist**: None (Zero external network egress — pure declarative / offline safe)

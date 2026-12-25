@@ -8,7 +8,7 @@
     <title>FDBase — FDE 开源企业数据本体与行动基座</title>
     <meta
       name="description"
-      content="FDE 开源企业数据本体与行动基座：五层架构、ADR-0005 四大定制物种与七仓开源生态（fdbase / desktop / mobile / plugins / templates / registry / site），单静态 Go 二进制 + 标准 PostgreSQL 17，Apache-2.0 免费白标。"
+      content="FDE 开源企业数据本体与行动基座：五层架构、ADR-0005 四大定制物种与七仓开源生态（fdbase / desktop / mobile / plugins / templates / registry / site），17 款 Ed25519 签名认证扩展，单静态 Go 二进制 + 标准 PostgreSQL 17，Apache-2.0 免费白标。"
     />
     <meta
       name="keywords"
@@ -22,7 +22,7 @@
     <meta property="og:title" content="FDBase — FDE 开源企业数据本体与行动基座" />
     <meta
       property="og:description"
-      content="五层架构与 ADR-0005 四大定制物种，七仓开源矩阵覆盖服务端、桌面边缘端、纯原生移动端、10 款 Gold 插件、零代码模板、Ed25519 签名 Registry 与官网边缘网关。单一 Go 二进制跑在标准 PG17 上。"
+      content="五层架构与 ADR-0005 四大定制物种，七仓开源矩阵与 17 款 Ed25519 签名认证扩展覆盖服务端、桌面边缘端、纯原生移动端、Gold 插件、零代码模板、签名 Registry 与官网边缘网关。单一 Go 二进制跑在标准 PG17 上。"
     />
     <meta property="og:url" content="https://fdbase.com/" />
     <meta property="og:image" content="https://fdbase.com/screenshots/hub-ai-light.webp" />
@@ -32,11 +32,14 @@
     <meta name="twitter:title" content="FDBase — Open-Source Enterprise Data &amp; Action Foundation for FDEs" />
     <meta
       name="twitter:description"
-      content="5-layer architecture, ADR-0005 four-species customization, and 7-repo Apache-2.0 ecosystem (core, desktop, native mobile, 10 Gold plugins, templates, signed registry, site/R2 gateway) on standard PG17."
+      content="5-layer architecture, ADR-0005 four-species customization, 7-repo Apache-2.0 ecosystem, and 17 Ed25519-signed extensions (11 Gold plugins, 3 templates, 3 OKLCH themes) on standard PG17."
     />
     <meta name="twitter:image" content="https://fdbase.com/screenshots/hub-ai-light.webp" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="apple-touch-icon" href="/fdbase-icon-512.png" />
+    <script id="fdbase-jsonld" type="application/ld+json">
+      {"@context":"https://schema.org","@type":"SoftwareApplication","name":"FDBase","applicationCategory":"BusinessApplication","operatingSystem":"Linux, macOS, Windows, Android, iOS, Web","softwareVersion":"0.8.0","license":"https://www.apache.org/licenses/LICENSE-2.0","url":"https://fdbase.com/","downloadUrl":"https://fdbase.com/download","codeRepository":"https://github.com/fdbase/fdbase","description":"Open-source enterprise data ontology and action foundation for FDEs on a single Go binary and standard PostgreSQL 17.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}
+    </script>
     <script>
       try {
         var stored = localStorage.getItem("fdbase-site-theme");

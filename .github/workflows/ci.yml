@@ -41,6 +41,7 @@ jobs:
           pnpm run build
           ./node_modules/.bin/tsc -p releases-worker/tsconfig.json --noEmit
           (cd releases-worker && node --test test/worker.test.ts)
+          node --test worker/seo.test.ts
 
       - name: Public-repo hygiene & zero-secret check
         run: |

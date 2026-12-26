@@ -1,10 +1,10 @@
 # FDBase — Complete Technical & Extensions Reference
 
-> Canonical AI-agent reference for FDBase (`https://fdbase.com`), an Apache-2.0 open-source enterprise data ontology and action foundation built as a single static Go binary on standard PostgreSQL 17.
+> Canonical AI-agent reference for FDBase (`https://fdbase.com`), an open-source, modular AI-Native digital base for individuals and enterprises (ADR-0014) built on one 512 MB immutable security chassis (single static Go binary + standard PostgreSQL 17 + S3/local storage).
 
 ## 1. Platform Overview
 
-- **Website**: https://fdbase.com
+- **Website**: https://fdbase.com (Copyright © 2026 Ningbo Xinghe Chuangzhi Technology Co., Ltd. — All Rights Reserved)
 - **Interactive 30-Second Playground**: https://fdbase.com/playground
 - **Industry Solutions**: https://fdbase.com/solutions
 - **Honest Architecture Comparisons**: https://fdbase.com/compare
@@ -16,43 +16,84 @@
 - **Signed Registry Feed**: https://fdbase.com/registry/index.json
 - **Detached Ed25519 Signature**: https://fdbase.com/registry/index.json.sig
 - **Release Manifest**: https://fdbase.com/releases/manifest.json
-- **Current Release Line**: `v0.8.0`
-- **License**: Apache-2.0 (free white-labeling, zero proprietary lock-in)
-- **Runtime Profiles**: `base` (Minimal Kernel), `fde` (Open Enterprise Ontology, default), `workspace` (Full Suite)
+- **Registry Snapshot Synced At**: `2026-12-26T09:10:59+08:00`
+- **Dual Onboarding Modes**: **Personal (`opc`)** — quiet solo AI workbench with controlled single-owner self-approval and lightweight local storage; **Team & Enterprise (`enterprise`)** — full multi-member RBAC/ACL, mandatory dual-person HITL approvals, S3/HA/K8s. Personal workspaces upgrade in-place to Enterprise with zero data migration.
+- **Data Sovereignty Guarantee**: Every built-in module and external plugin can be enabled, disabled, or uninstalled independently at runtime — **uninstalling never runs `DROP TABLE` or `DROP SCHEMA`** so historical data is preserved losslessly.
+- **Licensing**: Core & Clients (`fdbase/fdbase`, `desktop`, `ios`, `android`): FDBase Open Source License (Apache-2.0 with Additional Conditions); SDKs & Ecosystem (`extsdk`, `plugins`, `workspace-suite`, `templates`, `registry`): Apache-2.0.
 
 ## 2. Five-Layer Clean Architecture
 
 1. **L5 — Tenant Overlay**: Workspace-level overrides, role/field dynamic policies (OSP/PSP), and white-label brand bindings without forking core code.
 2. **L4 — Turnkey Industry Fit-Out (`.fdbpkg`)**: Zero-code declarative blueprints combining ontology schemas, views, Tone IR bindings, HITL actions, and sandboxed AI evals.
-3. **L3 — Unprivileged Bricks**: 19 built-in L3 modules plus out-of-process plugins executed under lowered UID `10002` (`cap_drop: [ALL]`) communicating over `ext/wire v2` JSON-RPC 2.0 Reverse WebSocket.
+3. **L3 — Unprivileged Bricks**: Hot-pluggable built-in L3 modules (`instance_plugin_states`) plus out-of-process plugins executed under lowered UID `10002` (`fdbase-plugin-supervisor`, `cap_drop: [ALL]`, `read_only`, `role_app_<slug>`, `netsec` egress allowlist) communicating over `ext/wire v2` JSON-RPC 2.0 Reverse WebSocket.
 4. **L2 — Locked Open Protocols**: Open Enterprise Ontology (`fdbase.ontology/v1`), OSDK, MCP, `ext/wire v2`, and 14+9 L1 Tone IR rendered natively across Web, Desktop, Android, and iOS.
 5. **L1 — Immutable Security Microkernel**: Single static Go binary (`UID 10001`) backed by standard PostgreSQL 17 with Materialized Projections, HITL Writeback, dual-layer Ed25519 offline signing, and public `#channel` minimal-intersection RAG guardrails.
 
-## 3. ADR-0005 Four-Species Customization & 3-Tier Packaging
+## 3. ADR-0005 Four-Species Boundaries & ADR-0014 Declarative Presets
 
-- **Species 1 — Plugins (`tier2` / `tier3`)**: Executable code plugins. `tier2` packages per-OS/Arch static binaries (`linux-amd64`, `linux-arm64`, `darwin-arm64`, <= 50 MiB, zero Docker) plus optional pinned OCI image; `tier3` references pinned `ghcr.io/fdbase/...` OCI containers (`@sha256:...`).
+- **Species 1 — Plugins (`tier1.5` / `tier2` / `tier3`)**: Executable code plugins. `tier1.5` delivers signed Trusted ESM UI bundles; `tier2` packages per-OS/Arch static binaries (`linux-amd64`, `linux-arm64`, `darwin-arm64`, <= 50 MiB) plus optional pinned OCI image; `tier3` references pinned `ghcr.io/fdbase/...` OCI containers (`@sha256:...`).
 - **Species 2 — Templates (`tier1`)**: Pure-declarative zero-code industry blueprints (`<= 16 MiB`, zero JS/WASM/binaries), declaring optional plugin dependencies via `requiresPlugins`.
 - **Species 3 — Themes (`tier1`)**: Pure-JSON OKLCH Tone UI v1.3 `--tone-*` token packs (`<= 16 MiB`, strictly zero JavaScript or CSS injection).
 - **Species 4 — Headless Clients**: External web/desktop/mobile/agent apps consuming OSDK and MCP with full OSP/PSP policy enforcement.
+- **Declarative Presets (`presets/`)**: Pure JSON manifest pointers declaring target `mode`, `builtin_modules`, `plugins`, `templates`, and `theme`. Applied via Kahn topological ordering; every component remains independently toggleable or uninstallable afterward without dropping tables.
 
-## 4. Open-Source Repository Matrix
+## 4. Official Declarative Presets (4)
+
+#### 1. `personal-ai-starter` — Personal AI Starter / 个人 AI 知识馆（极简起步）
+- **Version**: `1.0.0` | **Mode**: Personal (`opc`) | **Theme**: `tone-light`
+- **Description (EN)**: Minimal quiet workspace for solo users with Knowledge Base, multidimensional Tables, and MCP / Skills studio without enterprise office clutter.
+- **Description (ZH)**: 单人极简静默工作台：内置个人 AI 知识馆、多维表与 MCP/技能扩展，关闭重度办公与团队协作模块。
+- **Built-in Modules Enabled**: kb, tables, dev-studio
+- **Built-in Modules Disabled**: collab, channels
+- **Plugins**: none
+- **Templates**: none
+
+#### 2. `personal-workspace` — Personal All-in-One Workspace / 个人全能工作台
+- **Version**: `1.0.0` | **Mode**: Personal (`opc`) | **Theme**: `tone-light`
+- **Description (EN)**: Full-featured solo AI workspace combining Knowledge Base, Tables, Workflows, Git KB, Developer Studio, and Office Tools.
+- **Description (ZH)**: 面向个人创作者与独立开发者的全能 AI 工作台：知识馆、多维表、工作流、Git 知识库、开发工作台与办公文档工具。
+- **Built-in Modules Enabled**: kb, tables, workflows, dev-studio, git-kb
+- **Built-in Modules Disabled**: channels, collab
+- **Plugins**: ext-office-tools
+- **Templates**: none
+
+#### 3. `enterprise-collab-suite` — Enterprise Collaboration Suite / 企业团队协作台
+- **Version**: `1.0.0` | **Mode**: Enterprise (`enterprise`) | **Theme**: `enterprise-slate`
+- **Description (EN)**: Team-ready enterprise workspace combining built-in Knowledge Base, Tables, Collaboration, Workflows, and IM Channels with external Workspace Suite plugins (Hub Chat, Calendar, Meetings, Projects), Approval Flow, Project Management, and the Project Delivery template.
+- **Description (ZH)**: 面向团队协作的企业级工作台：内置知识馆、多维表、协同评论、工作流与 IM 通道，联动外置 Workspace Suite 协作插件（频道与编排室、日历、会议、项目）、审批流、项目管理插件与项目交付起步模板。
+- **Built-in Modules Enabled**: kb, tables, collab, workflows, channels, dev-studio
+- **Built-in Modules Disabled**: none
+- **Plugins**: workspace-hub-chat, workspace-calendar, workspace-meetings, workspace-projects, ext-approval-flow, ext-pm
+- **Templates**: project-delivery-starter
+
+#### 4. `enterprise-ontology-fde` — Enterprise Ontology & FDE Base / 企业数据本体与 FDE 交付底座
+- **Version**: `1.0.0` | **Mode**: Enterprise (`enterprise`) | **Theme**: `enterprise-slate`
+- **Description (EN)**: Forward-Deployed Engineering data foundation with Ontology, Connectors, Workflows, Knowledge Base, Tables, ERP Sync, and Trade Ontology starter pack.
+- **Description (ZH)**: 面向企业数据本体与 FDE 现场交付的专业底座：本体引擎、连接器、工作流、精装控制面、ERP 同步插件与外贸本体起步模板，关闭办公噪音模块。
+- **Built-in Modules Enabled**: ontology, connectors, workflows, kb, tables, collab, dev-studio, git-kb, kb-connectors
+- **Built-in Modules Disabled**: channels
+- **Plugins**: ext-erp-sync
+- **Templates**: ontology-trade-starter
+
+## 5. Open-Source Repository Matrix
 
 | Repository | URL | Role |
 | :--- | :--- | :--- |
-| `fdbase/fdbase` | https://github.com/fdbase/fdbase | Core Go control plane, L1/L2 open protocols, 19 L3 modules, Web Studio, `extsdk`, `fdbase-conformance` |
-| `fdbase/desktop` | https://github.com/fdbase/desktop | Cross-platform Electron thin shell (`< 3,000 LOC`) + native Rust `edge/` daemon (`~9.1 MiB`, CoreAudio dual-track recording, Watch Folder VFS sync, `Option+Space` Quick Capture, Ed25519 OTA) |
+| `fdbase/fdbase` | https://github.com/fdbase/fdbase | Core Go control plane, L1/L2 open protocols, hot-pluggable L3 modules, Web Studio, `extsdk`, `fdbase-conformance` |
+| `fdbase/desktop` | https://github.com/fdbase/desktop | Cross-platform Electron thin shell (`< 3,000 LOC`) + native Rust `edge/` daemon (`~9.1 MiB`, zero embedded PG17/Docker, 3-entry Personal/Enterprise onboarding) |
 | `fdbase/ios` | https://github.com/fdbase/ios | Pure-native iOS (Swift 6 + SwiftUI, Keychain) client with native 14+9 L1 Tone IR |
-| `fdbase/android` | https://github.com/fdbase/android | Pure-native Android (Kotlin 2 + Jetpack Compose, API 36, 14-module DAG, Tink+Keystore, SPKI pinning, Room WAL) client with native 14+9 L1 Tone IR |
-| `fdbase/plugins` | https://github.com/fdbase/plugins | Official Gold-certified cloud code plugins (7 standalone IM channel drivers + 3 enterprise KB connectors) |
-| `fdbase/templates` | https://github.com/fdbase/templates | Official zero-code Tier 1 industry starter templates & pure-JSON OKLCH Tone UI v1.3 themes |
-| `fdbase/registry` | https://github.com/fdbase/registry | Ed25519-signed ecosystem catalog (`https://fdbase.com/registry/index.json`) |
-| `fdbase/site` | https://github.com/fdbase/site | Official marketing website (`https://fdbase.com`) & Cloudflare R2 edge gateway (`/releases/*`, `/registry/*`) |
+| `fdbase/android` | https://github.com/fdbase/android | Pure-native Android (Kotlin 2 + Jetpack Compose, API 36, Tink+Keystore, SPKI pinning) client with native 14+9 L1 Tone IR |
+| `fdbase/plugins` | https://github.com/fdbase/plugins | Official Apache-2.0 plugins (IM channels, KB connectors, Open Office Kit, Enterprise Mail, ASR, parsers, tools) |
+| `fdbase/workspace-suite` | https://github.com/fdbase/workspace-suite | Official Apache-2.0 Workspace Suite plugins (`workspace-hub-chat`, `workspace-calendar`, `workspace-meetings`, `workspace-projects`) |
+| `fdbase/templates` | https://github.com/fdbase/templates | Official Apache-2.0 zero-code Tier 1 industry starter templates & pure-JSON OKLCH Tone UI v1.3 themes |
+| `fdbase/registry` | https://github.com/fdbase/registry | Ed25519-signed ecosystem catalog & declarative presets (`https://fdbase.com/registry/index.json`) |
+| `fdbase/site` | https://github.com/fdbase/site | Official website (`https://fdbase.com`, All Rights Reserved) & Cloudflare R2 edge gateway (`/releases/*`, `/registry/*`) |
 
-## 5. Industry Solutions, Playground & Honest Comparisons
+## 6. Industry Solutions, Playground & Honest Comparisons
 
 ### Turnkey Industry Solutions (`/solutions`)
 - **Overview**: https://fdbase.com/solutions
-- **B2B Foreign Trade Mid/Back-Office & Anti-Leakage Commercial Fit-Out** (`https://fdbase.com/solutions/trade`, alias `/solutions/foreign-trade`): Commercial signed `.fdbpkg` Fit-Out on the open-source FDBase core, featuring 6 live 1440×900 product screens for regional OSP isolation, physical factory-cost PSP masking, >10% discount HITL, cross-document matrix auditing, passwordless buyer reconciliation, atomic handover, and CEO true-margin cockpit. 80% universal B2B export backbone + 20% L5 Tenant Overlay tailored in 1–2 weeks. Commercial demo & licensing: `business@fdbase.com`.
+- **B2B Foreign Trade Mid/Back-Office & Anti-Leakage Commercial Fit-Out** (`https://fdbase.com/solutions/trade`, alias `/solutions/foreign-trade`): Commercial signed `.fdbpkg` Fit-Out on the open-source FDBase core, featuring 6 live 1440×900 product screens for regional OSP isolation, physical factory-cost PSP masking, >10% discount HITL, cross-document matrix auditing, passwordless buyer reconciliation, atomic handover, and CEO true-margin cockpit. Commercial demo & licensing: `business@fdbase.com`.
 - **Zero-Trust Law Firm Legal Operations Commercial Fit-Out** (`https://fdbase.com/solutions/law-firm`): On-premise commercial signed `.fdbpkg` Fit-Out on the open-source FDBase core, featuring 6 live 1440×900 product screens for mutual `LIT`/`CORP`/`IP_INTL` Chinese-wall isolation, conflict-of-interest hard blocks, page-cited M&A due-diligence matrix auditing, P0 statutory deadline calendars, passwordless client portals, and zero-miss departure handovers. Commercial demo & licensing: `business@fdbase.com`.
 - **Interior Design & Build Multi-Site Operations Commercial Fit-Out** (`https://fdbase.com/solutions/interior-renovation`): On-premise commercial signed `.fdbpkg` Fit-Out on the open-source FDBase core, featuring 6 live 1440×900 product screens for `ext-pm` multi-site construction Gantt scheduling, `WEST_RES`/`BINJIANG_RES`/`COMM` regional isolation, factory supplier-cost and per-site true-margin PSP masking, >=CNY 20,000 change-order and over-budget procurement HITL, blueprint-vs-BOQ omission auditing, passwordless homeowner sign-off portals, and per-site executive margin cockpit. Commercial demo & licensing: `business@fdbase.com`.
 - **Discrete Manufacturing & OEM Factory Operations Commercial Fit-Out** (`https://fdbase.com/solutions/oem-manufacturing`, alias `/solutions/manufacturing`): Plant-intranet commercial signed `.fdbpkg` Fit-Out on the open-source FDBase core (512 MB RAM baseline), featuring 6 live 1440×900 product screens for `ext-pm` multi-line production Gantt & kit-readiness alerts, `DIE_CAST`/`CNC_MACH`/`ASSEMBLY` plant-unit OSP isolation, raw-material floor-cost and target-cost PSP masking, CAD Rev.C vs. costing sheet omission auditing, passwordless anti-kickback supplier bidding portals, >=CNY 500K OEM quote and >8% supplier PO HITL, and per-line true-margin & stagnant-stock cockpit. Commercial demo & licensing: `business@fdbase.com`.
@@ -61,188 +102,629 @@
 
 ### Zero-Login 30-Second Interactive Playground (`/playground`)
 - **URL**: https://fdbase.com/playground
-- **Simulator A — Ontology × Security Guardrails × HITL Approval Loop**: Demonstrates public `#channel` minimal-intersection RAG isolation (`$caller_principals = ['space:sales-general']`), OSP/PSP field masking, deterministic HITL pause on `discount > 10%`, interactive Approve/Reject decision cards, and an immutable audit ledger.
-- **Simulator B — Base ← Fit-Out Bundle ← Tenant Overlay**: Demonstrates RFC 7396 three-layer overlay upgrades (`v1.1.0 -> v1.2.0`) and one-click rollback while preserving 100% of live L5 tenant custom fields with zero `DROP TABLE`.
+- **Simulator A — Ontology × Security Guardrails × HITL Approval Loop**: Public `#channel` minimal-intersection RAG isolation, OSP/PSP field masking, deterministic HITL pause on `discount > 10%`, interactive Approve/Reject decision cards, and an immutable audit ledger.
+- **Simulator B — Base ← Fit-Out Bundle ← Tenant Overlay**: RFC 7396 three-layer overlay upgrades and one-click rollback while preserving 100% of live L5 tenant custom fields with zero `DROP TABLE`.
 
 ### Honest Architecture Comparisons (`/compare`)
-- **Overview**: https://fdbase.com/compare
-- **FDBase vs Palantir Foundry** (`https://fdbase.com/compare/foundry`): Compares Foundry's large-enterprise data platform with FDBase's Apache-2.0 single Go binary + standard PostgreSQL 17 (`~512 MB` RAM baseline, zero Spark/Neo4j/vendor lock-in).
-- **FDBase vs Dify / n8n / Coze** (`https://fdbase.com/compare/workflow`): Compares prompt/workflow orchestrators with OS-grade enterprise data ontology, Dual-UID process isolation, native Desktop/Mobile clients, and upgradeable `.fdbpkg` Fit-Outs (including when to combine them).
-- **FDBase with Feishu / DingTalk / Slack** (`https://fdbase.com/compare/im`): Explains how FDBase augments—not replaces—existing workplace IM platforms as thin approval and query surfaces while keeping enterprise data and AI governance inside your own PostgreSQL 17.
-
-## 6. Security Review Packet, Changelog, FDE Hub & Quickstart Docs
-
-- **Enterprise Security Review Packet** (`https://fdbase.com/security`): Print/PDF-ready InfoSec checklist covering Dual-UID isolation (`fdbased` UID `10001` owning `0600` `.master.key` vs `fdbase-agent` UID `10002`, `cap_drop: [ALL]`, `no-new-privileges:true`, zero `docker.sock`), PG17 Space ACL, OSP/PSP dynamic policies, HITL writeback gates, dual-layer Ed25519 signed `manifest.json` (anti-rollback `seq`, `expires_at`, 30s Kill-Switch), Cosign keyless image signatures + SLSA provenance + SPDX SBOM, zero telemetry, explicit plugin egress allowlists, and GitHub Security Advisories (`https://github.com/fdbase/fdbase/security`).
-- **Engineering Changelog** (`https://fdbase.com/changelog`): Chronological release milestones (`v0.8.0`, `v0.7.0`, `v0.6.0`, `v0.5.0`), live stable manifest check, plus Atom/RSS feeds (`https://fdbase.com/releases/atom.xml`, `https://fdbase.com/releases/security-atom.xml`).
-- **FDE Partner & Delivery Hub** (`https://fdbase.com/fde`): Dual-track guide for Forward Deployed Engineers (build vertical `.fdbpkg` packs once, deploy to 10+ clients without core forks via `https://learn.fdbase.com`) and Enterprise Teams (transparent comparison of 100% free Apache-2.0 self-hosting vs FDE-assisted turnkey Fit-Out delivery).
-- **Quickstart Docs** (`https://fdbase.com/docs`): Five practical guides: (1) 60-Second Self-Host, (2) Install Your First Connector, (3) Apply an Industry Fit-Out Pack, (4) Connect Desktop & Native Mobile, and (5) Build & Sign Your Own `.fdbpkg` with `extsdk@v0.8.0` and `fdbase-conformance`.
+- **FDBase vs Palantir Foundry** (`https://fdbase.com/compare/foundry`)
+- **FDBase vs Dify / n8n / Coze** (`https://fdbase.com/compare/workflow`)
+- **FDBase with Feishu / DingTalk / Slack** (`https://fdbase.com/compare/im`)
 
 ## 7. Deployment Modes
 
 ```bash
-# 1. Docker Compose (recommended for evaluation & single-node production)
-git clone https://github.com/fdbase/fdbase.git && cd fdbase
-FDBASE_PROFILE=fde docker compose up -d
+# 1. Personal 1-Minute Local Quickstart (PostgreSQL 17 + local storage, zero RustFS)
+fdbase local up
 
-# 2. Kubernetes Helm OCI
+# 2. Personal Lightweight Docker Compose (Mac / Windows / NAS / 2C4G)
+POSTGRES_PASSWORD="$(openssl rand -hex 32)" docker compose -f deploy/compose/docker-compose.personal.yml up -d
+
+# 3. Enterprise Docker Compose (single-node production with S3/RustFS + plugin supervisor)
+git clone https://github.com/fdbase/fdbase.git && cd fdbase
+cp .env.example .env && make docker-up
+
+# 4. Linux systemd (bare-metal / Pigsty PostgreSQL 17)
+git clone https://github.com/fdbase/fdbase.git && cd fdbase
+sudo bash deploy/systemd/install.sh --dry-run
+sudo bash deploy/systemd/install.sh
+
+# 5. Kubernetes Helm OCI (HA cluster)
 helm upgrade --install fdbase oci://ghcr.io/fdbase/charts/fdbase \
   --namespace fdbase --create-namespace \
-  --set profile=fde
-
-# 3. Linux systemd (bare-metal / Pigsty PostgreSQL 17)
-curl -fsSL https://fdbase.com/releases/install.sh | FDBASE_PROFILE=fde sh
-
-# 4. Air-gapped / offline registry mode
-FDBASE_REGISTRY_OFFLINE=true fdbased
+  --set ha.enabled=true --set replicaCount=2
 ```
 
-## 8. Official Signed Registry Catalog (16 Verified Extensions)
+## 8. Official Signed Registry Catalog (68 Entries)
 
-All 16 entries below are `published`, `gold`-certified, Apache-2.0 licensed, cross-platform (`web`, `desktop`, `mobile`), and verified in `https://fdbase.com/registry/index.json`.
+All entries below are verified in `https://fdbase.com/registry/index.json`.
 
-### Plugins (10 — Tier 2 Static Binaries + Pinned OCI)
+### Plugins (53)
 
-#### 1. `channel-dingtalk` — DingTalk Channel Plugin / 钉钉官方通道插件
-- **ID**: `fdbase.channel-dingtalk` | **Version**: `0.8.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Category**: `channel` | **Certification**: `gold`
+#### 1. `channel-dingtalk` — DingTalk / 钉钉
+- **ID**: `fdbase.channel-dingtalk` | **Version**: `0.15.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `channel` | **Certification**: `gold` | **License**: `Apache-2.0`
 - **URL**: https://fdbase.com/extensions/channel-dingtalk
 - **Repository**: https://github.com/fdbase/plugins
 - **Install**: `fdbase ext install channel-dingtalk`
-- **Description**: Official out-of-process FDBase Channel Plugin for DingTalk Open Platform with ActionCard interactive approval cards, <=32B callback tokens, JSON-RPC 2.0 Reverse WebSocket transport, and Mode B HMAC webhook verification.
-- **Egress Allowlist**: `oapi.dingtalk.com`, `api.dingtalk.com`
-- **OCI**: `ghcr.io/fdbase/channel-plugin:0.8.0@sha256:6e1e42698564bff97db80a0a85b1f7e803181d733e6d96e4d66e73690de10d3d`
+- **Description**: Query data and approve actions directly inside DingTalk chats.
+- **Egress Allowlist**: oapi.dingtalk.com, api.dingtalk.com
+- **OCI**: `ghcr.io/fdbase/channel-dingtalk:0.15.0@sha256:e51803a81cf6a7cad553e368d5f4db6dc6a4b12b8024aa0533d8eed8a3beb1e1`
 
-#### 2. `channel-discord` — Discord Channel Plugin / Discord 官方通道插件
-- **ID**: `fdbase.channel-discord` | **Version**: `0.8.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Category**: `channel` | **Certification**: `gold`
+#### 2. `channel-discord` — Discord / Discord
+- **ID**: `fdbase.channel-discord` | **Version**: `0.15.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `channel` | **Certification**: `gold` | **License**: `Apache-2.0`
 - **URL**: https://fdbase.com/extensions/channel-discord
 - **Repository**: https://github.com/fdbase/plugins
 - **Install**: `fdbase ext install channel-discord`
-- **Description**: Official out-of-process FDBase Channel Plugin for Discord Bot API and Interactions Webhooks with Embed + ActionRow Button approval cards, <=32B custom_id callback tokens, and JSON-RPC 2.0 Reverse WebSocket transport.
-- **Egress Allowlist**: `discord.com`, `gateway.discord.gg`, `cdn.discordapp.com`
-- **OCI**: `ghcr.io/fdbase/channel-plugin:0.8.0@sha256:6e1e42698564bff97db80a0a85b1f7e803181d733e6d96e4d66e73690de10d3d`
+- **Description**: Run AI queries and handle team approvals inside Discord channels.
+- **Egress Allowlist**: discord.com, gateway.discord.gg, cdn.discordapp.com
+- **OCI**: `ghcr.io/fdbase/channel-discord:0.15.0@sha256:a5f11e84d555819d57bb56206f65210f812e8b2724e1a64ee0eb7da09d077628`
 
-#### 3. `channel-slack` — Slack Channel Plugin / Slack 官方通道插件
-- **ID**: `fdbase.channel-slack` | **Version**: `0.8.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Category**: `channel` | **Certification**: `gold`
+#### 3. `channel-email` — Enterprise Email (SMTP/IMAP & XOAUTH2) / 企业邮箱（SMTP/IMAP & XOAUTH2）
+- **ID**: `fdbase.channel-email` | **Version**: `0.15.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `channel` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/channel-email
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install channel-email`
+- **Description**: Controlled enterprise email channel and governed outbound reply sidecar with L1 approval hash verification, anti-loop circuit breaking, streaming CAS attachments, and optional IMAP approval polling.
+- **Egress Allowlist**: oauth2.googleapis.com, login.microsoftonline.com, smtp.gmail.com, imap.gmail.com, smtp.office365.com, outlook.office365.com
+- **OCI**: `ghcr.io/fdbase/channel-email:0.15.0@sha256:6e17614a6e2c891dc4d98831ae20e1eb150d703be2909dd12db061b36fc33c24`
+
+#### 4. `channel-feishu` — Feishu / Lark / 飞书
+- **ID**: `fdbase.channel-feishu` | **Version**: `0.15.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `channel` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/channel-feishu
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install channel-feishu`
+- **Description**: Chat with FDBase AI, send interactive approval cards, and receive button callbacks inside Feishu and Lark.
+- **Egress Allowlist**: open.feishu.cn, open.larksuite.com
+- **OCI**: `ghcr.io/fdbase/channel-feishu:0.15.0@sha256:a5069c4ece9c4663d16848b2e750c900d1e6ce66bc41445e0c4a116c5d27b34c`
+
+#### 5. `channel-slack` — Slack / Slack
+- **ID**: `fdbase.channel-slack` | **Version**: `0.15.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `channel` | **Certification**: `gold` | **License**: `Apache-2.0`
 - **URL**: https://fdbase.com/extensions/channel-slack
 - **Repository**: https://github.com/fdbase/plugins
 - **Install**: `fdbase ext install channel-slack`
-- **Description**: Official out-of-process FDBase Channel Plugin for Slack workspaces with Block Kit interactive approval cards, <=32B callback tokens, and JSON-RPC 2.0 Reverse WebSocket transport.
-- **Egress Allowlist**: `slack.com`, `hooks.slack.com`, `files.slack.com`
-- **OCI**: `ghcr.io/fdbase/channel-plugin:0.8.0@sha256:6e1e42698564bff97db80a0a85b1f7e803181d733e6d96e4d66e73690de10d3d`
+- **Description**: Query business data, run workflows, and approve requests in Slack.
+- **Egress Allowlist**: slack.com, hooks.slack.com, files.slack.com, wss-primary.slack.com, wss-backup.slack.com
+- **OCI**: `ghcr.io/fdbase/channel-slack:0.15.0@sha256:de25a99e5a4bb666e4276c88803d9db171a2bf0817523683168c4ec3a62037ba`
 
-#### 4. `channel-teams` — Microsoft Teams Channel Plugin / Microsoft Teams 官方通道插件
-- **ID**: `fdbase.channel-teams` | **Version**: `0.8.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Category**: `channel` | **Certification**: `gold`
+#### 6. `channel-teams` — Microsoft Teams / Microsoft Teams
+- **ID**: `fdbase.channel-teams` | **Version**: `0.15.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `channel` | **Certification**: `gold` | **License**: `Apache-2.0`
 - **URL**: https://fdbase.com/extensions/channel-teams
 - **Repository**: https://github.com/fdbase/plugins
 - **Install**: `fdbase ext install channel-teams`
-- **Description**: Official out-of-process FDBase Channel Plugin for Microsoft Teams Bot Framework with Adaptive Cards 1.5 interactive approvals, <=32B Action.Submit callback tokens, and JSON-RPC 2.0 Reverse WebSocket transport.
-- **Egress Allowlist**: `login.microsoftonline.com`, `smba.trafficmanager.net`, `api.botframework.com`
-- **OCI**: `ghcr.io/fdbase/channel-plugin:0.8.0@sha256:6e1e42698564bff97db80a0a85b1f7e803181d733e6d96e4d66e73690de10d3d`
+- **Description**: Use your AI assistant and approval cards directly inside Microsoft Teams.
+- **Egress Allowlist**: login.microsoftonline.com, smba.trafficmanager.net, api.botframework.com
+- **OCI**: `ghcr.io/fdbase/channel-teams:0.15.0@sha256:414ca90e4e6850b3b4df324d9664d723170804829a906f522601feeff79f13d0`
 
-#### 5. `channel-telegram` — Telegram Channel Plugin / Telegram 官方通道插件
-- **ID**: `fdbase.channel-telegram` | **Version**: `0.8.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Category**: `channel` | **Certification**: `gold`
+#### 7. `channel-telegram` — Telegram / Telegram
+- **ID**: `fdbase.channel-telegram` | **Version**: `0.15.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `channel` | **Certification**: `gold` | **License**: `Apache-2.0`
 - **URL**: https://fdbase.com/extensions/channel-telegram
 - **Repository**: https://github.com/fdbase/plugins
 - **Install**: `fdbase ext install channel-telegram`
-- **Description**: Official out-of-process FDBase Channel Plugin for Telegram Bot API supporting InlineKeyboard approval buttons with strict <=32B callback_data tokens and JSON-RPC 2.0 Reverse WebSocket transport.
-- **Egress Allowlist**: `api.telegram.org`
-- **OCI**: `ghcr.io/fdbase/channel-plugin:0.8.0@sha256:6e1e42698564bff97db80a0a85b1f7e803181d733e6d96e4d66e73690de10d3d`
+- **Description**: Check data, get alerts, and approve requests through Telegram.
+- **Egress Allowlist**: api.telegram.org
+- **OCI**: `ghcr.io/fdbase/channel-telegram:0.15.0@sha256:a87f045762bb6fed0132623c7aca58cbf90d87b1ca6f113ee3862cd52e14a54e`
 
-#### 6. `channel-wechat-clawbot` — WeChat ClawBot Official 1v1 Channel Plugin / 微信 ClawBot 官方 1v1 合规通道插件
-- **ID**: `fdbase.channel-wechat-clawbot` | **Version**: `0.8.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Category**: `channel` | **Certification**: `gold`
+#### 8. `channel-wechat-clawbot` — WeChat / 微信
+- **ID**: `fdbase.channel-wechat-clawbot` | **Version**: `0.15.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `channel` | **Certification**: `gold` | **License**: `Apache-2.0`
 - **URL**: https://fdbase.com/extensions/channel-wechat-clawbot
 - **Repository**: https://github.com/fdbase/plugins
 - **Install**: `fdbase ext install channel-wechat-clawbot`
-- **Description**: Official compliant out-of-process FDBase Channel Plugin for WeChat ClawBot 1v1 messaging using official ClawBot bot APIs only, with 3-tier card degradation (/批准 /驳回 reply commands + signed mobile PWA links), <=32B callback tokens, and JSON-RPC 2.0 Reverse WebSocket transport.
-- **Egress Allowlist**: `api.weixin.qq.com`, `qyapi.weixin.qq.com`
-- **OCI**: `ghcr.io/fdbase/channel-plugin:0.8.0@sha256:6e1e42698564bff97db80a0a85b1f7e803181d733e6d96e4d66e73690de10d3d`
+- **Description**: Compliant 1-on-1 WeChat access for instant AI lookups and approvals.
+- **Egress Allowlist**: api.weixin.qq.com, qyapi.weixin.qq.com
+- **OCI**: `ghcr.io/fdbase/channel-wechat-clawbot:0.15.0@sha256:cfbf521d59024d4e7db3c8445734e7f03004290f48ba2aea8f41f316ada5a3b2`
 
-#### 7. `channel-whatsapp-cloud` — WhatsApp Business Cloud Channel Plugin / WhatsApp Business Cloud 官方通道插件
-- **ID**: `fdbase.channel-whatsapp-cloud` | **Version**: `0.8.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Category**: `channel` | **Certification**: `gold`
+#### 9. `channel-wecom` — WeCom (Enterprise WeChat) / 企业微信
+- **ID**: `fdbase.channel-wecom` | **Version**: `0.15.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `channel` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/channel-wecom
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install channel-wecom`
+- **Description**: Deliver app messages, interactive template cards, and AES-CBC verified approval callbacks inside Enterprise WeChat (WeCom).
+- **Egress Allowlist**: qyapi.weixin.qq.com
+- **OCI**: `ghcr.io/fdbase/channel-wecom:0.15.0@sha256:49a5877a76debc325abd55ca23142025e58c1c15e5092b1ecaa8a05406fcef2f`
+
+#### 10. `channel-whatsapp-cloud` — WhatsApp / WhatsApp
+- **ID**: `fdbase.channel-whatsapp-cloud` | **Version**: `0.15.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `channel` | **Certification**: `gold` | **License**: `Apache-2.0`
 - **URL**: https://fdbase.com/extensions/channel-whatsapp-cloud
 - **Repository**: https://github.com/fdbase/plugins
 - **Install**: `fdbase ext install channel-whatsapp-cloud`
-- **Description**: Official compliant out-of-process FDBase Channel Plugin for the Meta WhatsApp Business Cloud API using official Graph API endpoints only, with Interactive Reply Buttons carrying <=32B callback tokens and JSON-RPC 2.0 Reverse WebSocket transport.
-- **Egress Allowlist**: `graph.facebook.com`
-- **OCI**: `ghcr.io/fdbase/channel-plugin:0.8.0@sha256:6e1e42698564bff97db80a0a85b1f7e803181d733e6d96e4d66e73690de10d3d`
+- **Description**: Receive alerts and handle customer approvals over WhatsApp.
+- **Egress Allowlist**: graph.facebook.com
+- **OCI**: `ghcr.io/fdbase/channel-whatsapp-cloud:0.15.0@sha256:79e3e645ab2c90a82ce5d71ecf69f8158849f56e3610739a27840288f17c84dd`
 
-#### 8. `ext-conn-confluence` — Confluence Cloud & Data Center Connector / Confluence Cloud / Data Center 知识库连接器
-- **ID**: `fdbase.ext-conn-confluence` | **Version**: `0.8.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Category**: `connector` | **Certification**: `gold`
+#### 11. `ext-ai-exam-bench` — AI Pre-Launch Exam Bench / AI 上岗前模拟考试台
+- **ID**: `fdbase.ext-ai-exam-bench` | **Version**: `0.12.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `tool` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-ai-exam-bench
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-ai-exam-bench`
+- **Description**: Certify AI assistants, prompts, and knowledge bases before launch using deterministic five-rubric exams, non-negotiable red-line vetoes, version regression diffs, and readiness reports.
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/ext-ai-exam-bench:0.12.0@sha256:f14e7d88b9f911b43638dc263da755fcfed9f02643dfc64ccdae698bd776b09d`
+
+#### 12. `ext-ai-ledger` — AI Workload & Cost Ledger / AI 工作量与花费账本
+- **ID**: `fdbase.ext-ai-ledger` | **Version**: `0.12.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `tool` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-ai-ledger
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-ai-ledger`
+- **Description**: Exact integer micro-unit AI cost accounting, multi-dimensional department/employee/project attribution, human-hours ROI tracking, budget guardrails, and finance-ready CSV/Markdown statements.
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/ext-ai-ledger:0.12.0@sha256:32d96ebb90be147b596ffffa08bd4fa13273a8a9519723fc9956529719769769`
+
+#### 13. `ext-ambient-capture` — Instant Capture & Auto-Fill / 拍照语音自动录单
+- **ID**: `fdbase.ext-ambient-capture` | **Version**: `0.12.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `parser` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-ambient-capture
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-ambient-capture`
+- **Description**: Turn order emails, voice notes, scanned delivery slips, and chat forwards into pre-checked order drafts, bilingual quotations, reconciliation records, and weekly reports.
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/ext-ambient-capture:0.12.0@sha256:64b947096707e1892d4065f691eeb3123f508466f271c86014d9086032e9a070`
+
+#### 14. `ext-approval-flow` — Enterprise Approval Flow / 公司通用审批流
+- **ID**: `fdbase.ext-approval-flow` | **Version**: `0.12.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `tool` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-approval-flow
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-approval-flow`
+- **Description**: Universal company approval workflows for quotes, low-margin exceptions, payments, and contracts with conditional multi-stage routing, anti-self-approval guards, SLA tracking, and a SHA-256 audit ledger.
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/ext-approval-flow:0.12.0@sha256:eaa45709d4ea3bffe23a148f3e058502a290b6f53f653c637ecf93e72757521c`
+
+#### 15. `ext-atomic-handover` — One-Click Employee Handover / 员工离职一键交接
+- **ID**: `fdbase.ext-atomic-handover` | **Version**: `0.12.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `tool` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-atomic-handover
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-atomic-handover`
+- **Description**: Inventory and atomically hand over customers, active orders, open receivables, partner portals, pending approvals, and AI assistants during offboarding with dry-run checks and one-click rollback.
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/ext-atomic-handover:0.12.0@sha256:6d82109f2912565504c7ddab56fc1a03e33bb43150383b42412ffd6557d12dae`
+
+#### 16. `ext-ceo-cockpit` — Executive Profit Cockpit / 老板真实毛利驾驶舱
+- **ID**: `fdbase.ext-ceo-cockpit` | **Version**: `0.12.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `tool` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-ceo-cockpit
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-ceo-cockpit`
+- **Description**: Exact integer-cent true profit breakdown, overdue receivables aging, stagnant inventory and delay alerts, and a 60-second executive morning brief.
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/ext-ceo-cockpit:0.12.0@sha256:73930a52c42fa34a71591dd934128f0a7d9a20f147f77931cb3948756a169fe3`
+
+#### 17. `ext-conn-confluence` — Confluence / Confluence
+- **ID**: `fdbase.ext-conn-confluence` | **Version**: `0.12.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `connector` | **Certification**: `gold` | **License**: `Apache-2.0`
 - **URL**: https://fdbase.com/extensions/ext-conn-confluence
 - **Repository**: https://github.com/fdbase/plugins
 - **Install**: `fdbase ext install ext-conn-confluence`
-- **Description**: Tier C ext/wire v2 enterprise KB connector for Confluence Cloud and Data Center with CQL incremental cursors, XHTML Storage Format to Markdown conversion, zero-Base64 attachments, and page restriction ACL mirroring.
-- **Egress Allowlist**: `*.atlassian.net`, `api.atlassian.com`
-- **OCI**: `ghcr.io/fdbase/ext-conn-confluence:0.8.0@sha256:259fa3c93cd5e780229ee45e41041e628337fe1a355a0e8faff572955db80d04`
+- **Description**: Sync Confluence spaces and pages so AI answers from up-to-date docs.
+- **Egress Allowlist**: *.atlassian.net, api.atlassian.com
+- **OCI**: `ghcr.io/fdbase/ext-conn-confluence:0.12.0@sha256:dd5db41160f379ac4f84842a6a88a20ac0d4a3fe2e8de7ef8f2555f7c289f6ee`
 
-#### 9. `ext-conn-feishu-docs` — Feishu Docs & Wiki Connector / 飞书云文档与知识库连接器
-- **ID**: `fdbase.ext-conn-feishu-docs` | **Version**: `0.8.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Category**: `connector` | **Certification**: `gold`
+#### 18. `ext-conn-feishu-bitable` — Feishu Bitable / 飞书多维表格
+- **ID**: `fdbase.ext-conn-feishu-bitable` | **Version**: `0.14.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `connector` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-conn-feishu-bitable
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-conn-feishu-bitable`
+- **Description**: Zero-downtime Feishu/Lark Bitable connector with schema discovery, Shadow Diff reconcile stats, persistent anti-loop/idempotency caches, controlled media transfer, and HITL-approved batch writeback.
+- **Egress Allowlist**: open.feishu.cn, open.larksuite.com
+- **OCI**: `ghcr.io/fdbase/ext-conn-feishu-bitable:0.14.0@sha256:2043420918a0ed73db864037e256e2b219542fc66a23ebbaf90e1b1b6ebaf511`
+
+#### 19. `ext-conn-feishu-docs` — Feishu Docs / 飞书文档
+- **ID**: `fdbase.ext-conn-feishu-docs` | **Version**: `0.12.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `connector` | **Certification**: `gold` | **License**: `Apache-2.0`
 - **URL**: https://fdbase.com/extensions/ext-conn-feishu-docs
 - **Repository**: https://github.com/fdbase/plugins
 - **Install**: `fdbase ext install ext-conn-feishu-docs`
-- **Description**: Tier C ext/wire v2 enterprise KB connector for Feishu/Lark Docs and Wiki spaces with incremental page-token cursors, zero-Base64 AttachmentRef streaming, and user/department ACL mirroring.
-- **Egress Allowlist**: `open.feishu.cn`, `open.larksuite.com`
-- **OCI**: `ghcr.io/fdbase/ext-conn-feishu-docs:0.8.0@sha256:5c2d80c52f70490e904ffc0ea2c256bb116f212734416d57392f0ec361f7b3b2`
+- **Description**: Sync Feishu docs and wikis with permissions intact for grounded AI answers.
+- **Egress Allowlist**: open.feishu.cn, open.larksuite.com
+- **OCI**: `ghcr.io/fdbase/ext-conn-feishu-docs:0.12.0@sha256:5b486a400926da39ec05cf40318e605c5dae621426235ebcf824ff9fe5f52954`
 
-#### 10. `ext-conn-notion` — Notion Pages & Databases Connector / Notion 页面与数据库知识库连接器
-- **ID**: `fdbase.ext-conn-notion` | **Version**: `0.8.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Category**: `connector` | **Certification**: `gold`
+#### 20. `ext-conn-feishu-drive` — Feishu Drive / 飞书云盘
+- **ID**: `fdbase.ext-conn-feishu-drive` | **Version**: `0.15.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `connector` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-conn-feishu-drive
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-conn-feishu-drive`
+- **Description**: Incrementally sync Feishu / Lark Drive folders and files with permission metadata, streaming file downloads, and SSRF-hardened egress.
+- **Egress Allowlist**: open.feishu.cn, open.larksuite.com
+- **OCI**: `ghcr.io/fdbase/ext-conn-feishu-drive:0.15.0@sha256:817f814022dd34375764ef8bc346a8b451c67811d6b23f4dccdada0ae8c1478a`
+
+#### 21. `ext-conn-feishu-project` — Feishu Project / 飞书项目
+- **ID**: `fdbase.ext-conn-feishu-project` | **Version**: `0.12.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `connector` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-conn-feishu-project
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-conn-feishu-project`
+- **Description**: Two-way sync for Feishu Project (Meego) work items with workflow node guardrails.
+- **Egress Allowlist**: project.feishu.cn, open.feishu.cn, open.larksuite.com
+- **OCI**: `ghcr.io/fdbase/ext-conn-feishu-project:0.12.0@sha256:4cdc994dfaa6ccac78bf43ba63a9d98d933fdeda4d7b17797f903ad814f2ee41`
+
+#### 22. `ext-conn-gdrive` — Google Drive / Google Drive 云盘
+- **ID**: `fdbase.ext-conn-gdrive` | **Version**: `0.15.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `connector` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-conn-gdrive
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-conn-gdrive`
+- **Description**: Incrementally sync Google Drive and Shared Drives via OAuth2 or Service Account with directory tree resolution, streaming file references, and mirrored ACL permissions.
+- **Egress Allowlist**: www.googleapis.com, oauth2.googleapis.com, drive.google.com
+- **OCI**: `ghcr.io/fdbase/ext-conn-gdrive:0.15.0@sha256:48a05dc8708b8981e49aa212278422031f56b8527c1be4bcf00a94d400ea81fc`
+
+#### 23. `ext-conn-github` — GitHub Issues & Projects / GitHub Issues 与项目
+- **ID**: `fdbase.ext-conn-github` | **Version**: `0.12.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `connector` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-conn-github
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-conn-github`
+- **Description**: Two-way sync for GitHub Issues and Projects v2 with FDBase work items.
+- **Egress Allowlist**: api.github.com
+- **OCI**: `ghcr.io/fdbase/ext-conn-github:0.12.0@sha256:5d1a80d38691ebc80598da847613216c0269f50d4df3970c57c0cfdae83ab6cd`
+
+#### 24. `ext-conn-jira` — Jira / Jira 项目管理
+- **ID**: `fdbase.ext-conn-jira` | **Version**: `0.12.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `connector` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-conn-jira
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-conn-jira`
+- **Description**: Two-way sync for Jira Cloud, Data Center, and JSM issues with safe workflow writeback.
+- **Egress Allowlist**: *.atlassian.net, api.atlassian.com
+- **OCI**: `ghcr.io/fdbase/ext-conn-jira:0.12.0@sha256:362817e9e9899a758b8aa3648c7a7b6d8617b638184ec05672ac6859b06b4f21`
+
+#### 25. `ext-conn-linear` — Linear / Linear
+- **ID**: `fdbase.ext-conn-linear` | **Version**: `0.12.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `connector` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-conn-linear
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-conn-linear`
+- **Description**: Two-way sync for Linear issues, cycles, and comments with FDBase.
+- **Egress Allowlist**: api.linear.app
+- **OCI**: `ghcr.io/fdbase/ext-conn-linear:0.12.0@sha256:f7d297d1efaad8eb02d5b38bfd8c190074a0a193ae40da8f7a3dd27c38b2ad68`
+
+#### 26. `ext-conn-m365` — Microsoft 365 (OneDrive & SharePoint) / Microsoft 365 企业云盘
+- **ID**: `fdbase.ext-conn-m365` | **Version**: `0.12.0` | **Min Host**: `0.9.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `connector` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-conn-m365
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-conn-m365`
+- **Description**: Incrementally sync OneDrive and SharePoint document libraries into FDBase with Microsoft Graph delta cursors, streaming attachments, and mirrored ACL permissions.
+- **Egress Allowlist**: graph.microsoft.com, login.microsoftonline.com
+- **OCI**: `ghcr.io/fdbase/ext-conn-m365:0.12.0@sha256:b5dac91f064ed7d3d7152f16439e743cf708e995bd3fdb6f3b54f46b02302c29`
+
+#### 27. `ext-conn-notion` — Notion / Notion
+- **ID**: `fdbase.ext-conn-notion` | **Version**: `0.12.0` | **Min Host**: `0.8.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `connector` | **Certification**: `gold` | **License**: `Apache-2.0`
 - **URL**: https://fdbase.com/extensions/ext-conn-notion
 - **Repository**: https://github.com/fdbase/plugins
 - **Install**: `fdbase ext install ext-conn-notion`
-- **Description**: Tier C ext/wire v2 enterprise KB connector for Notion Pages and Databases with recursive block-to-Markdown rendering, start_cursor incremental pagination, zero-Base64 file attachments, and member ACL mapping.
-- **Egress Allowlist**: `api.notion.com`, `prod-files-secure.s3.us-west-2.amazonaws.com`
-- **OCI**: `ghcr.io/fdbase/ext-conn-notion:0.8.0@sha256:bdc04eb41082e48663b32a464e256d8570cbd3defcb32f194c7608449ec92b34`
+- **Description**: Sync Notion pages and databases with full block-tree rendering and offline Notion export ZIP import.
+- **Egress Allowlist**: api.notion.com, prod-files-secure.s3.us-west-2.amazonaws.com
+- **OCI**: `ghcr.io/fdbase/ext-conn-notion:0.12.0@sha256:96b17564d3127c5c6928a5c206988e30a1acfbab38af48b05d432edb91b276d4`
 
-### Templates (3 — Tier 1 Pure-Declarative Zero-Code Fit-Out Packs)
+#### 28. `ext-dify-runtime` — Dify Plugin Runtime / Dify 插件运行时
+- **ID**: `fdbase.ext-dify-runtime` | **Version**: `0.12.0` | **Min Host**: `0.10.0` | **Tier**: `tier3` | **Status**: `published` | **Category**: `tool` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-dify-runtime
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-dify-runtime`
+- **Description**: Isolated Tier D Python 3.12 runtime for executing .difypkg tool, trigger, and datasource packages over FDBase ext/wire v2 with UID 10002 isolation, LRU idle hibernation, and netsec egress enforcement.
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/ext-dify-runtime:0.12.0@sha256:f9a250b1ee4f315c0cb740237f7802d283d8549a26567d58be6018ff60fb2bcc`
 
-#### 11. `ontology-trade-starter` — Foreign Trade Ontology Fit-Out Starter / 外贸企业数据本体精装样板套件
-- **ID**: `fdbase.ontology-trade-starter` | **Version**: `1.1.0` | **Min Host**: `0.3.0` | **Tier**: `tier1` | **Certification**: `gold`
+#### 29. `ext-doc` — Rich Block Document / 富块文档工作台
+- **ID**: `fdbase.ext-doc` | **Version**: `0.16.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `office` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-doc
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-doc`
+- **Description**: Feishu/Notion-grade pure Apache-2.0 rich block document plugin with flat Block Map, Base62 Fractional Indexing, lossless .fdbdoc.md sync, pure Go y-protocols binary relay realtime collaboration (Hot CRDT / Cold .fdbdoc.md), block-level three-way merge, and zero-WebView mobile Tone IR.
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/ext-doc:0.16.0@sha256:9ccebb97be45550e9596e5379431ecf59fa444a06b6abc0a76b60f3cd75f5dd6`
+
+#### 30. `ext-erp-sync` — Kingdee, Yonyou & Database Sync / 金蝶用友与主流数据库同步
+- **ID**: `fdbase.ext-erp-sync` | **Version**: `0.12.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `connector` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-erp-sync
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-erp-sync`
+- **Description**: Safely sync customers, products, inventory, orders, receivables, and invoices from Kingdee K3Cloud, Yonyou YonSuite/U8, PostgreSQL read-only views, and CSV bridges with incremental cursors and dry-run reconciliation.
+- **Egress Allowlist**: api.kingdee.com, c2.yonyoucloud.com, open.yonyoucloud.com
+- **OCI**: `ghcr.io/fdbase/ext-erp-sync:0.12.0@sha256:f29e10b69c8f11088c28039585caddb27995d6f2cb0a3b0ea9fe21c7c29c8101`
+
+#### 31. `ext-external-portal` — External Partner Portal / 客户与供应商免登录对账页
+- **ID**: `fdbase.ext-external-portal` | **Version**: `0.12.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `tool` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-external-portal
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-external-portal`
+- **Description**: Generate revocable, login-free reconciliation links for customers and suppliers with automatic cost masking, line-item disputes, receipt notes, and tamper-evident e-signoff.
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/ext-external-portal:0.12.0@sha256:1f3c6397e22e343553a2f10440b2c2982278a6aa7164c45be2f913f8eddd342e`
+
+#### 32. `ext-js-connectors` — JS Connectors Runtime (Activepieces & Community Shim) / JS 连接器运行时（Activepieces 与社区垫片）
+- **ID**: `fdbase.ext-js-connectors` | **Version**: `0.1.0` | **Min Host**: `0.10.0` | **Tier**: `tier3` | **Status**: `upcoming` | **Category**: `connector` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-js-connectors
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-js-connectors`
+- **Description**: Isolated Tier D Node 22 runtime hosting pure-MIT Activepieces pieces and a 100% clean-room Apache-2.0 shim for MIT/Apache-2.0 community n8n-nodes-* packages over FDBase ext/wire v2 with SPDX transitive license gating, UID 10002 isolation, and netsec SSRF enforcement.
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/ext-js-connectors:0.1.0`
+
+#### 33. `ext-local-asr` — Local ASR & Speaker Diarization / 本地语音转写与声纹引擎
+- **ID**: `fdbase.ext-local-asr` | **Version**: `0.12.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `asr` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-local-asr
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-local-asr`
+- **Description**: Privacy-first local speech-to-text, 192d CAM++ speaker diarization, 0.1s zero-GPU reprocessing, and vocabulary evolution plugin supporting Mac Tier C (zero resident VRAM) sidecars and Linux GPU Tier D OCI containers over ext/wire v2.
+- **Egress Allowlist**: none (zero external network egress)
+
+#### 34. `ext-mail-archive` — Enterprise Mail Archive & Memory / 企业邮件档案与记忆引擎
+- **ID**: `fdbase.ext-mail-archive` | **Version**: `0.13.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `connector` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-mail-archive
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-mail-archive`
+- **Description**: High-throughput multi-source enterprise email archiver (IMAP, M365 Graph, Gmail API, passive TLS SMTP Journal) with streaming S3 CAS deduplication, PG17 isolated storage, wash-on-ingest semantic extraction, fail-closed ACLs, and Ontology binding.
+- **Egress Allowlist**: graph.microsoft.com, login.microsoftonline.com, gmail.googleapis.com, oauth2.googleapis.com, imap.gmail.com, outlook.office365.com, imap.exmail.qq.com, imap.qiye.aliyun.com, imaphz.qiye.163.com, imap.263.net
+- **OCI**: `ghcr.io/fdbase/ext-mail-archive:0.13.0@sha256:247ed14a98d8e1e2bf2ccd3a44770a8e8fb415c4a551b8f49080ff2f9af19b8c`
+
+#### 35. `ext-matrix-extractor` — Batch Document Matrix / 批量合同与单据对照表
+- **ID**: `fdbase.ext-matrix-extractor` | **Version**: `0.12.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `parser` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-matrix-extractor
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-matrix-extractor`
+- **Description**: Batch-extract key fields from contracts, quotations, customs forms, and invoices into a verifiable comparison matrix with page-level citations, anomaly alerts, and CSV/JSON/Markdown export.
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/ext-matrix-extractor:0.12.0@sha256:376ab2b80d6ef0061d7b63e0b6d50109db8580401c11eb085c20c2584452f5b8`
+
+#### 36. `ext-office-preview` — Office Preview / Office 文档预览
+- **ID**: `fdbase.ext-office-preview` | **Version**: `0.12.0` | **Min Host**: `0.9.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `office` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-office-preview
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-office-preview`
+- **Description**: Lightweight read-only Office document preview via streaming PDF conversion with Gotenberg v9 or local LibreOffice.
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/ext-office-preview:0.12.0@sha256:75fea6a4584f98b68626f43176c67b5cff74c709228210f8267d1fa5a5ecf504`
+
+#### 37. `ext-office-refinery-pro` — Office Refinery Pro (Tier-3 Sidecars) / 高精文档解析边车（Refinery Pro）
+- **ID**: `fdbase.ext-office-refinery-pro` | **Version**: `0.16.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `office` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-office-refinery-pro
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-office-refinery-pro`
+- **Description**: Tier-3 isolated high-precision document parsing adapter for FDBase: orchestrates local/intranet Kreuzberg/Xberg (MIT) and IBM Docling (MIT) containers into normalized fdb.docir/v2 + .fdbdoc.md with ADR-0007 deterministic zero-tampering numeric integrity verification and zero outbound internet egress.
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/ext-office-refinery-pro:0.16.0@sha256:550e5a9f574588acfd8b2f8218dd01202e4aa74cedd43cfc7a62afd7e0a277db`
+
+#### 38. `ext-office-tools` — Office Tools / Office 文档工具集
+- **ID**: `fdbase.ext-office-tools` | **Version**: `0.16.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `office` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-office-tools
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-office-tools`
+- **Description**: Offline bidirectional OOXML & PDF engine for FDBase AI Agents: 90/10 fidelity triage, corporate master presets (SOP, red-header notice, bid proposal, financial brief), Word/PowerPoint master injection, excelize-backed Excel rendering & fdb.docir/v2 workbook IR extraction, safe Typst PDF publishing, ISO 32000 PDF visible/blind watermarking, and Ed25519 tamper-evident document sealing.
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/ext-office-tools:0.16.0@sha256:225a040058e7efe3e6458725e983e7af3b9d9d17ed0b2555f96c32c8a9d46b98`
+
+#### 39. `ext-office-wopi` — Office WOPI Collaborative Editor / Office 在线预览与协同编辑 (WOPI)
+- **ID**: `fdbase.ext-office-wopi` | **Version**: `0.12.0` | **Min Host**: `0.9.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `office` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-office-wopi
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-office-wopi`
+- **Description**: High-fidelity Office preview and real-time collaborative editing via WOPI (Collabora Online / ONLYOFFICE >= 10.0).
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/ext-office-wopi:0.12.0@sha256:3d9a3fc6631c1eb129035adb2578419205d55010a08039efabfddd92f0a0e76c`
+
+#### 40. `ext-office-wps` — WPS WebOffice / WPS 文档中台
+- **ID**: `fdbase.ext-office-wps` | **Version**: `0.12.0` | **Min Host**: `0.9.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `office` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-office-wps
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-office-wps`
+- **Description**: Thin callback adapter connecting FDBase spaces to a customer-hosted WPS WebOffice server for online preview and collaborative editing of Office, PDF, and OFD files.
+- **Egress Allowlist**: wwo.wps.cn, solution.wps.cn
+- **OCI**: `ghcr.io/fdbase/ext-office-wps:0.12.0@sha256:b08ae353a6278d9ce4c11388c74ac9961f30bb890e7bd8c0c89891e79fe3ae27`
+
+#### 41. `ext-office-yozo` — Yozo DCS Office Preview / 永中 DCS 文档预览
+- **ID**: `fdbase.ext-office-yozo` | **Version**: `0.12.0` | **Min Host**: `0.9.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `office` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-office-yozo
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-office-yozo`
+- **Description**: Thin preview adapter connecting FDBase spaces to a customer-hosted Yozo DCS server for high-fidelity HTML/PDF viewing of Office, OFD, UOF, and PDF documents.
+- **Egress Allowlist**: dcs.yozosoft.com, fcscloud.yozosoft.com
+- **OCI**: `ghcr.io/fdbase/ext-office-yozo:0.12.0@sha256:90426557006b40eb7318b7a5e176c88920f36c86c14015200b2a2bf6b49abb47`
+
+#### 42. `ext-pm` — Project Management / 项目管理
+- **ID**: `fdbase.ext-pm` | **Version**: `0.14.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `tool` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-pm
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-pm`
+- **Description**: AI-native project boards, cycles, milestones, Gantt timelines, governed approvals, L1 Tone IR mobile milestones timeline, and summary-card mobile fallback.
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/ext-pm:0.14.0@sha256:896e1db969c45fbafb439eddd27945c268fedf6fbae7594d9645d1c4c329188f`
+
+#### 43. `ext-scenario-sandbox` — Business Scenario Sandbox / 经营模拟沙盘
+- **ID**: `fdbase.ext-scenario-sandbox` | **Version**: `0.12.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `tool` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-scenario-sandbox
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-scenario-sandbox`
+- **Description**: Run exact integer-cent what-if simulations for pricing, discounts, freight, FX, hiring, and payment terms with 12-week rolling cash-flow stress tests and side-by-side plan comparison.
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/ext-scenario-sandbox:0.12.0@sha256:1a4419bcb4aa938897a08c492d4d87ce77f29171fcd436b35b97a119cd507000`
+
+#### 44. `ext-sheet` — Freeform Spreadsheet / 自由测算表
+- **ID**: `fdbase.ext-sheet` | **Version**: `0.16.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `office` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-sheet
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-sheet`
+- **Description**: Pure Apache-2.0 freeform spreadsheet and financial modeling engine built on Univer Core IWorkbookData (.fdbsheet.json), bidirectional excelize/v2 .xlsx conversion, ext-tables promotion & live =FDB_TABLE() references, headless formula evaluation, and zero-WebView mobile Tone IR.
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/ext-sheet:0.16.0@sha256:f5c6908eabeeaff2aeef5ba2aff9bd0162ac9b1895df100696be540136a05383`
+
+#### 45. `ext-slides` — AI Slides Deck / AI 声明式演示文稿
+- **ID**: `fdbase.ext-slides` | **Version**: `0.16.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `office` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-slides
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-slides`
+- **Description**: AI-native declarative card-flow presentation engine with bidirectional Markdown sync, fullscreen Presenter mode, pure-Go editable .pptx export, and zero-WebView mobile Tone IR.
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/ext-slides:0.16.0@sha256:89c1b4ec706a2657ca17da5ee9af5d4061e64a70181648c69efd7c25058a1019`
+
+#### 46. `ext-tencent-meeting` — Tencent Meeting Importer / 腾讯会议导入插件
+- **ID**: `fdbase.ext-tencent-meeting` | **Version**: `0.12.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `connector` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-tencent-meeting
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-tencent-meeting`
+- **Description**: Import Tencent Meeting transcripts, AI minutes, and recordings into Spaces and Meetings.
+- **Egress Allowlist**: api.meeting.qq.com, meeting.tencent.com, work.medialab.qq.com, *.meeting.qq.com, *.cos.ap-guangzhou.myqcloud.com, *.cos.ap-shanghai.myqcloud.com, *.cos.ap-beijing.myqcloud.com, *.myqcloud.com
+- **OCI**: `ghcr.io/fdbase/ext-tencent-meeting:0.12.0@sha256:ba2b40dcbafdb6f938d7b1c134fba21de195e31afa86f13548c5f2ba8274b173`
+
+#### 47. `ext-webhook-ingest` — Universal Webhook & Omi Voice Ingest / 通用语音 Webhook 与 Omi 硬件接入
+- **ID**: `fdbase.ext-webhook-ingest` | **Version**: `0.12.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `audio_bridge` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-webhook-ingest
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-webhook-ingest`
+- **Description**: Pure-software inbound webhook receiver and Tier 1 Ed25519 declarative device card verifier for Omi open-source wearables, third-party voice recorders, and custom transcript/audio bridges, delivering deduplicated sessions and env32:v1 audio fingerprints to FDBase meetings.
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/ext-webhook-ingest:0.12.0@sha256:3bd02c89fca0d272e0331fb0e4bdbdd3772a5bf1d18e2a8c0f143caebe614cce`
+
+#### 48. `ext-whiteboard` — Dual-Mode Collaborative Whiteboard / 双模协作白板
+- **ID**: `fdbase.ext-whiteboard` | **Version**: `0.16.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `office` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/ext-whiteboard
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install ext-whiteboard`
+- **Description**: Pure Apache-2.0 offline dual-mode whiteboard: Excalidraw-compatible freehand sketch (.excalidraw) with Mermaid-to-Excalidraw layout plus spatial knowledge canvas (.fdbboard.json) with fdb:// resource cards, safe vector SVG export, and L1 Tone IR mobile fallback.
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/ext-whiteboard:0.16.0@sha256:46737c974cbb51056e7e581c4eee5ffdb94f611969ad6f8d2e71018454c597d8`
+
+#### 49. `plugin-tables-pro` — Tables Pro Workbench / 多维表格旗舰工作台
+- **ID**: `fdbase.plugin-tables-pro` | **Version**: `1.0.0` | **Min Host**: `0.10.0` | **Tier**: `tier1.5` | **Status**: `published` | **Category**: `office` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/plugin-tables-pro
+- **Repository**: https://github.com/fdbase/plugins
+- **Install**: `fdbase ext install plugin-tables-pro`
+- **Description**: Official Tier 1.5 Trusted ESM workbench for FDBase Tables featuring 60fps VisActor VTable canvas grid, 7 views, Tone UI v1.3 overlay editors, and 4 standard in-table extension slots.
+- **Egress Allowlist**: none (zero external network egress)
+
+#### 50. `workspace-calendar` — Workspace Calendar / 协作日历
+- **ID**: `fdbase.workspace-calendar` | **Version**: `0.9.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `tool` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/workspace-calendar
+- **Repository**: https://github.com/fdbase/workspace-suite
+- **Install**: `fdbase ext install workspace-calendar`
+- **Description**: Shared team calendars, recurring events, reminders, RFC 5545 ICS export, and pure-native zero-WebView mobile L1 Tone IR schedule summary cards for FDBase spaces.
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/workspace-calendar:0.9.0@sha256:fe1e374e7ae78760041245bf7c0a670c98c2e356a9f401e3dcae6155e5a8350c`
+
+#### 51. `workspace-hub-chat` — Workspace Hub Chat / 协作频道与编排室
+- **ID**: `fdbase.workspace-hub-chat` | **Version**: `0.9.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `tool` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/workspace-hub-chat
+- **Repository**: https://github.com/fdbase/workspace-suite
+- **Install**: `fdbase ext install workspace-hub-chat`
+- **Description**: Team channels, DMs, thread read cursors, multi-agent rooms powered by FDBase Headless Agent Run API, and pure-native zero-WebView mobile L1 Tone IR channel summary cards.
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/workspace-hub-chat:0.9.0@sha256:2710a47f65558cd0382c045146354f46a8cc68534079848f19e1e268f6eaf071`
+
+#### 52. `workspace-meetings` — Workspace Meetings / 协作会议
+- **ID**: `fdbase.workspace-meetings` | **Version**: `0.9.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `tool` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/workspace-meetings
+- **Repository**: https://github.com/fdbase/workspace-suite
+- **Install**: `fdbase ext install workspace-meetings`
+- **Description**: Meeting transcripts, ASR transcription, dual-ink AI enhancement, ADR-0011 tenant-governed voiceprints & ASR glossary flywheel, cross-device capture deduplication & promotion, 7-state honest retrieval, HITL Ontology action proposals, DECISIONS #26 host scoped-ticket VFS audio streaming, and pure-native zero-WebView mobile L1 Tone IR meeting summary cards.
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/workspace-meetings:0.9.0@sha256:276e73f042f3fb378af614e2cf6aa6d7c6fc081c14ea52e36fccbe9f31998064`
+
+#### 53. `workspace-projects` — Workspace Projects / 协作项目
+- **ID**: `fdbase.workspace-projects` | **Version**: `0.9.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `tool` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/workspace-projects
+- **Repository**: https://github.com/fdbase/workspace-suite
+- **Install**: `fdbase ext install workspace-projects`
+- **Description**: Project spaces, private membership, polymorphic fdb:// links, governed project memory, AI context packs, and pure-native zero-WebView mobile L1 Tone IR project summary cards.
+- **Egress Allowlist**: none (zero external network egress)
+- **OCI**: `ghcr.io/fdbase/workspace-projects:0.9.0@sha256:8f7c629b0a87f0c4e1884aebf41fbe4b90942415349ca0563c023a0a9d81bc83`
+
+### Templates (12 — Tier 1 Zero-Code, Zero Egress)
+
+#### 1. `card-omi-ble-opus` — Omi BLE Opus Wearable / Omi 蓝牙 Opus 穿戴设备
+- **ID**: `fdbase.card-omi-ble-opus` | **Version**: `1.0.0` | **Min Host**: `0.10.0` | **Tier**: `tier1` | **Status**: `upcoming` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/card-omi-ble-opus
+- **Repository**: https://github.com/fdbase/templates
+- **Install**: `fdbase ext install card-omi-ble-opus`
+- **Description**: Zero-code BLE GATT protocol card for open-source BasedHardware Omi devices with Opus streaming, RTC sync, and SD offload.
+
+#### 2. `engineering-wiki-living-kb` — Engineering Wiki Living KB / 研发活知识馆
+- **ID**: `fdbase.pack-engineering-wiki-living-kb` | **Version**: `1.0.0` | **Min Host**: `0.3.0` | **Tier**: `tier1` | **Status**: `upcoming` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/engineering-wiki-living-kb
+- **Repository**: https://github.com/fdbase/templates
+- **Install**: `fdbase ext install engineering-wiki-living-kb`
+- **Description**: Confluence alternative with ADRs, On-Call runbooks, onboarding, and developer portal.
+
+#### 3. `feishu-crm-migration` — Feishu Bitable CRM Migration Suite / 飞书多维表格零停机接管 CRM 套件
+- **ID**: `fdbase.pack-feishu-crm-migration` | **Version**: `1.0.0` | **Min Host**: `0.10.0` | **Tier**: `tier1` | **Status**: `published` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/feishu-crm-migration
+- **Repository**: https://github.com/fdbase/templates
+- **Install**: `fdbase ext install feishu-crm-migration`
+- **Description**: Zero-downtime Feishu Bitable to FDBase CRM migration blueprint with immutable fld_* customer/opportunity schemas, Kanban/Calendar/Dashboard views, discount HITL approval lock fields, and three-stage native takeover guide.
+- **Requires Plugins**: plugin-tables-pro, ext-conn-feishu-bitable
+
+#### 4. `meeting-ontology-pack` — Meeting Intelligence & Living Memory / 企业会议活记忆与本体行动包
+- **ID**: `fdbase.meeting-ontology-pack` | **Version**: `1.0.0` | **Min Host**: `0.10.0` | **Tier**: `tier1` | **Status**: `upcoming` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/meeting-ontology-pack
+- **Repository**: https://github.com/fdbase/templates
+- **Install**: `fdbase ext install meeting-ontology-pack`
+- **Description**: Zero-code Tier 1 ontology, cross-meeting review workflows, and four-platform Tone IR cockpit connecting verified meeting transcripts and millisecond quote anchors to HITL-governed commitments, decisions, customer objections, and vocabulary evolution.
+
+#### 5. `ontology-trade-starter` — Foreign Trade / 外贸数据模板
+- **ID**: `fdbase.ontology-trade-starter` | **Version**: `1.1.1` | **Min Host**: `0.3.0` | **Tier**: `tier1` | **Status**: `published` | **Certification**: `gold` | **License**: `Apache-2.0`
 - **URL**: https://fdbase.com/extensions/ontology-trade-starter
 - **Repository**: https://github.com/fdbase/templates
 - **Install**: `fdbase ext install ontology-trade-starter`
-- **Description**: Gold-certified Open Enterprise Ontology reference Fit-Out pack combining ERP Customer projections, native Sales Orders, VFS Contract PDFs, typed LinkTypes, OSP/PSP policies, HITL discount Actions, Tone IR ontology bindings, and sandboxed AI evals.
-- **Egress Allowlist**: None (Zero external network egress — pure declarative / offline safe)
-- **Requires Plugins**: None (standalone)
+- **Description**: Ready-made customers, products, orders, and contracts template for export teams.
 
-#### 12. `sales-crm-starter` — SMB Sales Leads & Pipeline CRM Starter Pack / SMB 销售线索与商机漏斗套件
-- **ID**: `fdbase.pack-sales-crm-starter` | **Version**: `0.3.0` | **Min Host**: `0.3.0` | **Tier**: `tier1` | **Certification**: `gold`
+#### 6. `project-delivery-starter` — Project Delivery / 项目管理与交付
+- **ID**: `fdbase.project-delivery-starter` | **Version**: `1.0.0` | **Min Host**: `0.10.0` | **Tier**: `tier1` | **Status**: `published` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/project-delivery-starter
+- **Repository**: https://github.com/fdbase/templates
+- **Install**: `fdbase ext install project-delivery-starter`
+- **Description**: Track milestones, tasks, delivery risks, and schedule approvals in one workspace.
+- **Requires Plugins**: ext-pm
+
+#### 7. `sales-crm-starter` — Sales CRM / 销售商机管理
+- **ID**: `fdbase.pack-sales-crm-starter` | **Version**: `0.3.1` | **Min Host**: `0.3.0` | **Tier**: `tier1` | **Status**: `published` | **Certification**: `gold` | **License**: `Apache-2.0`
 - **URL**: https://fdbase.com/extensions/sales-crm-starter
 - **Repository**: https://github.com/fdbase/templates
 - **Install**: `fdbase ext install sales-crm-starter`
-- **Description**: Pure-declarative Tier 1 .fdbpkg starter pack for SMB sales teams featuring lead intake, Kanban deal pipeline, SVG funnel analytics, AI deal qualification, and HITL special-discount approval.
-- **Egress Allowlist**: None (Zero external network egress — pure declarative / offline safe)
-- **Requires Plugins**: None (standalone)
+- **Description**: Ready-to-use leads, deal pipeline board, and revenue tracking for sales teams.
 
-#### 13. `trade-quote-starter` — Trade Quote & Export Docs Starter Pack / 外贸全链路报价与单证套件
-- **ID**: `fdbase.pack-trade-quote-starter` | **Version**: `0.3.0` | **Min Host**: `0.3.0` | **Tier**: `tier1` | **Certification**: `gold`
+#### 8. `sales-mail-archive-handover` — Sales Mail Archive & Zero-Loss Handover / B2B 销售客户邮件档案与离职零丢单交接
+- **ID**: `fdbase.pack-sales-mail-archive-handover` | **Version**: `1.0.0` | **Min Host**: `0.10.0` | **Tier**: `tier1` | **Status**: `published` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/sales-mail-archive-handover
+- **Repository**: https://github.com/fdbase/templates
+- **Install**: `fdbase ext install sales-mail-archive-handover`
+- **Description**: Zero-code B2B sales customer email archive and zero-loss employee offboarding blueprint with customer timelines, privacy exclusion presets, commitment risk escalation, and one-click audited handover playbooks.
+- **Requires Plugins**: ext-mail-archive, ext-atomic-handover, channel-email
+
+#### 9. `trade-mail-workbench` — Foreign Trade Mail Workbench / 外贸询盘与报价邮件跟单工作台
+- **ID**: `fdbase.pack-trade-mail-workbench` | **Version**: `1.0.0` | **Min Host**: `0.10.0` | **Tier**: `tier1` | **Status**: `published` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/trade-mail-workbench
+- **Repository**: https://github.com/fdbase/templates
+- **Install**: `fdbase ext install trade-mail-workbench`
+- **Description**: Zero-code foreign trade email inquiry and quoting blueprint connecting ext-mail-archive, channel-email, ext-ambient-capture, and ext-atomic-handover with AI reply drafting, L1 HITL approval cards, commercial attachment intake, and commitment tracking.
+- **Requires Plugins**: ext-mail-archive, channel-email, ext-ambient-capture, ext-atomic-handover
+
+#### 10. `trade-quote-bitable` — Trade Quote & FX Lock Bitable / 外贸报价与锁汇多维表套件
+- **ID**: `fdbase.pack-trade-quote-bitable` | **Version**: `1.0.0` | **Min Host**: `0.10.0` | **Tier**: `tier1` | **Status**: `published` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/trade-quote-bitable
+- **Repository**: https://github.com/fdbase/templates
+- **Install**: `fdbase ext install trade-quote-bitable`
+- **Description**: Zero-code export quotation and historical FX lock bitable suite with 7 views, AI contract extraction, FX() margin formulas, public inquiry form, and HITL approval lock fields.
+- **Requires Plugins**: plugin-tables-pro
+
+#### 11. `trade-quote-living-kb` — Trade Quote Living KB / 外贸报价活知识馆
+- **ID**: `fdbase.pack-trade-quote-living-kb` | **Version**: `1.0.0` | **Min Host**: `0.3.0` | **Tier**: `tier1` | **Status**: `upcoming` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **URL**: https://fdbase.com/extensions/trade-quote-living-kb
+- **Repository**: https://github.com/fdbase/templates
+- **Install**: `fdbase ext install trade-quote-living-kb`
+- **Description**: Living export quoting handbook, tiered SKU table, review cycles, and buyer portal.
+
+#### 12. `trade-quote-starter` — Trade Quotes / 外贸报价与单证
+- **ID**: `fdbase.pack-trade-quote-starter` | **Version**: `0.3.1` | **Min Host**: `0.3.0` | **Tier**: `tier1` | **Status**: `published` | **Certification**: `gold` | **License**: `Apache-2.0`
 - **URL**: https://fdbase.com/extensions/trade-quote-starter
 - **Repository**: https://github.com/fdbase/templates
 - **Install**: `fdbase ext install trade-quote-starter`
-- **Description**: Pure-declarative Tier 1 .fdbpkg industry starter pack for export quotation, Incoterms 2020 margin guardrails, HS tariff lookup, Proforma Invoice generation, and HITL discount approval.
-- **Egress Allowlist**: None (Zero external network egress — pure declarative / offline safe)
-- **Requires Plugins**: None (standalone)
+- **Description**: Built-in quoting, margin checks, and export paperwork templates.
 
-### Themes (3 — Tier 1 Pure-JSON OKLCH Tone UI Packs)
+### Themes (3 — Tier 1 OKLCH Tone UI, Zero Egress)
 
-#### 14. `enterprise-slate` — Enterprise Slate (White-Label Base) / 企业冷灰白标基础主题
-- **ID**: `fdbase.theme-enterprise-slate` | **Version**: `1.0.0` | **Min Host**: `0.3.0` | **Tier**: `tier1` | **Scope**: `brand` | **Certification**: `gold`
+#### 1. `enterprise-slate` — Enterprise Slate / 企业冷灰
+- **ID**: `fdbase.theme-enterprise-slate` | **Version**: `1.0.1` | **Min Host**: `0.3.0` | **Tier**: `tier1` | **Status**: `published` | **Certification**: `gold` | **License**: `Apache-2.0`
 - **URL**: https://fdbase.com/extensions/enterprise-slate
 - **Repository**: https://github.com/fdbase/templates
 - **Install**: `fdbase ext install enterprise-slate`
-- **Description**: Neutral enterprise slate brand theme tailored for tenant white-labeling, customizable logos, and crisp tabular density with zero JS injection.
-- **Egress Allowlist**: None (Zero external network egress — pure declarative / offline safe)
+- **Description**: Calm neutral enterprise palette crafted for white-label delivery.
 
-#### 15. `tone-dark` — Tone UI Dark / Tone UI 深色主题
-- **ID**: `fdbase.theme-tone-dark` | **Version**: `1.0.0` | **Min Host**: `0.3.0` | **Tier**: `tier1` | **Scope**: `both` | **Certification**: `gold`
+#### 2. `tone-dark` — Dark Theme / 深色主题
+- **ID**: `fdbase.theme-tone-dark` | **Version**: `1.0.1` | **Min Host**: `0.3.0` | **Tier**: `tier1` | **Status**: `published` | **Certification**: `gold` | **License**: `Apache-2.0`
 - **URL**: https://fdbase.com/extensions/tone-dark
 - **Repository**: https://github.com/fdbase/templates
 - **Install**: `fdbase ext install tone-dark`
-- **Description**: Official low-glare dark workspace theme built on Tone UI `--tone-*` CSS tokens for extended operator and FDE sessions.
-- **Egress Allowlist**: None (Zero external network egress — pure declarative / offline safe)
+- **Description**: Low-glare dark interface tuned for long working sessions.
 
-#### 16. `tone-light` — Tone UI Light (Official Default) / Tone UI 浅色默认主题
-- **ID**: `fdbase.theme-tone-light` | **Version**: `1.0.0` | **Min Host**: `0.3.0` | **Tier**: `tier1` | **Scope**: `both` | **Certification**: `gold`
+#### 3. `tone-light` — Light Theme / 浅色主题
+- **ID**: `fdbase.theme-tone-light` | **Version**: `1.0.1` | **Min Host**: `0.3.0` | **Tier**: `tier1` | **Status**: `published` | **Certification**: `gold` | **License**: `Apache-2.0`
 - **URL**: https://fdbase.com/extensions/tone-light
 - **Repository**: https://github.com/fdbase/templates
 - **Install**: `fdbase ext install tone-light`
-- **Description**: Official high-contrast light theme built strictly on Tone UI `--tone-*` semantic CSS tokens with zero executable JavaScript.
-- **Egress Allowlist**: None (Zero external network egress — pure declarative / offline safe)
+- **Description**: Clean, high-contrast light interface tuned for everyday readability.

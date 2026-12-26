@@ -1013,9 +1013,13 @@ function normalizeSolutionSlug(value?: string): SolutionSlug | null {
 
 function getTierBadgeText(tier: RegistryTier, locale: Locale): string {
   if (locale === "zh") {
-    return tier === "tier1" ? "Tier 1 · 模板配置" : "Tier 2 · 独立隔离";
+    if (tier === "tier1") return "Tier 1 · 模板配置";
+    if (tier === "tier1.5") return "Tier 1.5 · 原生视图";
+    return "Tier 2 · 独立隔离";
   }
-  return tier === "tier1" ? "Tier 1 · Template" : "Tier 2 · Isolated";
+  if (tier === "tier1") return "Tier 1 · Template";
+  if (tier === "tier1.5") return "Tier 1.5 · Native UI";
+  return "Tier 2 · Isolated";
 }
 
 function getEgressLabel(entry: RegistryEntry, locale: Locale): {

@@ -1,14 +1,30 @@
-import { ArrowUpRight, Search, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Search, ShieldCheck, X } from "lucide-react";
 import { useCallback, useMemo, useRef, useState } from "react";
 import { ExtensionIcon } from "../components/ExtensionIcon";
 import type { Locale } from "../content";
 import { getExtensionSummary, getExtensionTitle } from "../data/extensionCopy";
-import type { RegistryEntry, RegistrySpecies } from "../data/registry";
-import { ToneButton, ToneSegmentedControl, type ToneSegmentedOption } from "../tone";
+import {
+  getBuiltinModuleLabel,
+  getPresetModeLabel,
+  getPresetPositioning,
+} from "../data/presetMeta";
+import {
+  getPresetStartCommand,
+  type RegistryEntry,
+  type RegistryPreset,
+  type RegistrySpecies,
+} from "../data/registry";
+import {
+  ToneButton,
+  ToneCopyButton,
+  ToneSegmentedControl,
+  type ToneSegmentedOption,
+} from "../tone";
 
 export interface ExtensionsPageProps {
   locale: Locale;
   entries: RegistryEntry[];
+  presets: RegistryPreset[];
   onNavigate: (path: string) => void;
 }
 
@@ -38,11 +54,21 @@ function handleInternalLinkClick(
   onNavigate(path);
 }
 
-export function ExtensionsPage({ locale, entries, onNavigate }: ExtensionsPageProps) {
+export function ExtensionsPage({
+  locale,
+  entries,
+  presets,
+  onNavigate,
+}: ExtensionsPageProps) {
   const isZh = locale === "zh";
   const [speciesFilter, setSpeciesFilter] = useState<SpeciesFilter>("all");
   const [query, setQuery] = useState<string>("");
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+
+  const entryBySlug = useMemo(
+    () => new Map(entries.map((item) => [item.slug, item])),
+    [entries],
+  );
 
   const speciesCounts = useMemo(() => {
     const counts: Record<SpeciesFilter, number> = {
@@ -165,9 +191,122 @@ export function ExtensionsPage({ locale, entries, onNavigate }: ExtensionsPagePr
         </div>
       </header>
 
+      {/* Official Declarative Presets (ADR-0014) */}
+      {presets.length > 0 && (
+        <section
+          aria-labelledby="official-presets-heading"
+          className="mt-8 border-t border-[var(--tone-border-subtle)] pt-8"
+        >
+          <div className="flex flex-wrap items-baseline justify-between gap-3">
+            <div>
+              <h2
+                id="official-presets-heading"
+                className="text-[20px] leading-[1.3] font-semibold text-[var(--tone-ink)] sm:text-[22px]"
+              >
+                {isZh ? "官方预制组合（一键开箱套装）" : "Official Presets (Ready-to-Run Bundles)"}
+              </h2>
+              <p className="mt-1.5 text-[14px] leading-[1.6] text-[var(--tone-ink-secondary)]">
+                {isZh
+                  ? "纯声明式清单编排，装后每个模块与扩展皆可独立开关或卸载，绝不删表。"
+                  : "Pure declarative bundles. After applying, every module and extension stays independently toggleable without dropping tables."}
+              </p>
+            </div>
+
+            <span className="tone-tabular inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--tone-success)]">
+              <ShieldCheck aria-hidden="true" className="h-4 w-4" strokeWidth={1.8} />
+              <span>
+                {isZh
+                  ? `${presets.length} 套官方签名组合`
+                  : `${presets.length} signed official presets`}
+              </span>
+            </span>
+          </div>
+
+          <div className="mt-5 grid gap-4 md:grid-cols-2">
+            {presets.map((preset) => {
+              const command = getPresetStartCommand(preset);
+              const externalSlugs = [...preset.plugins, ...preset.templates];
+
+              return (
+                <article
+                  key={preset.id}
+                  className="tone-card flex flex-col justify-between overflow-hidden"
+                >
+                  <div className="p-5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <span className="inline-flex items-center rounded-[var(--tone-radius-pill)] border border-[var(--tone-border)] bg-[var(--tone-bg-subtle)] px-2.5 py-0.5 text-[12px] font-medium text-[var(--tone-ink)]">
+                        {getPresetModeLabel(preset.mode, locale)}
+                      </span>
+                      <code className="tone-tabular font-mono text-[12px] text-[var(--tone-ink-muted)]">
+                        {preset.id} · v{preset.version}
+                      </code>
+                    </div>
+
+                    <h3 className="mt-3 text-[16.5px] leading-[1.35] font-semibold text-[var(--tone-ink)]">
+                      {isZh ? preset.name["zh-CN"] : preset.name.en}
+                    </h3>
+
+                    <p className="mt-1.5 text-[13.5px] leading-[1.6] text-[var(--tone-ink-secondary)]">
+                      {getPresetPositioning(preset, locale)}
+                    </p>
+
+                    <div className="mt-4 flex flex-wrap gap-1.5">
+                      {preset.builtin_modules.enable.map((mod) => (
+                        <span
+                          key={mod}
+                          className="inline-flex items-center rounded-[var(--tone-radius-sm)] border border-[var(--tone-border-subtle)] bg-[var(--tone-bg-subtle)] px-2 py-0.5 text-[12px] font-medium text-[var(--tone-ink-secondary)]"
+                        >
+                          {getBuiltinModuleLabel(mod, locale)}
+                        </span>
+                      ))}
+                      {externalSlugs.map((slug) => {
+                        const matched = entryBySlug.get(slug);
+                        const label = matched ? getExtensionTitle(matched, locale) : slug;
+                        return (
+                          <a
+                            key={slug}
+                            href={`/extensions/${slug}`}
+                            onClick={(e) =>
+                              handleInternalLinkClick(e, `/extensions/${slug}`, onNavigate)
+                            }
+                            className="tone-focus tone-color-transition inline-flex items-center gap-0.5 rounded-[var(--tone-radius-sm)] border border-[var(--tone-border)] bg-[var(--tone-bg-surface)] px-2 py-0.5 text-[12px] font-medium text-[var(--tone-ink)] hover:border-[var(--tone-border-strong)] hover:bg-[var(--tone-bg-subtle)]"
+                          >
+                            <span>{label}</span>
+                            <ArrowRight
+                              className="h-3 w-3 text-[var(--tone-ink-faint)]"
+                              strokeWidth={1.7}
+                            />
+                          </a>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-3 border-t border-[var(--tone-border-subtle)] bg-[var(--tone-bg-subtle)] px-4 py-3">
+                    <code className="min-w-0 truncate font-mono text-[12.5px] text-[var(--tone-ink)]">
+                      {command}
+                    </code>
+                    <ToneCopyButton
+                      value={command}
+                      label={isZh ? "复制" : "Copy"}
+                      copiedLabel={isZh ? "已复制" : "Copied"}
+                      failedLabel={isZh ? "失败" : "Failed"}
+                      variant="secondary"
+                      size="sm"
+                      className="shrink-0"
+                    />
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* Full Extensions Catalog */}
       <section
         aria-label={isZh ? "筛选与搜索" : "Filter and search"}
-        className="mt-7 border-y border-[var(--tone-border-subtle)] py-4"
+        className="mt-10 border-y border-[var(--tone-border-subtle)] py-4"
       >
         <div className="flex flex-col gap-3.5 md:flex-row md:items-center md:justify-between">
           <ToneSegmentedControl
@@ -250,9 +389,16 @@ export function ExtensionsPage({ locale, entries, onNavigate }: ExtensionsPagePr
               >
                 <ExtensionIcon slug={entry.slug} species={entry.species} size="md" />
                 <div className="min-w-0 flex-1">
-                  <h2 className="truncate text-[15px] leading-[1.3] font-semibold text-[var(--tone-ink)]">
-                    {getExtensionTitle(entry, locale)}
-                  </h2>
+                  <div className="flex items-center gap-2">
+                    <h2 className="truncate text-[15px] leading-[1.3] font-semibold text-[var(--tone-ink)]">
+                      {getExtensionTitle(entry, locale)}
+                    </h2>
+                    {entry.status !== "published" && (
+                      <span className="shrink-0 rounded-[var(--tone-radius-pill)] border border-[var(--tone-border)] bg-[var(--tone-bg-subtle)] px-1.5 py-0.5 text-[12px] leading-none font-medium text-[var(--tone-ink-muted)]">
+                        {isZh ? "即将发布" : "Soon"}
+                      </span>
+                    )}
+                  </div>
                   <p className="mt-1 truncate text-[13.5px] text-[var(--tone-ink-secondary)]">
                     {getExtensionSummary(entry, locale)}
                   </p>

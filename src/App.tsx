@@ -5,7 +5,12 @@ import { FdbaseMark } from "./components/FdbaseMark";
 import { HeroStage } from "./components/HeroStage";
 import { COPY, GALLERY_ORDER, LINKS, type Locale } from "./content";
 import { getExtensionTitle } from "./data/extensionCopy";
-import { fetchLiveRegistry, REGISTRY_SNAPSHOT, type RegistryEntry } from "./data/registry";
+import {
+  fetchLiveRegistry,
+  REGISTRY_SNAPSHOT,
+  type RegistryEntry,
+  type RegistryPreset,
+} from "./data/registry";
 import { shouldInterceptLinkClick, useSiteRouter } from "./lib/router";
 import {
   resolveToneTransition,
@@ -24,6 +29,9 @@ const Lightbox = lazy(() =>
 );
 const FeaturedExtensions = lazy(() =>
   import("./components/FeaturedExtensions").then((m) => ({ default: m.FeaturedExtensions })),
+);
+const PresetMorphShowcase = lazy(() =>
+  import("./components/PresetMorphShowcase").then((m) => ({ default: m.PresetMorphShowcase })),
 );
 const DataUnifyVisual = lazy(() =>
   import("./components/FeatureVisuals").then((m) => ({ default: m.DataUnifyVisual })),
@@ -164,6 +172,9 @@ export function App() {
   const [registryEntries, setRegistryEntries] = useState<RegistryEntry[]>(
     () => REGISTRY_SNAPSHOT.entries,
   );
+  const [registryPresets, setRegistryPresets] = useState<RegistryPreset[]>(
+    () => REGISTRY_SNAPSHOT.presets,
+  );
   const [lightboxMounted, setLightboxMounted] = useState<boolean>(false);
   const [lightboxState, setLightboxState] = useState<{
     open: boolean;
@@ -185,6 +196,9 @@ export function App() {
       .then((snapshot) => {
         if (snapshot && snapshot.entries.length > 0) {
           setRegistryEntries(snapshot.entries);
+          if (snapshot.presets.length > 0) {
+            setRegistryPresets(snapshot.presets);
+          }
         }
       })
       .catch(() => {
@@ -572,31 +586,35 @@ export function App() {
               <>
                 {/* 1. Hero + Live Product Stage */}
                 <section className={`${CONTAINER} pt-10 pb-16 sm:pt-16 sm:pb-24`}>
-                  <div className="max-w-[740px]">
+                  <div className="max-w-[780px]">
                     <h1
                       className={
                         locale === "zh"
-                          ? "text-[clamp(2.15rem,4.8vw,3.45rem)] leading-[1.14] font-semibold tracking-tight text-[var(--tone-ink)]"
-                          : "text-[clamp(2.3rem,5vw,3.7rem)] leading-[1.06] font-semibold tracking-tight text-[var(--tone-ink)]"
+                          ? "text-[clamp(2.1rem,4.6vw,3.35rem)] leading-[1.14] font-semibold tracking-tight text-[var(--tone-ink)]"
+                          : "text-[clamp(2.25rem,4.8vw,3.6rem)] leading-[1.06] font-semibold tracking-tight text-[var(--tone-ink)]"
                       }
                     >
                       {t.hero.title}
                     </h1>
+
+                    <p className="mt-4 max-w-[680px] text-[15.5px] leading-[1.68] text-[var(--tone-ink-secondary)] sm:text-[16.5px]">
+                      {t.hero.subtitle}
+                    </p>
 
                     <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
                       <ToneButton
                         variant="primary"
                         size="md"
                         className="h-10"
-                        render={<a href="/playground" onClick={handleInternalLink("/playground")} />}
+                        render={<a href="/download" onClick={handleInternalLink("/download")} />}
                       >
                         <span>{t.hero.primaryCta}</span>
                         <ArrowRight className="h-4 w-4" strokeWidth={1.6} />
                       </ToneButton>
 
                       <a
-                        href="/download"
-                        onClick={handleInternalLink("/download")}
+                        href="/playground"
+                        onClick={handleInternalLink("/playground")}
                         className="tone-focus tone-link-transition tone-touch-target inline-flex min-h-10 items-center gap-1 rounded-[var(--tone-radius-sm)] px-1 text-[14.5px] font-medium text-[var(--tone-ink)] hover:text-[var(--tone-ink-secondary)]"
                       >
                         <span>{t.hero.downloadCta}</span>
@@ -661,6 +679,16 @@ export function App() {
                     ))}
                   </div>
                 </section>
+
+                {/* 2.5 Interactive 4-Mode Preset Morph Showcase (ADR-0014) */}
+                <Suspense fallback={<div className="min-h-[380px]" aria-hidden="true" />}>
+                  <PresetMorphShowcase
+                    locale={locale}
+                    presets={registryPresets}
+                    entries={registryEntries}
+                    onNavigate={navigate}
+                  />
+                </Suspense>
 
                 {/* 3. Industry Solutions & 30s Playground / FDE Bridge Strip */}
                 <section
@@ -911,6 +939,7 @@ export function App() {
                   <ExtensionsPage
                     locale={locale}
                     entries={registryEntries}
+                    presets={registryPresets}
                     onNavigate={navigate}
                   />
                 ) : route.name === "extension-detail" ? (
@@ -968,6 +997,9 @@ export function App() {
                   <span className="mt-1 inline-flex w-fit items-center rounded-[var(--tone-radius-pill)] border border-[var(--tone-border)] bg-[var(--tone-bg-subtle)] px-2.5 py-0.5 font-mono text-[12px] text-[var(--tone-ink-muted)]">
                     {t.footer.license}
                   </span>
+                  <p className="text-[12px] leading-relaxed text-[var(--tone-ink-faint)]">
+                    {t.footer.copyright}
+                  </p>
                 </div>
 
                 <nav aria-label={t.footer.columns.product} className="flex flex-col gap-2.5">

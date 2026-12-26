@@ -2,6 +2,7 @@
 
 export type RegistrySpecies = "plugin" | "template" | "theme";
 export type RegistryTier = "tier1" | "tier1.5" | "tier2" | "tier3";
+export type RegistryPresetMode = "opc" | "enterprise";
 
 export interface RegistryArtifact {
   url: string;
@@ -50,10 +51,27 @@ export interface RegistryEntry {
   };
 }
 
+export interface RegistryPreset {
+  schemaVersion: string;
+  id: string;
+  version: string;
+  mode: RegistryPresetMode;
+  name: { en: string; "zh-CN": string };
+  description: { en: string; "zh-CN": string };
+  builtin_modules: {
+    enable: string[];
+    disable: string[];
+  };
+  plugins: string[];
+  templates: string[];
+  theme: string;
+}
+
 export interface RegistrySnapshot {
   generatedAt: string;
   source: string;
   entries: RegistryEntry[];
+  presets: RegistryPreset[];
 }
 
 export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
@@ -3439,8 +3457,146 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
         }
       }
     }
+  ],
+  "presets": [
+    {
+      "schemaVersion": "fdbase.registry.preset/v1",
+      "id": "personal-ai-starter",
+      "version": "1.0.0",
+      "mode": "opc",
+      "name": {
+        "en": "Personal AI Starter",
+        "zh-CN": "个人 AI 知识馆（极简起步）"
+      },
+      "description": {
+        "en": "Minimal quiet workspace for solo users with Knowledge Base, multidimensional Tables, and MCP / Skills studio without enterprise office clutter.",
+        "zh-CN": "单人极简静默工作台：内置个人 AI 知识馆、多维表与 MCP/技能扩展，关闭重度办公与团队协作模块。"
+      },
+      "builtin_modules": {
+        "enable": [
+          "kb",
+          "tables",
+          "dev-studio"
+        ],
+        "disable": [
+          "collab",
+          "channels"
+        ]
+      },
+      "plugins": [],
+      "templates": [],
+      "theme": "tone-light"
+    },
+    {
+      "schemaVersion": "fdbase.registry.preset/v1",
+      "id": "personal-workspace",
+      "version": "1.0.0",
+      "mode": "opc",
+      "name": {
+        "en": "Personal All-in-One Workspace",
+        "zh-CN": "个人全能工作台"
+      },
+      "description": {
+        "en": "Full-featured solo AI workspace combining Knowledge Base, Tables, Workflows, Git KB, Developer Studio, and Office Tools.",
+        "zh-CN": "面向个人创作者与独立开发者的全能 AI 工作台：知识馆、多维表、工作流、Git 知识库、开发工作台与办公文档工具。"
+      },
+      "builtin_modules": {
+        "enable": [
+          "kb",
+          "tables",
+          "workflows",
+          "dev-studio",
+          "git-kb"
+        ],
+        "disable": [
+          "channels",
+          "collab"
+        ]
+      },
+      "plugins": [
+        "ext-office-tools"
+      ],
+      "templates": [],
+      "theme": "tone-light"
+    },
+    {
+      "schemaVersion": "fdbase.registry.preset/v1",
+      "id": "enterprise-collab-suite",
+      "version": "1.0.0",
+      "mode": "enterprise",
+      "name": {
+        "en": "Enterprise Collaboration Suite",
+        "zh-CN": "企业团队协作台"
+      },
+      "description": {
+        "en": "Team-ready enterprise workspace combining built-in Knowledge Base, Tables, Collaboration, Workflows, and IM Channels with external Workspace Suite plugins (Hub Chat, Calendar, Meetings, Projects), Approval Flow, Project Management, and the Project Delivery template.",
+        "zh-CN": "面向团队协作的企业级工作台：内置知识馆、多维表、协同评论、工作流与 IM 通道，联动外置 Workspace Suite 协作插件（频道与编排室、日历、会议、项目）、审批流、项目管理插件与项目交付起步模板。"
+      },
+      "builtin_modules": {
+        "enable": [
+          "kb",
+          "tables",
+          "collab",
+          "workflows",
+          "channels",
+          "dev-studio"
+        ],
+        "disable": []
+      },
+      "plugins": [
+        "workspace-hub-chat",
+        "workspace-calendar",
+        "workspace-meetings",
+        "workspace-projects",
+        "ext-approval-flow",
+        "ext-pm"
+      ],
+      "templates": [
+        "project-delivery-starter"
+      ],
+      "theme": "enterprise-slate"
+    },
+    {
+      "schemaVersion": "fdbase.registry.preset/v1",
+      "id": "enterprise-ontology-fde",
+      "version": "1.0.0",
+      "mode": "enterprise",
+      "name": {
+        "en": "Enterprise Ontology & FDE Base",
+        "zh-CN": "企业数据本体与 FDE 交付底座"
+      },
+      "description": {
+        "en": "Forward-Deployed Engineering data foundation with Ontology, Connectors, Workflows, Knowledge Base, Tables, ERP Sync, and Trade Ontology starter pack.",
+        "zh-CN": "面向企业数据本体与 FDE 现场交付的专业底座：本体引擎、连接器、工作流、精装控制面、ERP 同步插件与外贸本体起步模板，关闭办公噪音模块。"
+      },
+      "builtin_modules": {
+        "enable": [
+          "ontology",
+          "connectors",
+          "workflows",
+          "kb",
+          "tables",
+          "collab",
+          "dev-studio",
+          "git-kb",
+          "kb-connectors"
+        ],
+        "disable": [
+          "channels"
+        ]
+      },
+      "plugins": [
+        "ext-erp-sync"
+      ],
+      "templates": [
+        "ontology-trade-starter"
+      ],
+      "theme": "enterprise-slate"
+    }
   ]
 };
+
+export const REGISTRY_PRESETS: RegistryPreset[] = REGISTRY_SNAPSHOT.presets;
 
 interface LiveRegistryIndexDocument {
   generatedAt?: unknown;
@@ -3449,6 +3605,7 @@ interface LiveRegistryIndexDocument {
   plugins?: unknown;
   templates?: unknown;
   themes?: unknown;
+  presets?: unknown;
 }
 
 function isRegistryEntry(value: unknown): value is RegistryEntry {
@@ -3465,6 +3622,25 @@ function isRegistryEntry(value: unknown): value is RegistryEntry {
     typeof candidate.name?.["zh-CN"] === "string" &&
     typeof candidate.description?.en === "string" &&
     typeof candidate.description?.["zh-CN"] === "string"
+  );
+}
+
+function isRegistryPreset(value: unknown): value is RegistryPreset {
+  if (!value || typeof value !== "object") return false;
+  const candidate = value as Partial<RegistryPreset>;
+  return (
+    typeof candidate.id === "string" &&
+    typeof candidate.version === "string" &&
+    (candidate.mode === "opc" || candidate.mode === "enterprise") &&
+    typeof candidate.name?.en === "string" &&
+    typeof candidate.name?.["zh-CN"] === "string" &&
+    typeof candidate.description?.en === "string" &&
+    typeof candidate.description?.["zh-CN"] === "string" &&
+    Array.isArray(candidate.builtin_modules?.enable) &&
+    Array.isArray(candidate.builtin_modules?.disable) &&
+    Array.isArray(candidate.plugins) &&
+    Array.isArray(candidate.templates) &&
+    typeof candidate.theme === "string"
   );
 }
 
@@ -3497,6 +3673,8 @@ export async function fetchLiveRegistry(signal?: AbortSignal): Promise<RegistryS
       return null;
     }
 
+    const livePresets = Array.isArray(doc.presets) ? doc.presets.filter(isRegistryPreset) : [];
+
     return {
       generatedAt:
         typeof doc.generatedAt === "string" && doc.generatedAt.trim()
@@ -3507,6 +3685,7 @@ export async function fetchLiveRegistry(signal?: AbortSignal): Promise<RegistryS
           ? doc.registry
           : REGISTRY_SNAPSHOT.source,
       entries,
+      presets: livePresets.length > 0 ? livePresets : REGISTRY_SNAPSHOT.presets,
     };
   } catch {
     return null;
@@ -3534,4 +3713,11 @@ export function formatBytes(bytes: number): string {
 
 export function getEntryInstallCommand(entry: RegistryEntry): string {
   return `fdbase ext install ${entry.slug}`;
+}
+
+export function getPresetStartCommand(preset: RegistryPreset): string {
+  if (preset.mode === "opc") {
+    return "fdbase local up";
+  }
+  return "docker compose up -d";
 }

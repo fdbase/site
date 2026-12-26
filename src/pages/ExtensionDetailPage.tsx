@@ -53,6 +53,8 @@ function getRunModeText(tier: RegistryTier, locale: Locale): string {
     switch (tier) {
       case "tier1":
         return "模板配置";
+      case "tier1.5":
+        return "受信任扩展";
       case "tier2":
         return "独立隔离";
       case "tier3":
@@ -62,6 +64,8 @@ function getRunModeText(tier: RegistryTier, locale: Locale): string {
   switch (tier) {
     case "tier1":
       return "Template";
+    case "tier1.5":
+      return "Trusted ESM";
     case "tier2":
       return "Isolated";
     case "tier3":

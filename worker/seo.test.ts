@@ -169,13 +169,19 @@ test("injects route-specific title, canonical URL, OG/Twitter tags, and Software
   assert.equal(feishuJsonLd.softwareVersion, feishuEntry.version);
   assert.equal(feishuJsonLd.codeRepository, "https://github.com/fdbase/plugins");
 
-  // Verify the 5 Open Office Suite plugins (ext-office-tools, ext-slides, ext-doc, ext-whiteboard, ext-sheet)
+  // Verify the 6 Open Office Suite plugins (ext-office-tools, ext-office-refinery-pro, ext-slides, ext-doc, ext-whiteboard, ext-sheet)
   const officePlugins = [
-    { slug: "ext-office-tools", version: "0.12.0", zhName: "Office 文档工具集", enName: "Office Tools" },
-    { slug: "ext-slides", version: "0.12.0", zhName: "AI 声明式演示文稿", enName: "AI Slides Deck" },
-    { slug: "ext-doc", version: "0.12.1", zhName: "富块文档工作台", enName: "Rich Block Document" },
-    { slug: "ext-whiteboard", version: "0.12.0", zhName: "双模协作白板", enName: "Dual-Mode Collaborative Whiteboard" },
-    { slug: "ext-sheet", version: "0.12.0", zhName: "自由测算表", enName: "Freeform Spreadsheet" },
+    { slug: "ext-office-tools", version: "0.16.0", zhName: "Office 文档工具集", enName: "Office Tools" },
+    {
+      slug: "ext-office-refinery-pro",
+      version: "0.16.0",
+      zhName: "高精文档解析边车（Refinery Pro）",
+      enName: "Office Refinery Pro (Tier-3 Sidecars)",
+    },
+    { slug: "ext-slides", version: "0.16.0", zhName: "AI 声明式演示文稿", enName: "AI Slides Deck" },
+    { slug: "ext-doc", version: "0.16.0", zhName: "富块文档工作台", enName: "Rich Block Document" },
+    { slug: "ext-whiteboard", version: "0.16.0", zhName: "双模协作白板", enName: "Dual-Mode Collaborative Whiteboard" },
+    { slug: "ext-sheet", version: "0.16.0", zhName: "自由测算表", enName: "Freeform Spreadsheet" },
   ];
   for (const item of officePlugins) {
     const entry = REGISTRY_SNAPSHOT.entries.find((e) => e.slug === item.slug);
@@ -195,10 +201,10 @@ test("injects route-specific title, canonical URL, OG/Twitter tags, and Software
     assert.equal(jsonLd.softwareVersion, item.version);
   }
 
-  // Verify the 4 published Enterprise Mail Archive & Action Suite entries (ADR-0015 / plugins v0.13.0 & templates v0.10.0)
+  // Verify the 4 published Enterprise Mail Archive & Action Suite entries (ADR-0015)
   const mailSuite = [
     { slug: "ext-mail-archive", id: "fdbase.ext-mail-archive", version: "0.13.0", repo: "https://github.com/fdbase/plugins" },
-    { slug: "channel-email", id: "fdbase.channel-email", version: "0.13.0", repo: "https://github.com/fdbase/plugins" },
+    { slug: "channel-email", id: "fdbase.channel-email", version: "0.15.0", repo: "https://github.com/fdbase/plugins" },
     { slug: "trade-mail-workbench", id: "fdbase.pack-trade-mail-workbench", version: "1.0.0", repo: "https://github.com/fdbase/templates" },
     { slug: "sales-mail-archive-handover", id: "fdbase.pack-sales-mail-archive-handover", version: "1.0.0", repo: "https://github.com/fdbase/templates" },
   ];

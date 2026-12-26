@@ -3,7 +3,7 @@
  * Deterministically syncs official FDBase Registry entries & declarative presets
  * from ../fdbase-registry plus standardized icon.svg and bilingual README.md /
  * README.zh-CN.md assets from sibling extension repositories
- * (../fdbase-plugins, ../fdbase-templates, ../fdbase-workspace-suite).
+ * (../fdbase-plugins, ../fdbase-templates).
  *
  * Outputs:
  *   - src/data/registry.ts
@@ -44,7 +44,6 @@ function resolveSiblingRepo(envVar, dirName) {
 
 const pluginsRoot = resolveSiblingRepo("FDBASE_PLUGINS_DIR", "fdbase-plugins");
 const templatesRoot = resolveSiblingRepo("FDBASE_TEMPLATES_DIR", "fdbase-templates");
-const workspaceSuiteRoot = resolveSiblingRepo("FDBASE_WORKSPACE_SUITE_DIR", "fdbase-workspace-suite");
 
 const outputPath = path.resolve(siteRoot, "src", "data", "registry.ts");
 const docsOutputPath = path.resolve(siteRoot, "src", "data", "extensionDocs.ts");
@@ -170,8 +169,6 @@ function resolveExtensionSourceDir(entry) {
   if (entry.species === "plugin") {
     const pluginCandidate = path.join(pluginsRoot, entry.slug);
     if (fs.existsSync(pluginCandidate)) return pluginCandidate;
-    const workspaceCandidate = path.join(workspaceSuiteRoot, entry.slug);
-    if (fs.existsSync(workspaceCandidate)) return workspaceCandidate;
   } else if (entry.species === "template") {
     const candidate = path.join(templatesRoot, "templates", entry.slug);
     if (fs.existsSync(candidate)) return candidate;
@@ -531,8 +528,7 @@ ${presetLines}
 - [fdbase/desktop](https://github.com/fdbase/desktop): Cross-platform Electron thin shell (\`< 3,000 LOC\`) + native Rust \`edge/\` daemon (\`~9.1 MiB\`, zero embedded PG17/Docker).
 - [fdbase/ios](https://github.com/fdbase/ios): Pure-native iOS (Swift 6 + SwiftUI) client implementing native 14+9 L1 Tone IR.
 - [fdbase/android](https://github.com/fdbase/android): Pure-native Android (Kotlin 2 + Jetpack Compose) client implementing native 14+9 L1 Tone IR.
-- [fdbase/plugins](https://github.com/fdbase/plugins): Official Apache-2.0 out-of-process plugins (IM channels, KB connectors, Open Office Kit, Enterprise Mail, ASR, parsers, tools).
-- [fdbase/workspace-suite](https://github.com/fdbase/workspace-suite): Official Apache-2.0 Workspace Suite plugins (\`workspace-hub-chat\`, \`workspace-calendar\`, \`workspace-meetings\`, \`workspace-projects\`).
+- [fdbase/plugins](https://github.com/fdbase/plugins): Official Apache-2.0 out-of-process plugins (53 plugins: Workspace Suite \`workspace-*\`, IM channels, KB connectors, Open Office Kit, Enterprise Mail, ASR, parsers, tools).
 - [fdbase/templates](https://github.com/fdbase/templates): Official Apache-2.0 zero-code Tier 1 industry starter templates and pure-JSON OKLCH Tone UI v1.3 themes.
 - [fdbase/registry](https://github.com/fdbase/registry): Ed25519-signed ecosystem catalog and declarative presets feeding \`https://fdbase.com/registry/index.json\`.
 - [fdbase/site](https://github.com/fdbase/site): Official website (\`https://fdbase.com\`, All Rights Reserved — Ningbo Xinghe Chuangzhi Technology Co., Ltd.) and Cloudflare R2 edge gateway.
@@ -658,7 +654,7 @@ function generateLlmsFullTxt(snapshot) {
 - **Registry Snapshot Synced At**: \`${snapshot.generatedAt}\`
 - **Dual Onboarding Modes**: **Personal (\`opc\`)** — quiet solo AI workbench with controlled single-owner self-approval and lightweight local storage; **Team & Enterprise (\`enterprise\`)** — full multi-member RBAC/ACL, mandatory dual-person HITL approvals, S3/HA/K8s. Personal workspaces upgrade in-place to Enterprise with zero data migration.
 - **Data Sovereignty Guarantee**: Every built-in module and external plugin can be enabled, disabled, or uninstalled independently at runtime — **uninstalling never runs \`DROP TABLE\` or \`DROP SCHEMA\`** so historical data is preserved losslessly.
-- **Licensing**: Core & Clients (\`fdbase/fdbase\`, \`desktop\`, \`ios\`, \`android\`): FDBase Open Source License (Apache-2.0 with Additional Conditions); SDKs & Ecosystem (\`extsdk\`, \`plugins\`, \`workspace-suite\`, \`templates\`, \`registry\`): Apache-2.0.
+- **Licensing**: Core & Clients (\`fdbase/fdbase\`, \`desktop\`, \`ios\`, \`android\`): FDBase Open Source License (Apache-2.0 with Additional Conditions); SDKs & Ecosystem (\`extsdk\`, \`plugins\`, \`open-office-kit\`, \`templates\`, \`registry\`): Apache-2.0.
 
 ## 2. Five-Layer Clean Architecture
 
@@ -688,8 +684,7 @@ ${presets.map(formatPresetBlock).join("\n\n")}
 | \`fdbase/desktop\` | https://github.com/fdbase/desktop | Cross-platform Electron thin shell (\`< 3,000 LOC\`) + native Rust \`edge/\` daemon (\`~9.1 MiB\`, zero embedded PG17/Docker, 3-entry Personal/Enterprise onboarding) |
 | \`fdbase/ios\` | https://github.com/fdbase/ios | Pure-native iOS (Swift 6 + SwiftUI, Keychain) client with native 14+9 L1 Tone IR |
 | \`fdbase/android\` | https://github.com/fdbase/android | Pure-native Android (Kotlin 2 + Jetpack Compose, API 36, Tink+Keystore, SPKI pinning) client with native 14+9 L1 Tone IR |
-| \`fdbase/plugins\` | https://github.com/fdbase/plugins | Official Apache-2.0 plugins (IM channels, KB connectors, Open Office Kit, Enterprise Mail, ASR, parsers, tools) |
-| \`fdbase/workspace-suite\` | https://github.com/fdbase/workspace-suite | Official Apache-2.0 Workspace Suite plugins (\`workspace-hub-chat\`, \`workspace-calendar\`, \`workspace-meetings\`, \`workspace-projects\`) |
+| \`fdbase/plugins\` | https://github.com/fdbase/plugins | Official Apache-2.0 plugins (53 plugins: Workspace Suite \`workspace-*\`, IM channels, KB connectors, Open Office Kit, Enterprise Mail, ASR, parsers, tools) |
 | \`fdbase/templates\` | https://github.com/fdbase/templates | Official Apache-2.0 zero-code Tier 1 industry starter templates & pure-JSON OKLCH Tone UI v1.3 themes |
 | \`fdbase/registry\` | https://github.com/fdbase/registry | Ed25519-signed ecosystem catalog & declarative presets (\`https://fdbase.com/registry/index.json\`) |
 | \`fdbase/site\` | https://github.com/fdbase/site | Official website (\`https://fdbase.com\`, All Rights Reserved) & Cloudflare R2 edge gateway (\`/releases/*\`, \`/registry/*\`) |

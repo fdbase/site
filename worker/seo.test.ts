@@ -246,7 +246,7 @@ test("injects route-specific title, canonical URL, OG/Twitter tags, and Software
     assert.ok(entry, `Expected ${slug} in REGISTRY_SNAPSHOT`);
     assert.equal(entry.version, "0.9.1");
     assert.equal(entry.status, "published");
-    assert.equal(entry.repository, "https://github.com/fdbase/workspace-suite");
+    assert.equal(entry.repository, "https://github.com/fdbase/plugins");
     const res = await worker.fetch(new Request(`https://fdbase.com/extensions/${slug}`), env);
     assert.equal(res.status, 200);
     const html = await res.text();

@@ -47,8 +47,7 @@ FDBase unifies Personal AI Knowledge & Workspace capabilities with Enterprise Da
 - [fdbase/desktop](https://github.com/fdbase/desktop): Cross-platform Electron thin shell (`< 3,000 LOC`) + native Rust `edge/` daemon (`~9.1 MiB`, zero embedded PG17/Docker).
 - [fdbase/ios](https://github.com/fdbase/ios): Pure-native iOS (Swift 6 + SwiftUI) client implementing native 14+9 L1 Tone IR.
 - [fdbase/android](https://github.com/fdbase/android): Pure-native Android (Kotlin 2 + Jetpack Compose) client implementing native 14+9 L1 Tone IR.
-- [fdbase/plugins](https://github.com/fdbase/plugins): Official Apache-2.0 out-of-process plugins (IM channels, KB connectors, Open Office Kit, Enterprise Mail, ASR, parsers, tools).
-- [fdbase/workspace-suite](https://github.com/fdbase/workspace-suite): Official Apache-2.0 Workspace Suite plugins (`workspace-hub-chat`, `workspace-calendar`, `workspace-meetings`, `workspace-projects`).
+- [fdbase/plugins](https://github.com/fdbase/plugins): Official Apache-2.0 out-of-process plugins (53 plugins: Workspace Suite `workspace-*`, IM channels, KB connectors, Open Office Kit, Enterprise Mail, ASR, parsers, tools).
 - [fdbase/templates](https://github.com/fdbase/templates): Official Apache-2.0 zero-code Tier 1 industry starter templates and pure-JSON OKLCH Tone UI v1.3 themes.
 - [fdbase/registry](https://github.com/fdbase/registry): Ed25519-signed ecosystem catalog and declarative presets feeding `https://fdbase.com/registry/index.json`.
 - [fdbase/site](https://github.com/fdbase/site): Official website (`https://fdbase.com`, All Rights Reserved — Ningbo Xinghe Chuangzhi Technology Co., Ltd.) and Cloudflare R2 edge gateway.

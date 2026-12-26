@@ -75,7 +75,7 @@ export interface RegistrySnapshot {
 }
 
 export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
-  "generatedAt": "2026-12-26T10:37:37+08:00",
+  "generatedAt": "2026-12-26T18:30:14+08:00",
   "source": "https://fdbase.com/registry/index.json",
   "entries": [
     {
@@ -2659,7 +2659,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "certification": "gold",
       "category": "tool",
       "license": "Apache-2.0",
-      "repository": "https://github.com/fdbase/workspace-suite",
+      "repository": "https://github.com/fdbase/plugins",
       "platforms": [
         "web",
         "desktop",
@@ -2726,7 +2726,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "certification": "gold",
       "category": "tool",
       "license": "Apache-2.0",
-      "repository": "https://github.com/fdbase/workspace-suite",
+      "repository": "https://github.com/fdbase/plugins",
       "platforms": [
         "web",
         "desktop",
@@ -2793,7 +2793,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "certification": "gold",
       "category": "tool",
       "license": "Apache-2.0",
-      "repository": "https://github.com/fdbase/workspace-suite",
+      "repository": "https://github.com/fdbase/plugins",
       "platforms": [
         "web",
         "desktop",
@@ -2860,7 +2860,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "certification": "gold",
       "category": "tool",
       "license": "Apache-2.0",
-      "repository": "https://github.com/fdbase/workspace-suite",
+      "repository": "https://github.com/fdbase/plugins",
       "platforms": [
         "web",
         "desktop",

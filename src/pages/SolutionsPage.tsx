@@ -7,6 +7,7 @@ import {
   Building2,
   CheckCircle2,
   ChevronRight,
+  Factory,
   Globe2,
   Layers,
   Lock,
@@ -47,7 +48,13 @@ export interface SolutionsPageProps {
   onNavigate: (path: string) => void;
 }
 
-type SolutionSlug = "trade" | "law-firm" | "interior-renovation" | "sales-crm" | "enterprise-kb";
+type SolutionSlug =
+  | "trade"
+  | "law-firm"
+  | "interior-renovation"
+  | "oem-manufacturing"
+  | "sales-crm"
+  | "enterprise-kb";
 type SwitcherValue = "overview" | SolutionSlug;
 
 const CONTAINER = "mx-auto w-full max-w-[1040px] px-5 sm:px-8";
@@ -554,6 +561,152 @@ const SOLUTIONS: readonly SolutionDefinition[] = [
     },
   },
   {
+    slug: "oem-manufacturing",
+    commercial: true,
+    profileName: "fitout-oem-manufacturing",
+    tabLabel: { zh: "4 号离散制造", en: "OEM Factory" },
+    eyebrow: { zh: "商业精装 04 · 离散制造 / OEM", en: "Commercial Fit-Out 04 · Manufacturing" },
+    title: {
+      zh: "离散制造与定制 OEM 工厂 BOM 核价、透明供应链精装样板房",
+      en: "Discrete Manufacturing & OEM Factory BOM Costing & Gantt Fit-Out",
+    },
+    subtitle: {
+      zh: "512MB 内存起步即可部署在工厂纯内网：死守图纸 BOM 与原料采购底价不出厂、10 秒揪出旧版图纸漏算工序、5 家供应商免登录防回扣比价、ext-pm 多产线甘特防断料、老师傅经验沉淀为车间活手册与 60 秒单产线真实毛利穿透。",
+      en: "Plant-intranet Fit-Out starting at 512 MB RAM: keeps CAD drawings and material floor costs strictly on-premise, catches Rev.B/Rev.C BOM omissions in 10 seconds, runs anti-kickback supplier portals, drives ext-pm multi-line Gantt schedules, and surfaces per-line true net profit & stagnant stock.",
+    },
+    cardSummary: {
+      zh: "内置 6 张强类型制造表、ext-pm 多产线排产甘特、4 个受控审批动作与 3 事业部底价隔离，80% OEM 骨架 + 20% L5 换皮 1–2 周工厂内网交付。",
+      en: "6 strongly-typed factory tables, ext-pm multi-line Gantt, 4 governed actions, and 3-unit cost isolation—80% OEM backbone + 20% L5 overlay deployed on plant intranet in 1–2 weeks.",
+    },
+    audience: {
+      zh: "OEM/ODM 工厂老板 · 生产与供应链总监 · 工艺核价与企业 IT",
+      en: "Factory CEOs · Ops & Supply-Chain Directors · Costing & Plant IT",
+    },
+    metrics: [
+      {
+        value: { zh: "图纸不出厂", en: "100% Intranet" },
+        label: { zh: "512MB 起步纯内网 · 事业部/底价剥敏", en: "512MB plant intranet · OSP/PSP walls" },
+      },
+      {
+        value: { zh: "10 秒防漏算", en: "10s BOM audit" },
+        label: { zh: "Rev.C 图纸 vs 核价单差异标红", en: "Rev.C CAD vs costing diff" },
+      },
+      {
+        value: { zh: "防回扣比价", en: "Anti-kickback" },
+        label: { zh: "供应商免登录门户 + 超目标价 8% HITL", en: "Supplier portal + >8% PO HITL" },
+      },
+    ],
+    painTitle: {
+      zh: "旧版图纸核价亏本接单、采购比价不透明、缺料停线与呆滞料吃光利润",
+      en: "Stale-BOM under-quoting, opaque supplier bidding, missing-part line stops, and stagnant stock",
+    },
+    painSummary: {
+      zh: "50–500 人离散制造与 OEM 工厂真正卡脖子的不是缺重型 MES，而是图纸 BOM 核价、透明比价、多产线齐套排产与老师傅经验断层。",
+      en: "For 50–500 staff discrete OEM factories, margin leakage rarely stems from lacking a heavy MES—it comes from BOM revision drift, opaque sourcing, line kitting misses, and lost shop-floor know-how.",
+    },
+    painPoints: [
+      {
+        zh: "工程图纸升版至 Rev.C（材质与公差变更、新增表面处理工序），核价员沿用旧表漏算 2 道工序与铝锭涨价，签下 12 万件年框越做越亏。",
+        en: "Quoting from stale Rev.B sheets omits new surface finishing steps and alloy cost spikes, turning large OEM contracts into losses.",
+      },
+      {
+        zh: "主机厂图纸与原料底价不敢传公有云；5 家外协报价散落微信与合并单元格 Excel，内部目标价易外泄且超价定点缺老板硬审批。",
+        en: "Confidential CAD/BOMs cannot touch public clouds, while messy multi-supplier spreadsheets expose target costs and invite kickbacks.",
+      },
+      {
+        zh: "缺一颗轴承或 IQC 来料超差（如 LOT-2026-089 不良率 6.8%）导致总装停线赔违约金；15 年老师傅退休带走排障经验，90 天呆滞料吃光净利。",
+        en: "One missing component or IQC defect batch halts assembly lines, retiring master technicians take craft knowledge with them, and 90-day stagnant stock erodes profit.",
+      },
+    ],
+    failureCase: {
+      zh: "实机防线验证：压铸部孙工登录仅见 DIE_CAST 6 条工单，物理看不到 CNC/总装图纸、原料采购底价与产线净利；图纸 Rev.C vs 核价单 10 秒揪出旧材质 ADC12-F、漏 2 道工序与铝锭低估 14.5%；宏达铝业免登录提交 SRFQ-2026-042 报价超内部目标价 12.6%（¥449,000）自动挂起，待陈厂长 L1 批复并落盘审计。",
+      en: "Live guardrail proof: die-casting engineer Sun Gong sees strictly 6 DIE_CAST orders with zero access to CNC/Assembly drawings or base costs; matrix audit catches stale ADC12-F specs and 2 omitted ops in 10s; Hongda Aluminum's +12.6% over-target quote (CNY 449,000) pauses deterministically for Plant Director Chen's sign-off.",
+    },
+    ontologySummary: {
+      zh: "以 6 张不可变 fld_* 工厂多维表 + 2 类 VFS CAD 图纸与定点范本构建离散制造本体，融合 ext-pm 多产线甘特与 6 款官方旗舰插件，4 个高危动作全受安全微核强制校验。",
+      en: "Six immutable fld_* factory tables and two VFS CAD/template assets form a governed discrete-manufacturing ontology pairing ext-pm multi-line Gantt with 6 flagship plugins and 4 Kinetic Actions.",
+    },
+    ontologyNodes: [
+      {
+        name: { zh: "主机厂 RFQ 与工程 BOM", en: "OEM RFQs & CAD BOM" },
+        detail: {
+          zh: "三事业部 OSP · 原料采购底价与预估毛利 PSP 剥敏",
+          en: "3-unit OSP · Masked raw-material cost & OEM margin",
+        },
+      },
+      {
+        name: { zh: "外协比价与定点门户", en: "Supplier Quotes & Portal" },
+        detail: {
+          zh: "内部目标底价剥敏 · 5 家免登录比价 · 超 8% 定点 HITL",
+          en: "Masked target floor · Passwordless bidding · >8% HITL",
+        },
+      },
+      {
+        name: { zh: "多产线工单与 IQC 8D", en: "Work Orders & IQC 8D" },
+        detail: {
+          zh: "ext-pm 排产甘特 · 齐套/延期 2 天红灯 · 车间活手册",
+          en: "ext-pm Gantt · 2-day delay & kit alerts · Craft KB",
+        },
+      },
+      {
+        name: { zh: "应收应付与呆滞料账本", en: "AR/AP & Stagnant Stock" },
+        detail: {
+          zh: "单产线真实净利 · 90 天呆滞料资金占用 · 离职交接",
+          en: "Per-line net profit · 90-day stagnant stock · Handover",
+        },
+      },
+    ],
+    guardrails: [
+      {
+        mode: "mask",
+        trigger: {
+          zh: "工艺员经界面或 AI 查跨事业部图纸、原料底价、目标底价或产线毛利",
+          en: "Engineer queries cross-unit CAD, material costs, target costs, or margins",
+        },
+        policy: {
+          zh: "OSP 按 DIE_CAST / CNC_MACH / ASSEMBLY 隔离全部业务表与 VFS 图纸原件，PSP 物理剥离原料采购底价、内部目标底价、OEM 预估毛利与批次真实成本。",
+          en: "OSP isolates all tables and VFS CAD PDFs by plant unit while PSP physically strips raw-material costs, target floors, OEM margins, and true batch costs.",
+        },
+      },
+      {
+        mode: "hitl",
+        trigger: {
+          zh: "年框 ≥¥50 万/毛利 <18%、采购超目标价 >8%/≥¥10 万/换商或离职交接",
+          en: "OEM >=CNY 500K or <18% margin, PO >8% or >=100K/switch, handover",
+        },
+        policy: {
+          zh: "确定性暂停并推送至供应链总监或厂长审批台（支持微信端批复），完整呈现超目标价幅度与毛利底线测算，批复后写入不可篡改审计账本。",
+          en: "Deterministically pauses for director/CEO approval (web or WeChat) with variance & margin checks, logging every decision to the immutable audit ledger.",
+        },
+      },
+      {
+        mode: "acl",
+        trigger: {
+          zh: "外协供应商免登录询比价与交期签认门户（External Portal）",
+          en: "Passwordless supplier bidding & delivery sign-off portal",
+        },
+        policy: {
+          zh: "生成 7 天限时 HMAC-SHA256 链接与 SHA-256 防篡改指纹，严格按白名单仅展示己方询价清单，彻底屏蔽内部目标底价与其他竞品报价。",
+          en: "Issues 7-day HMAC links with SHA-256 hashes exposing strictly the supplier's own RFQ items—zero exposure of internal target costs or competing quotes.",
+        },
+      },
+    ],
+    extensionSlugs: [
+      "ext-pm",
+      "ext-matrix-extractor",
+      "ext-external-portal",
+      "ext-ambient-capture",
+      "ext-atomic-handover",
+      "ext-ceo-cockpit",
+      "ext-office-tools",
+      "channel-wechat-clawbot",
+    ],
+    installNote: {
+      zh: "FDBase 底座与基础插件开源免费自托管；本 4 号离散制造与定制 OEM 商业精装包以组织 Ed25519 签名 .fdbpkg 形式向付费工厂与授权 FDE 交付。",
+      en: "FDBase core and base plugins are open-source; this commercial OEM Manufacturing Fit-Out is delivered as an Ed25519-signed .fdbpkg bundle under commercial license.",
+    },
+  },
+  {
     slug: "sales-crm",
     commercial: false,
     profileName: "sales-crm",
@@ -844,10 +997,12 @@ function normalizeSolutionSlug(value?: string): SolutionSlug | null {
   if (!value) return null;
   if (value === "foreign-trade") return "trade";
   if (value === "renovation") return "interior-renovation";
+  if (value === "manufacturing") return "oem-manufacturing";
   if (
     value === "trade" ||
     value === "law-firm" ||
     value === "interior-renovation" ||
+    value === "oem-manufacturing" ||
     value === "sales-crm" ||
     value === "enterprise-kb"
   ) {
@@ -927,6 +1082,8 @@ function SolutionIcon({ slug }: { slug: SolutionSlug }) {
       return <Scale className={cls} strokeWidth={1.6} />;
     case "interior-renovation":
       return <Building2 className={cls} strokeWidth={1.6} />;
+    case "oem-manufacturing":
+      return <Factory className={cls} strokeWidth={1.6} />;
     case "sales-crm":
       return <BriefcaseBusiness className={cls} strokeWidth={1.6} />;
     case "enterprise-kb":
@@ -1067,7 +1224,8 @@ export function SolutionsPage({
     activeSolution &&
     (activeSolution.slug === "trade" ||
       activeSolution.slug === "law-firm" ||
-      activeSolution.slug === "interior-renovation")
+      activeSolution.slug === "interior-renovation" ||
+      activeSolution.slug === "oem-manufacturing")
       ? COMMERCIAL_SHOWROOMS[activeSolution.slug]
       : null;
 
@@ -1201,7 +1359,7 @@ export function SolutionsPage({
               </a>
             </div>
 
-            <div className="mt-6 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+            <div className="mt-6 grid gap-6 lg:grid-cols-2">
               {commercialSolutions.map((sol) => {
                 const showroom = COMMERCIAL_SHOWROOMS[sol.slug as CommercialShowroomSlug];
                 const path = `/solutions/${sol.slug}`;
@@ -2100,7 +2258,7 @@ function SolutionDetailView({
           </a>
         </div>
 
-        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-4 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {otherSolutions.map((item) => {
             const itemPath = `/solutions/${item.slug}`;
             return (

@@ -55,7 +55,9 @@ export function parseRoute(rawPathname: string): SiteRoute {
           ? "trade"
           : decoded === "renovation"
             ? "interior-renovation"
-            : decoded;
+            : decoded === "manufacturing"
+              ? "oem-manufacturing"
+              : decoded;
       return { name: "solutions", slug: canonicalSlug };
     }
   }

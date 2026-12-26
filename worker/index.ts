@@ -172,15 +172,15 @@ const SOLUTIONS_OVERVIEW_SEO: StaticRouteSeoConfig = {
   canonicalPath: "/solutions",
   title: "行业样板与解决方案 — FDBase",
   description:
-    "FDBase 商业行业精装样板房（1 号外贸中后端防飞单、2 号零信任律所办案、3 号全案装修与工装多工地管控，18 张 1440×900 实机界面可验）与开源起步蓝图（全渠道 B2B CRM、零泄密私有知识库）。",
+    "FDBase 四大商业行业精装样板房（1 号外贸中后端防飞单、2 号零信任律所办案、3 号全案装修与工装、4 号离散制造与定制 OEM 工厂，24 张 1440×900 实机界面可验）与开源起步蓝图。",
   twitterTitle: "FDBase Industry Solutions — Commercial Fit-Out Showrooms & Starters",
   twitterDescription:
-    "Inspect live commercial Fit-Out showrooms for B2B Foreign Trade, Zero-Trust Law Firms, and Interior Design & Build (signed .fdbpkg) alongside open-source starter blueprints.",
+    "Inspect 4 live commercial Fit-Out showrooms for B2B Foreign Trade, Zero-Trust Law Firms, Interior Design & Build, and Discrete OEM Manufacturing (signed .fdbpkg).",
   jsonLd: {
     "@type": "CollectionPage",
     name: "FDBase Industry Solutions",
     description:
-      "Commercial vertical Fit-Out showrooms (B2B Foreign Trade, Zero-Trust Law Firm, Interior Design & Build) and open-source starter blueprints built on FDBase.",
+      "Commercial vertical Fit-Out showrooms (B2B Foreign Trade, Zero-Trust Law Firm, Interior Design & Build, Discrete OEM Manufacturing) and open-source starter blueprints built on FDBase.",
     hasPart: [
       {
         "@type": "SoftwareApplication",
@@ -196,6 +196,11 @@ const SOLUTIONS_OVERVIEW_SEO: StaticRouteSeoConfig = {
         "@type": "SoftwareApplication",
         name: "Interior Design & Build Multi-Site Gantt & Margin Control Fit-Out",
         url: `${SITE_ORIGIN}/solutions/interior-renovation`,
+      },
+      {
+        "@type": "SoftwareApplication",
+        name: "Discrete Manufacturing & OEM Factory BOM Costing & Gantt Fit-Out",
+        url: `${SITE_ORIGIN}/solutions/oem-manufacturing`,
       },
       {
         "@type": "SoftwareApplication",
@@ -268,12 +273,33 @@ const INTERIOR_RENOVATION_SOLUTION_SEO: StaticRouteSeoConfig = {
   },
 };
 
+const OEM_MANUFACTURING_SOLUTION_SEO: StaticRouteSeoConfig = {
+  canonicalPath: "/solutions/oem-manufacturing",
+  title: "离散制造与定制 OEM 工厂商业精装 — FDBase 行业样板房",
+  description:
+    "512MB 起步部署在工厂纯内网的离散制造与定制 OEM 商业精装样板房（签名 .fdbpkg 交付）：6 张 1440×900 实机画面展示多产线排产甘特、事业部与原料底价物理剥敏、超目标价采购 L1 审批、图纸 BOM 防漏算、供应商免登录比价与单产线毛利呆滞料驾驶舱。",
+  twitterTitle: "Discrete Manufacturing & OEM Factory Operations Fit-Out — FDBase",
+  twitterDescription:
+    "Plant-intranet OEM Manufacturing Fit-Out (.fdbpkg): CAD BOM revision audit, raw-material cost masking, anti-kickback supplier portal, multi-line Gantt, and per-line net profit & stagnant stock cockpit.",
+  jsonLd: {
+    "@type": "SoftwareApplication",
+    name: "FDBase Discrete Manufacturing & OEM Factory Commercial Fit-Out",
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Linux, macOS, Windows, Android, iOS, Web",
+    softwareVersion: "1.1.0",
+    description:
+      "Commercial Layer-4 Fit-Out (.fdbpkg) for discrete OEM/ODM factories on the open-source FDBase core: multi-line ext-pm Gantt scheduling, plant-unit OSP isolation, raw-material and target-cost PSP masking, OEM quote and supplier PO HITL gates, passwordless anti-kickback supplier bidding portals, and per-line true-margin & stagnant-stock cockpit.",
+  },
+};
+
 const SOLUTIONS_BY_SLUG = new Map<string, StaticRouteSeoConfig>([
   ["trade", TRADE_SOLUTION_SEO],
   ["foreign-trade", TRADE_SOLUTION_SEO],
   ["law-firm", LAW_FIRM_SOLUTION_SEO],
   ["interior-renovation", INTERIOR_RENOVATION_SOLUTION_SEO],
   ["renovation", INTERIOR_RENOVATION_SOLUTION_SEO],
+  ["oem-manufacturing", OEM_MANUFACTURING_SOLUTION_SEO],
+  ["manufacturing", OEM_MANUFACTURING_SOLUTION_SEO],
   [
     "sales-crm",
     {

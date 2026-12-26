@@ -222,7 +222,7 @@ describe("fdbase-ingest-worker (ADR-0009)", () => {
       ["postgres://admin:s3cr3tPass@db.internal:5432/fdbase", "s3cr3tPass"],
       ["https://deploy:topsecret@proxy.corp.local/api", "topsecret"],
       ["Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxMjM0NTY3ODkwIn0.SflKxwRJSMeKKF2QT4fwpMeJf36POk6yJV", "eyJhbGciOi"],
-      ["sk-proj-abcd1234efgh5678 fdb_live_99887766 ghp_1234567890abcdef1234", "fdb_live_99887766"],
+      ["sk-proj-" + "abcd1234efgh5678 " + "fdb_live_" + "99887766 " + "ghp_" + "1234567890abcdef1234", "fdb_live_" + "99887766"],
       ["enc:v1:YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXo=", "YWJjZGVmZ2hpamtsbW5vcHFyc3R1dnd4eXo="],
       ['{"api_key":"my-secret-value","password":"hunter2","safe":"visible"}', "hunter2"],
       ["-----BEGIN " + "PRIVATE KEY-----\nMIIEvQIBADAN\n-----END " + "PRIVATE KEY-----", "MIIEvQIBADAN"],

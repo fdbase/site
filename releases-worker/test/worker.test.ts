@@ -1,14 +1,19 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import worker, {
+  IMMUTABLE_CACHE_CONTROL,
   cacheControlForKey,
   inferContentType,
+  isImmutableRegistrySnapshotKey,
   isMutableControlPlaneKey,
   normalizeObjectKey,
   type Env,
   type R2Bucket,
   type R2ObjectBody,
 } from "../src/index.ts";
+
+const SAMPLE_SHA256 = "a".repeat(64);
+const SITE_ORIGIN = "https://fdbase.com";
 
 test("normalizeObjectKey maps /releases and /registry prefixes accurately", () => {
   assert.deepEqual(normalizeObjectKey("/releases"), { key: "manifest.json" });
@@ -182,4 +187,204 @@ test("worker serves /registry/index.json, .sig, and public.key with CORS, Cache-
 
   const healthRes = await worker.fetch(new Request("https://fdbase.com/registry/healthz"), env);
   assert.equal(healthRes.status, 200);
+});
+
+test("normalizeObjectKey maps immutable content-addressed registry snapshot routes and rejects invalid/traversal paths", () => {
+  assert.deepEqual(
+    normalizeObjectKey(`/registry/snapshots/${SAMPLE_SHA256}/index.json`),
+    { key: `registry/snapshots/${SAMPLE_SHA256}/index.json` },
+  );
+  assert.deepEqual(
+    normalizeObjectKey(`/registry/snapshots/${SAMPLE_SHA256}/index.json.sig`),
+    { key: `registry/snapshots/${SAMPLE_SHA256}/index.json.sig` },
+  );
+  assert.deepEqual(
+    normalizeObjectKey(`/registry/snapshots/${SAMPLE_SHA256}/envelope.json`),
+    { key: `registry/snapshots/${SAMPLE_SHA256}/envelope.json` },
+  );
+  assert.deepEqual(
+    normalizeObjectKey(`/registry/snapshots/${SAMPLE_SHA256}/envelope.json.sig`),
+    { key: `registry/snapshots/${SAMPLE_SHA256}/envelope.json.sig` },
+  );
+  assert.deepEqual(
+    normalizeObjectKey(`/registry/snapshots/${SAMPLE_SHA256}/index.envelope.json`),
+    { key: `registry/snapshots/${SAMPLE_SHA256}/index.envelope.json` },
+  );
+  assert.deepEqual(
+    normalizeObjectKey(`/registry/snapshots/${SAMPLE_SHA256}/index.json.envelope`),
+    { key: `registry/snapshots/${SAMPLE_SHA256}/index.json.envelope` },
+  );
+
+  // Reject invalid sha256 digests, unknown filenames, and extra nesting
+  assert.deepEqual(normalizeObjectKey("/registry/snapshots"), { error: "invalid_snapshot_path" });
+  assert.deepEqual(normalizeObjectKey("/registry/snapshots/latest/index.json"), { error: "invalid_snapshot_path" });
+  assert.deepEqual(normalizeObjectKey(`/registry/snapshots/${"A".repeat(64)}/index.json`), { error: "invalid_snapshot_path" });
+  assert.deepEqual(normalizeObjectKey(`/registry/snapshots/${"a".repeat(63)}/index.json`), { error: "invalid_snapshot_path" });
+  assert.deepEqual(normalizeObjectKey(`/registry/snapshots/${SAMPLE_SHA256}/secret.json`), { error: "invalid_snapshot_path" });
+  assert.deepEqual(normalizeObjectKey(`/registry/snapshots/${SAMPLE_SHA256}/sub/index.json`), { error: "invalid_snapshot_path" });
+
+  // Reject path traversal and encoded path separator smuggling
+  assert.deepEqual(normalizeObjectKey("/registry/snapshots/../../secret"), { error: "path_traversal_rejected" });
+  assert.deepEqual(normalizeObjectKey(`/registry/snapshots/${SAMPLE_SHA256}/../index.json`), { error: "path_traversal_rejected" });
+  assert.deepEqual(normalizeObjectKey("/registry/snapshots/%2e%2e/index.json"), { error: "path_traversal_rejected" });
+  assert.deepEqual(normalizeObjectKey(`/registry/snapshots/${SAMPLE_SHA256}%2f..%2findex.json`), { error: "path_traversal_rejected" });
+  assert.deepEqual(normalizeObjectKey(`/registry/snapshots/${SAMPLE_SHA256}%5cindex.json`), { error: "path_traversal_rejected" });
+});
+
+test("immutable registry snapshot keys get 1-year immutable Cache-Control while registry/index.json(.sig) stays short-cached", () => {
+  const snapshotKeys = [
+    `registry/snapshots/${SAMPLE_SHA256}/index.json`,
+    `registry/snapshots/${SAMPLE_SHA256}/index.json.sig`,
+    `registry/snapshots/${SAMPLE_SHA256}/envelope.json`,
+    `registry/snapshots/${SAMPLE_SHA256}/envelope.json.sig`,
+    `registry/snapshots/${SAMPLE_SHA256}/index.envelope.json`,
+    `registry/snapshots/${SAMPLE_SHA256}/index.json.envelope`,
+  ];
+
+  for (const key of snapshotKeys) {
+    assert.equal(isImmutableRegistrySnapshotKey(key), true);
+    assert.equal(isMutableControlPlaneKey(key), false);
+    assert.equal(cacheControlForKey(key, 300), IMMUTABLE_CACHE_CONTROL);
+    assert.equal(cacheControlForKey(key, 300), "public, max-age=31536000, immutable");
+  }
+
+  assert.equal(inferContentType(`registry/snapshots/${SAMPLE_SHA256}/index.json`), "application/json; charset=utf-8");
+  assert.equal(inferContentType(`registry/snapshots/${SAMPLE_SHA256}/index.json.sig`), "text/plain; charset=utf-8");
+  assert.equal(inferContentType(`registry/snapshots/${SAMPLE_SHA256}/envelope.json`), "application/json; charset=utf-8");
+  assert.equal(inferContentType(`registry/snapshots/${SAMPLE_SHA256}/envelope.json.sig`), "text/plain; charset=utf-8");
+  assert.equal(inferContentType(`registry/snapshots/${SAMPLE_SHA256}/index.json.envelope`), "application/json; charset=utf-8");
+
+  assert.equal(isImmutableRegistrySnapshotKey("registry/index.json"), false);
+  assert.equal(isImmutableRegistrySnapshotKey("registry/index.json.sig"), false);
+  assert.equal(cacheControlForKey("registry/index.json", 300), "public, max-age=300, stale-while-revalidate=86400");
+  assert.equal(cacheControlForKey("registry/index.json.sig", 300), "public, max-age=300, stale-while-revalidate=86400");
+});
+
+test("worker serves immutable registry snapshot routes with long-lived immutable Cache-Control and rejects invalid/traversal snapshot requests", async () => {
+  const snapshotIndex = JSON.stringify({ schemaVersion: 1, sha256: SAMPLE_SHA256, entries: [] });
+  const snapshotEnvelope = JSON.stringify({ payloadType: "application/vnd.fdbase.registry+json", sha256: SAMPLE_SHA256 });
+  const objects = new Map<string, { body: string; etag: string }>([
+    [`registry/snapshots/${SAMPLE_SHA256}/index.json`, { body: snapshotIndex, etag: '"snap-idx-1"' }],
+    [`registry/snapshots/${SAMPLE_SHA256}/index.json.sig`, { body: "SNAPSIG==\n", etag: '"snap-sig-1"' }],
+    [`registry/snapshots/${SAMPLE_SHA256}/envelope.json`, { body: snapshotEnvelope, etag: '"snap-env-1"' }],
+    [`registry/snapshots/${SAMPLE_SHA256}/envelope.json.sig`, { body: "ENVSIG==\n", etag: '"snap-env-sig-1"' }],
+  ]);
+
+  const bucket: R2Bucket = {
+    async head(key) {
+      const hit = objects.get(key);
+      if (!hit) return null;
+      return {
+        key,
+        version: "1",
+        size: Buffer.byteLength(hit.body),
+        etag: hit.etag,
+        httpEtag: hit.etag,
+        uploaded: new Date(),
+        writeHttpMetadata() {},
+      };
+    },
+    async get(key) {
+      const hit = objects.get(key);
+      if (!hit) return null;
+      const bytes = new TextEncoder().encode(hit.body);
+      const stream = new ReadableStream<Uint8Array>({
+        start(controller) {
+          controller.enqueue(bytes);
+          controller.close();
+        },
+      });
+      const obj: R2ObjectBody = {
+        key,
+        version: "1",
+        size: bytes.byteLength,
+        etag: hit.etag,
+        httpEtag: hit.etag,
+        uploaded: new Date(),
+        body: stream,
+        bodyUsed: false,
+        writeHttpMetadata() {},
+        async arrayBuffer() {
+          return bytes.buffer;
+        },
+        async text() {
+          return hit.body;
+        },
+      };
+      return obj;
+    },
+  };
+
+  const env: Env = { RELEASES_BUCKET: bucket };
+
+  const idxRes = await worker.fetch(
+    new Request(`${SITE_ORIGIN}/registry/snapshots/${SAMPLE_SHA256}/index.json`),
+    env,
+  );
+  assert.equal(idxRes.status, 200);
+  assert.equal(idxRes.headers.get("content-type"), "application/json; charset=utf-8");
+  assert.equal(idxRes.headers.get("cache-control"), "public, max-age=31536000, immutable");
+  assert.equal(idxRes.headers.get("etag"), '"snap-idx-1"');
+  assert.equal(idxRes.headers.get("access-control-allow-origin"), "*");
+  assert.equal(await idxRes.text(), snapshotIndex);
+
+  const sigRes = await worker.fetch(
+    new Request(`${SITE_ORIGIN}/registry/snapshots/${SAMPLE_SHA256}/index.json.sig`),
+    env,
+  );
+  assert.equal(sigRes.status, 200);
+  assert.equal(sigRes.headers.get("content-type"), "text/plain; charset=utf-8");
+  assert.equal(sigRes.headers.get("cache-control"), "public, max-age=31536000, immutable");
+
+  const envRes = await worker.fetch(
+    new Request(`${SITE_ORIGIN}/registry/snapshots/${SAMPLE_SHA256}/envelope.json`),
+    env,
+  );
+  assert.equal(envRes.status, 200);
+  assert.equal(envRes.headers.get("content-type"), "application/json; charset=utf-8");
+  assert.equal(envRes.headers.get("cache-control"), "public, max-age=31536000, immutable");
+  assert.equal(await envRes.text(), snapshotEnvelope);
+
+  const headRes = await worker.fetch(
+    new Request(`${SITE_ORIGIN}/registry/snapshots/${SAMPLE_SHA256}/envelope.json.sig`, { method: "HEAD" }),
+    env,
+  );
+  assert.equal(headRes.status, 200);
+  assert.equal(headRes.headers.get("content-type"), "text/plain; charset=utf-8");
+  assert.equal(headRes.headers.get("cache-control"), "public, max-age=31536000, immutable");
+
+  const doubleEncodedTraversalRes = await worker.fetch(
+    new Request(`${SITE_ORIGIN}/registry/snapshots/%252e%252e/index.json`),
+    env,
+  );
+  assert.equal(doubleEncodedTraversalRes.status, 400);
+  assert.equal(doubleEncodedTraversalRes.headers.get("cache-control"), "no-store");
+
+  const backslashTraversalRes = await worker.fetch(
+    new Request(`${SITE_ORIGIN}/registry/snapshots/${SAMPLE_SHA256}%5c..%5cindex.json`),
+    env,
+  );
+  assert.equal(backslashTraversalRes.status, 400);
+  assert.equal(backslashTraversalRes.headers.get("cache-control"), "no-store");
+
+  const smuggleRes = await worker.fetch(
+    new Request(`${SITE_ORIGIN}/registry/snapshots/${SAMPLE_SHA256}%2f..%2findex.json`),
+    env,
+  );
+  assert.equal(smuggleRes.status, 400);
+  assert.equal(smuggleRes.headers.get("cache-control"), "no-store");
+
+  const badHashRes = await worker.fetch(
+    new Request(`${SITE_ORIGIN}/registry/snapshots/not-a-valid-sha256/index.json`),
+    env,
+  );
+  assert.equal(badHashRes.status, 400);
+  assert.equal(badHashRes.headers.get("cache-control"), "no-store");
+
+  const missSnapshotRes = await worker.fetch(
+    new Request(`${SITE_ORIGIN}/registry/snapshots/${"b".repeat(64)}/index.json`),
+    env,
+  );
+  assert.equal(missSnapshotRes.status, 404);
+  assert.equal(missSnapshotRes.headers.get("cache-control"), "no-store");
 });

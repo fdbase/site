@@ -248,7 +248,7 @@
   </url>
   <url>
     <loc>https://fdbase.com/extensions/ext-doc</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -289,8 +289,14 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://fdbase.com/extensions/ext-office-refinery-pro</loc>
+    <lastmod>2026-12-26</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://fdbase.com/extensions/ext-office-tools</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -326,13 +332,13 @@
   </url>
   <url>
     <loc>https://fdbase.com/extensions/ext-sheet</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://fdbase.com/extensions/ext-slides</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -350,7 +356,7 @@
   </url>
   <url>
     <loc>https://fdbase.com/extensions/ext-whiteboard</loc>
-    <lastmod>2026-12-25</lastmod>
+    <lastmod>2026-12-26</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

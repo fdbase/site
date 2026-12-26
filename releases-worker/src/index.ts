@@ -4,7 +4,9 @@
  * Completely decoupled from `site/` Vite SPA (`not_found_handling: single-page-application`):
  * - Serves signed release manifests (`manifest.json`, `manifest.json.sig`), Atom feeds,
  *   desktop (`fdbase/desktop`) `latest*.yml` / `.blockmap` differential files, tarballs,
- *   `.fdbpkg` bundles, and signed ecosystem registry feeds (`registry/index.json`, `registry/index.json.sig`, `registry/public.key`) from R2.
+ *   `.fdbpkg` bundles, signed ecosystem registry feeds (`registry/index.json`, `registry/index.json.sig`,
+ *   `registry/public.key`), and immutable content-addressed registry snapshots
+ *   (`registry/snapshots/<sha256>/index.json`, `.sig`, `envelope.json`, `envelope.json.sig`) from R2.
  * - Never falls back to SPA `index.html`: missing objects strictly return `404` JSON.
  * - Supports `ETag` / `If-None-Match` (`304 Not Modified`) and HTTP `Range` (`206 Partial Content`)
  *   for Electron `.blockmap` differential updates and resumable tarball downloads.
@@ -69,6 +71,21 @@ export interface Env {
   DEFAULT_CACHE_MAX_AGE?: string;
 }
 
+export const IMMUTABLE_CACHE_CONTROL = "public, max-age=31536000, immutable";
+
+const SHA256_HEX_RE = /^[0-9a-f]{64}$/;
+const ENCODED_PATH_SEP_RE = /%(?:2f|5c)/i;
+const ALLOWED_REGISTRY_SNAPSHOT_FILES = new Set([
+  "index.json",
+  "index.json.sig",
+  "envelope.json",
+  "envelope.json.sig",
+  "index.envelope.json",
+  "index.json.envelope",
+]);
+const IMMUTABLE_REGISTRY_SNAPSHOT_PATTERN =
+  /^registry\/snapshots\/[0-9a-f]{64}\/(?:index\.json(?:\.sig)?|envelope\.json(?:\.sig)?|index\.envelope\.json|index\.json\.envelope)$/;
+
 const MUTABLE_CONTROL_PLANE_PATTERNS: RegExp[] = [
   /^manifest\.json(?:\.sig)?$/,
   /^public\.key$/,
@@ -120,9 +137,13 @@ export function normalizeObjectKey(
     return { key: "manifest.json" };
   }
   if (pathname.startsWith(`${cleanReleases}/`)) {
+    const encodedSuffix = pathname.slice(cleanReleases.length + 1);
+    if (ENCODED_PATH_SEP_RE.test(encodedSuffix)) {
+      return { error: "path_traversal_rejected" };
+    }
     let rawKey: string;
     try {
-      rawKey = decodeURIComponent(pathname.slice(cleanReleases.length + 1));
+      rawKey = decodeURIComponent(encodedSuffix);
     } catch {
       return { error: "malformed_uri_encoding" };
     }
@@ -135,14 +156,28 @@ export function normalizeObjectKey(
     return { key: "registry/index.json" };
   }
   if (pathname.startsWith(`${cleanRegistry}/`)) {
+    const encodedSuffix = pathname.slice(cleanRegistry.length + 1);
+    if (ENCODED_PATH_SEP_RE.test(encodedSuffix)) {
+      return { error: "path_traversal_rejected" };
+    }
     let rawKey: string;
     try {
-      rawKey = decodeURIComponent(pathname.slice(cleanRegistry.length + 1));
+      rawKey = decodeURIComponent(encodedSuffix);
     } catch {
       return { error: "malformed_uri_encoding" };
     }
     const validated = validateRelativeKey(rawKey);
     if ("error" in validated) return validated;
+    if (validated.segments[0] === "snapshots") {
+      if (
+        validated.segments.length !== 3 ||
+        !SHA256_HEX_RE.test(validated.segments[1]) ||
+        !ALLOWED_REGISTRY_SNAPSHOT_FILES.has(validated.segments[2])
+      ) {
+        return { error: "invalid_snapshot_path" };
+      }
+      return { key: `registry/snapshots/${validated.segments[1]}/${validated.segments[2]}` };
+    }
     return { key: `registry/${validated.segments.join("/")}` };
   }
 
@@ -161,7 +196,7 @@ export function inferContentType(key: string): string {
   ) {
     return "text/plain; charset=utf-8";
   }
-  if (lower.endsWith(".json")) {
+  if (lower.endsWith(".json") || lower.endsWith(".envelope")) {
     return "application/json; charset=utf-8";
   }
   if (lower.endsWith(".xml")) {
@@ -185,15 +220,22 @@ export function inferContentType(key: string): string {
   return "application/octet-stream";
 }
 
+export function isImmutableRegistrySnapshotKey(key: string): boolean {
+  return IMMUTABLE_REGISTRY_SNAPSHOT_PATTERN.test(key);
+}
+
 export function isMutableControlPlaneKey(key: string): boolean {
   return MUTABLE_CONTROL_PLANE_PATTERNS.some((pattern) => pattern.test(key));
 }
 
 export function cacheControlForKey(key: string, defaultMaxAgeSec: number): string {
+  if (isImmutableRegistrySnapshotKey(key)) {
+    return IMMUTABLE_CACHE_CONTROL;
+  }
   if (isMutableControlPlaneKey(key)) {
     return `public, max-age=${defaultMaxAgeSec}, stale-while-revalidate=86400`;
   }
-  return "public, max-age=31536000, immutable";
+  return IMMUTABLE_CACHE_CONTROL;
 }
 
 function isObjectBody(obj: R2ObjectBody | R2Object): obj is R2ObjectBody {

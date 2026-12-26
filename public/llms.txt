@@ -87,7 +87,7 @@ FDBase unifies Personal AI Knowledge & Workspace capabilities with Enterprise Da
 - [ext-doc](https://fdbase.com/extensions/ext-doc): Rich Block Document (`v0.16.0`, `tier2`, `published`)
 - [ext-erp-sync](https://fdbase.com/extensions/ext-erp-sync): Kingdee, Yonyou & Database Sync (`v0.12.0`, `tier2`, `published`)
 - [ext-external-portal](https://fdbase.com/extensions/ext-external-portal): External Partner Portal (`v0.12.0`, `tier2`, `published`)
-- [ext-js-connectors](https://fdbase.com/extensions/ext-js-connectors): JS Connectors Runtime (Activepieces & Community Shim) (`v0.1.0`, `tier3`, `upcoming`)
+- [ext-js-connectors](https://fdbase.com/extensions/ext-js-connectors): JS Connectors Runtime (Activepieces & Community Shim) (`v0.1.0`, `tier3`, `published`)
 - [ext-local-asr](https://fdbase.com/extensions/ext-local-asr): Local ASR & Speaker Diarization (`v0.12.0`, `tier2`, `published`)
 - [ext-mail-archive](https://fdbase.com/extensions/ext-mail-archive): Enterprise Mail Archive & Memory (`v0.13.0`, `tier2`, `published`)
 - [ext-matrix-extractor](https://fdbase.com/extensions/ext-matrix-extractor): Batch Document Matrix (`v0.12.0`, `tier2`, `published`)

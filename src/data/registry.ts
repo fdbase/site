@@ -75,7 +75,7 @@ export interface RegistrySnapshot {
 }
 
 export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
-  "generatedAt": "2026-12-26T09:10:59+08:00",
+  "generatedAt": "2026-12-26T09:51:10+08:00",
   "source": "https://fdbase.com/registry/index.json",
   "entries": [
     {
@@ -1725,7 +1725,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "minHostVersion": "0.10.0",
       "extsdkRange": ">=0.10.0 <1.0.0",
       "tier": "tier3",
-      "status": "upcoming",
+      "status": "published",
       "certification": "gold",
       "category": "connector",
       "license": "Apache-2.0",
@@ -1756,9 +1756,9 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "oci": {
           "image": "ghcr.io/fdbase/ext-js-connectors:0.1.0",
-          "digest": null
+          "digest": "sha256:da1c74e5cfa6596f624b87eeb16ab6a187359a13af4ec6453b3e01c873b0a1e2"
         },
-        "manifestUrl": "https://github.com/fdbase/plugins/raw/main/ext-js-connectors/fdbase-extension.json"
+        "manifestUrl": "https://github.com/fdbase/plugins/raw/ext-js-connectors/v0.1.0/ext-js-connectors/fdbase-extension.json"
       }
     },
     {

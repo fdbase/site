@@ -16,7 +16,7 @@
 - **Signed Registry Feed**: https://fdbase.com/registry/index.json
 - **Detached Ed25519 Signature**: https://fdbase.com/registry/index.json.sig
 - **Release Manifest**: https://fdbase.com/releases/manifest.json
-- **Registry Snapshot Synced At**: `2026-12-26T09:51:10+08:00`
+- **Registry Snapshot Synced At**: `2026-12-26T10:37:37+08:00`
 - **Dual Onboarding Modes**: **Personal (`opc`)** — quiet solo AI workbench with controlled single-owner self-approval and lightweight local storage; **Team & Enterprise (`enterprise`)** — full multi-member RBAC/ACL, mandatory dual-person HITL approvals, S3/HA/K8s. Personal workspaces upgrade in-place to Enterprise with zero data migration.
 - **Data Sovereignty Guarantee**: Every built-in module and external plugin can be enabled, disabled, or uninstalled independently at runtime — **uninstalling never runs `DROP TABLE` or `DROP SCHEMA`** so historical data is preserved losslessly.
 - **Licensing**: Core & Clients (`fdbase/fdbase`, `desktop`, `ios`, `android`): FDBase Open Source License (Apache-2.0 with Additional Conditions); SDKs & Ecosystem (`extsdk`, `plugins`, `workspace-suite`, `templates`, `registry`): Apache-2.0.
@@ -580,40 +580,40 @@ All entries below are verified in `https://fdbase.com/registry/index.json`.
 - **Egress Allowlist**: none (zero external network egress)
 
 #### 50. `workspace-calendar` — Workspace Calendar / 协作日历
-- **ID**: `fdbase.workspace-calendar` | **Version**: `0.9.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `tool` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **ID**: `fdbase.workspace-calendar` | **Version**: `0.9.1` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `tool` | **Certification**: `gold` | **License**: `Apache-2.0`
 - **URL**: https://fdbase.com/extensions/workspace-calendar
 - **Repository**: https://github.com/fdbase/workspace-suite
 - **Install**: `fdbase ext install workspace-calendar`
 - **Description**: Shared team calendars, recurring events, reminders, RFC 5545 ICS export, and pure-native zero-WebView mobile L1 Tone IR schedule summary cards for FDBase spaces.
 - **Egress Allowlist**: none (zero external network egress)
-- **OCI**: `ghcr.io/fdbase/workspace-calendar:0.9.0@sha256:fe1e374e7ae78760041245bf7c0a670c98c2e356a9f401e3dcae6155e5a8350c`
+- **OCI**: `ghcr.io/fdbase/workspace-calendar:0.9.1@sha256:6dd39f39fad9ccabc95f1995057200c151db21d9ad78c1b955e48b6b65a9edd8`
 
 #### 51. `workspace-hub-chat` — Workspace Hub Chat / 协作频道与编排室
-- **ID**: `fdbase.workspace-hub-chat` | **Version**: `0.9.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `tool` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **ID**: `fdbase.workspace-hub-chat` | **Version**: `0.9.1` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `tool` | **Certification**: `gold` | **License**: `Apache-2.0`
 - **URL**: https://fdbase.com/extensions/workspace-hub-chat
 - **Repository**: https://github.com/fdbase/workspace-suite
 - **Install**: `fdbase ext install workspace-hub-chat`
 - **Description**: Team channels, DMs, thread read cursors, multi-agent rooms powered by FDBase Headless Agent Run API, and pure-native zero-WebView mobile L1 Tone IR channel summary cards.
 - **Egress Allowlist**: none (zero external network egress)
-- **OCI**: `ghcr.io/fdbase/workspace-hub-chat:0.9.0@sha256:2710a47f65558cd0382c045146354f46a8cc68534079848f19e1e268f6eaf071`
+- **OCI**: `ghcr.io/fdbase/workspace-hub-chat:0.9.1@sha256:9ac5b8f13f596ddd12d0660ea8f89b226955b70bb579d7de776896cc2d1da4dd`
 
 #### 52. `workspace-meetings` — Workspace Meetings / 协作会议
-- **ID**: `fdbase.workspace-meetings` | **Version**: `0.9.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `tool` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **ID**: `fdbase.workspace-meetings` | **Version**: `0.9.1` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `tool` | **Certification**: `gold` | **License**: `Apache-2.0`
 - **URL**: https://fdbase.com/extensions/workspace-meetings
 - **Repository**: https://github.com/fdbase/workspace-suite
 - **Install**: `fdbase ext install workspace-meetings`
 - **Description**: Meeting transcripts, ASR transcription, dual-ink AI enhancement, ADR-0011 tenant-governed voiceprints & ASR glossary flywheel, cross-device capture deduplication & promotion, 7-state honest retrieval, HITL Ontology action proposals, DECISIONS #26 host scoped-ticket VFS audio streaming, and pure-native zero-WebView mobile L1 Tone IR meeting summary cards.
 - **Egress Allowlist**: none (zero external network egress)
-- **OCI**: `ghcr.io/fdbase/workspace-meetings:0.9.0@sha256:276e73f042f3fb378af614e2cf6aa6d7c6fc081c14ea52e36fccbe9f31998064`
+- **OCI**: `ghcr.io/fdbase/workspace-meetings:0.9.1@sha256:e1268a7bd219acbe7e7e4cb391b26d4057a1409f7d5a066bc42c2b079b2637e5`
 
 #### 53. `workspace-projects` — Workspace Projects / 协作项目
-- **ID**: `fdbase.workspace-projects` | **Version**: `0.9.0` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `tool` | **Certification**: `gold` | **License**: `Apache-2.0`
+- **ID**: `fdbase.workspace-projects` | **Version**: `0.9.1` | **Min Host**: `0.10.0` | **Tier**: `tier2` | **Status**: `published` | **Category**: `tool` | **Certification**: `gold` | **License**: `Apache-2.0`
 - **URL**: https://fdbase.com/extensions/workspace-projects
 - **Repository**: https://github.com/fdbase/workspace-suite
 - **Install**: `fdbase ext install workspace-projects`
 - **Description**: Project spaces, private membership, polymorphic fdb:// links, governed project memory, AI context packs, and pure-native zero-WebView mobile L1 Tone IR project summary cards.
 - **Egress Allowlist**: none (zero external network egress)
-- **OCI**: `ghcr.io/fdbase/workspace-projects:0.9.0@sha256:8f7c629b0a87f0c4e1884aebf41fbe4b90942415349ca0563c023a0a9d81bc83`
+- **OCI**: `ghcr.io/fdbase/workspace-projects:0.9.1@sha256:350b23494d11d0b38062c493979bbbddde1744214cbe46e5f9f20c96ff8ed3ea`
 
 ### Templates (12 — Tier 1 Zero-Code, Zero Egress)
 

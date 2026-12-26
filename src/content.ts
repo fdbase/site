@@ -28,7 +28,13 @@ export interface DeployTab {
 }
 
 export interface SolutionBridgeCard {
-  slug: "trade" | "law-firm" | "interior-renovation" | "sales-crm" | "enterprise-kb";
+  slug:
+    | "trade"
+    | "law-firm"
+    | "interior-renovation"
+    | "oem-manufacturing"
+    | "sales-crm"
+    | "enterprise-kb";
   href: string;
   tag: string;
   title: string;
@@ -43,7 +49,12 @@ export interface SiteCopy {
     extensions: string;
     solutions: string;
     solutionSlugs: Record<
-      "trade" | "law-firm" | "interior-renovation" | "sales-crm" | "enterprise-kb",
+      | "trade"
+      | "law-firm"
+      | "interior-renovation"
+      | "oem-manufacturing"
+      | "sales-crm"
+      | "enterprise-kb",
       string
     >;
     playground: string;
@@ -184,6 +195,7 @@ export const COPY: Record<Locale, SiteCopy> = {
         trade: "B2B 外贸中后端经营与防飞单商业精装 — FDBase 行业样板房",
         "law-firm": "律所零信任智能办案与防串权商业精装 — FDBase 行业样板房",
         "interior-renovation": "全案装修与工装多工地管控商业精装 — FDBase 行业样板房",
+        "oem-manufacturing": "离散制造与定制 OEM 工厂商业精装 — FDBase 行业样板房",
         "sales-crm": "全渠道 B2B 销售与 AI 售前 CRM — FDBase 行业样板",
         "enterprise-kb": "零泄密企业私有知识库与会议沉淀 — FDBase 行业样板",
       },
@@ -277,6 +289,14 @@ export const COPY: Record<Locale, SiteCopy> = {
           tag: "商业精装 03 · 装修/工装",
           title: "全案装修与工装多工地管控样板房",
           detail: "现场增项免登录签认、主材工厂底价剥敏、多工地施工甘特防窝工与单工地动态真实毛利穿透。",
+          cta: "查看 6 张实机截图",
+        },
+        {
+          slug: "oem-manufacturing",
+          href: "/solutions/oem-manufacturing",
+          tag: "商业精装 04 · 离散制造 / OEM",
+          title: "离散制造与定制 OEM 工厂样板房",
+          detail: "图纸 BOM 不出厂、旧版核价防漏算、供应商免登录防回扣比价、多产线甘特与呆滞料资金穿透。",
           cta: "查看 6 张实机截图",
         },
       ],
@@ -425,6 +445,7 @@ make dev-server`,
         trade: "B2B Foreign Trade Operations & Anti-Leakage Fit-Out — FDBase",
         "law-firm": "Zero-Trust Law Firm Legal Operations Fit-Out — FDBase",
         "interior-renovation": "Interior Design & Build Multi-Site Operations Fit-Out — FDBase",
+        "oem-manufacturing": "Discrete Manufacturing & OEM Factory Operations Fit-Out — FDBase",
         "sales-crm": "Omnichannel B2B Sales & AI Pre-Sales CRM — FDBase Solutions",
         "enterprise-kb": "Zero-Leak Enterprise Knowledge Base & Meetings — FDBase Solutions",
       },
@@ -518,6 +539,14 @@ make dev-server`,
           tag: "Commercial Fit-Out 03 · Renovation",
           title: "Interior Design & Build Ops",
           detail: "Signed change-order portals, factory supplier cost masking, multi-site Gantt alerts, and per-site net profit.",
+          cta: "Inspect 6 live screens",
+        },
+        {
+          slug: "oem-manufacturing",
+          href: "/solutions/oem-manufacturing",
+          tag: "Commercial Fit-Out 04 · OEM Factory",
+          title: "Discrete Manufacturing & OEM Ops",
+          detail: "On-premise BOM revision auditing, raw-material cost masking, anti-kickback supplier portals, and multi-line Gantt.",
           cta: "Inspect 6 live screens",
         },
       ],

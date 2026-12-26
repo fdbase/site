@@ -221,6 +221,7 @@ export function App() {
         route.slug === "trade" ||
         route.slug === "law-firm" ||
         route.slug === "interior-renovation" ||
+        route.slug === "oem-manufacturing" ||
         route.slug === "sales-crm" ||
         route.slug === "enterprise-kb"
       ) {
@@ -685,7 +686,7 @@ export function App() {
                       </a>
                     </div>
 
-                    <div className="mt-8 grid gap-4 md:grid-cols-3">
+                    <div className="mt-8 grid gap-4 md:grid-cols-2">
                       {t.solutionsStrip.cards.map((item) => (
                         <a
                           key={item.slug}

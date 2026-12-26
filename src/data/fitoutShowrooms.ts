@@ -27,7 +27,11 @@ export interface FitoutOverlayVariant {
   leadTime: BilingualCopy;
 }
 
-export type CommercialShowroomSlug = "trade" | "law-firm" | "interior-renovation";
+export type CommercialShowroomSlug =
+  | "trade"
+  | "law-firm"
+  | "interior-renovation"
+  | "oem-manufacturing";
 
 export interface CommercialFitoutShowroom {
   slug: CommercialShowroomSlug;
@@ -675,6 +679,216 @@ export const COMMERCIAL_SHOWROOMS: Readonly<Record<CommercialShowroomSlug, Comme
     quoteMailSubject: {
       zh: "咨询商业授权与报价：FDBase 3 号装企精装包 (.fdbpkg)",
       en: "Commercial Licensing Inquiry: FDBase Interior Renovation Fit-Out (.fdbpkg)",
+    },
+  },
+
+  "oem-manufacturing": {
+    slug: "oem-manufacturing",
+    badge: {
+      zh: "商业精装样板房 04 · 签名 .fdbpkg",
+      en: "Commercial Fit-Out 04 · Signed .fdbpkg",
+    },
+    heroCoverSrc: "/screenshots/fitouts/oem-manufacturing/06-mfg-ceo-cockpit.webp",
+    demoCompany: {
+      zh: "实机示范工厂：宁波精工智造机电有限公司（虚构 120 人精密 OEM 工厂 · DIE_CAST / CNC_MACH / ASSEMBLY 三事业部隔离）",
+      en: "Live showcase plant: Ningbo Precision Craft Electromechanical Mfg. Co., Ltd. (fictional 120-staff OEM · 3 unit walls)",
+    },
+    positioningLead: {
+      zh: "不是动辄百万级、实施两年的重型 MES/ERP，也不是要把绝密图纸和 BOM 配方传上公有云的 SaaS——512MB 内存起步即可部署在工厂纯内网的离散制造与定制 OEM 精装样板房，死守图纸 BOM 不出厂、10 秒揪出旧版漏算工序、5 家供应商免登录防回扣比价、多产线排产防断料与老师傅排障活手册。",
+      en: "Not a two-year heavy MES/ERP or a public-cloud SaaS uploading CAD drawings off-site—a plant-intranet Fit-Out starting at 512 MB RAM for 50–500 staff OEM/ODM factories, enforcing BOM revision auditing, raw-material cost masking, passwordless anti-kickback supplier bidding, multi-line Gantt kitting alerts, and veteran craft living playbooks.",
+    },
+    notList: [
+      { zh: "不碰底层 PLC/SCADA 毫秒数采与重型财务总账，按需连接金蝶/用友/SAP", en: "No heavy PLC/SCADA or GL lock-in—syncs cleanly with Kingdee, Yonyou, or SAP" },
+      { zh: "工程图纸、BOM 配方与原料采购底价 100% 留厂内服务器，零公有云上传", en: "CAD drawings, BOM recipes & raw-material floor costs stay 100% on your plant intranet" },
+    ],
+    painTags: [
+      { zh: "BOM 版本防漏算", en: "BOM revision audit" },
+      { zh: "原料与目标底价剥敏", en: "Material cost masking" },
+      { zh: "供应商免登录防回扣", en: "Supplier RFQ portal" },
+      { zh: "多产线甘特齐套预警", en: "Multi-line Gantt" },
+      { zh: "单产线毛利与呆滞料", en: "Line margin & stock" },
+    ],
+    screenshots: [
+      {
+        id: "mfg-workorders-gantt",
+        src: "/screenshots/fitouts/oem-manufacturing/01-mfg-workorders-gantt.webp",
+        shortLabel: { zh: "多产线排产甘特", en: "Multi-Line Gantt" },
+        roleLabel: { zh: "厂长全量视角 · chenchangzhang", en: "Plant CEO · chenchangzhang" },
+        title: {
+          zh: "多产线生产工单甘特排产与物料齐套率红灯预警（18 个在制批次）",
+          en: "Multi-Line Production Work Orders, Gantt Schedule & Kit-Readiness Alerts",
+        },
+        caption: {
+          zh: "ext-pm 与多维表同源联动压铸、CNC 机加工与总装三大事业部 18 批工单排期，齐套率不足、延期 ≥2 天或 IQC 抽检超差自动标红升级防停线。",
+          en: "Links ext-pm Gantt schedules with kitting rates across Die-Casting, CNC, and Assembly lines—auto-escalating >=2-day delays and IQC line stops in red.",
+        },
+        plugins: ["ext-pm", "ext-ambient-capture"],
+      },
+      {
+        id: "mfg-osp-psp",
+        src: "/screenshots/fitouts/oem-manufacturing/02-mfg-osp-psp-isolation.webp",
+        shortLabel: { zh: "事业部隔离与底价剥敏", en: "OSP/PSP Isolation" },
+        roleLabel: { zh: "压铸部工艺员 · sungong", en: "Die-Cast Eng · sungong" },
+        title: {
+          zh: "事业部物理行级隔离（OSP）+ 原料采购底价与产线真实毛利剥敏（PSP）",
+          en: "Plant-Unit Row Isolation (OSP) + Raw-Material & Line-Margin Masking (PSP)",
+        },
+        caption: {
+          zh: "切换至压铸部孙工后，界面实时收敛至 DIE_CAST 6 条本事业部工单；CNC/总装工单、原料采购底价、内部目标底价及批次真实成本彻底不可见。",
+          en: "Switching to die-casting engineer Sun Gong narrows tables strictly to 6 DIE_CAST orders while physically hiding CNC/Assembly records, raw-material costs, and net margins.",
+        },
+        plugins: ["ext-pm"],
+      },
+      {
+        id: "mfg-procurement-hitl",
+        src: "/screenshots/fitouts/oem-manufacturing/03-mfg-procurement-hitl.webp",
+        shortLabel: { zh: "超目标价定点 HITL", en: "Procurement HITL" },
+        roleLabel: { zh: "厂长审批台 · chenchangzhang", en: "Executive Queue · chenchangzhang" },
+        title: {
+          zh: "超目标价 12.6% 铝锭定点、新能源 OEM 年框与工艺师离职 L1 审批台",
+          en: "L1 HITL Gate for Over-Target Supplier POs, OEM Annual Quotes & Handovers",
+        },
+        caption: {
+          zh: "宏达铝业 SRFQ-2026-042 超内部目标价 12.6%（¥449,000）、星源新能源 OEM 年框毛利审批与孙工离职原子交接全部确定性挂起，厂长核验后放行。",
+          en: "Hongda Aluminum quote SRFQ-2026-042 (+12.6% over target, CNY 449,000), EV OEM annual quote, and engineer handover deterministically pause for Plant Director sign-off.",
+        },
+        plugins: ["ext-atomic-handover", "channel-wechat-clawbot"],
+      },
+      {
+        id: "mfg-kb-workshop",
+        src: "/screenshots/fitouts/oem-manufacturing/04-mfg-kb-workshop.webp",
+        shortLabel: { zh: "车间活知识馆与图纸", en: "Workshop KB & CAD" },
+        roleLabel: { zh: "图纸与工艺活手册", en: "Drawings & Craft KB" },
+        title: {
+          zh: "3 本白盒车间排障/核价/IQC 活手册 + 8 份工程图纸 BOM 与质检原件",
+          en: "3 Living Workshop Playbooks + 8 Indexed CAD BOM, Costing & IQC Source Docs",
+        },
+        caption: {
+          zh: "15 年老师傅口述压铸模具拉伤排障经验与 5 家杂乱报价 Excel 一键入库即洗；图纸 Rev.C vs 核价单 10 秒揪出旧材质 ADC12-F、漏 2 道工序与铝锭低估 14.5%。",
+          en: "Turns veteran die-casting voice notes and dirty 5-supplier Excel quotes into structured playbooks while flagging Rev.B/Rev.C spec drift and 2 omitted finishing ops in seconds.",
+        },
+        plugins: ["ext-matrix-extractor", "ext-office-tools"],
+      },
+      {
+        id: "mfg-supplier-portal",
+        src: "/screenshots/fitouts/oem-manufacturing/05-mfg-supplier-portal.webp",
+        shortLabel: { zh: "供应商免登录比价", en: "Supplier RFQ Portal" },
+        roleLabel: { zh: "无痕免登录 · 宏达铝业", en: "Passwordless · Hongda Aluminum" },
+        title: {
+          zh: "外协供应商 7 天限时免登录询比价与交期电子签认门户（防回扣）",
+          en: "7-Day Passwordless Supplier Bidding & Delivery Sign-Off Portal",
+        },
+        caption: {
+          zh: "宏达铝业零注册核对 SRFQ-2026-042 3 行物料阶梯报价与交期并电子签认（附 SHA-256 指纹），白名单物理屏蔽内部目标底价与其他 4 家竞品报价。",
+          en: "Suppliers submit and e-sign tiered quotes with SHA-256 tamper-evident proof without registration—internal target floor prices and competing bids never leak.",
+        },
+        plugins: ["ext-external-portal"],
+      },
+      {
+        id: "mfg-ceo-cockpit",
+        src: "/screenshots/fitouts/oem-manufacturing/06-mfg-ceo-cockpit.webp",
+        shortLabel: { zh: "单产线毛利与呆滞料", en: "Plant CEO Cockpit" },
+        roleLabel: { zh: "厂长晨报 · chenchangzhang", en: "Plant Brief · chenchangzhang" },
+        title: {
+          zh: "60 秒穿透 18 批工单真实毛利、90 天呆滞料资金占用与逾期货款",
+          en: "60-Second Per-Line True Net Margin, Stagnant Inventory & AR Cockpit",
+        },
+        caption: {
+          zh: "净收入 ¥776.29 万、真实净毛利 ¥178.47 万（22.99%）、逾期应收 ¥132.53 万、90 天呆滞料占款 ¥16.51 万高危与 3 单延期告警一屏穿透。",
+          en: "Surfaces CNY 7.76M net revenue, CNY 1.78M true net profit (22.99%), CNY 1.33M overdue OEM receivables, CNY 165K stagnant stock risk, and 3 delayed batches in real time.",
+        },
+        plugins: ["ext-ceo-cockpit"],
+      },
+    ],
+    roles: [
+      {
+        persona: { zh: "压铸部工艺/核价员 · 孙工", en: "Die-Cast Engineer · Sun Gong" },
+        attrs: "role: member · plant_units: [DIE_CAST]",
+        visible: {
+          zh: "仅 DIE_CAST 事业部工单、工艺定额、本部门图纸 BOM 与公开车间白盒活手册",
+          en: "DIE_CAST work orders, BOM specs, unit drawings, and public workshop playbooks only",
+        },
+        blocked: {
+          zh: "原料采购底价、内部目标底价、OEM 预估毛利、批次真实成本/净利与 CNC/总装全部工单图纸",
+          en: "Raw-material floor costs, target costs, OEM/line net margins, and all CNC_MACH/ASSEMBLY records",
+        },
+      },
+      {
+        persona: { zh: "生产与供应链总监 · 马总监", en: "Ops & Supply-Chain Director · Ma" },
+        attrs: "role: ops_director · plant_units: [DIE_CAST, CNC_MACH, ASSEMBLY]",
+        visible: {
+          zh: "全厂三大事业部排产甘特、齐套率与 IQC 异常、采购目标价核对与定点初审",
+          en: "All 3 plant units, Gantt schedules, kitting & IQC alerts, target-cost checks, and PO reviews",
+        },
+        blocked: {
+          zh: "原料采购底价总表、单产线真实总成本与公司净毛利总账、离职原子交接终审权",
+          en: "Firm-wide BOM base-cost ledger, true line net profit ledger, and final handover approval",
+        },
+      },
+      {
+        persona: { zh: "总经理 / 厂长 · 陈厂长", en: "Plant Director / CEO · Boss Chen" },
+        attrs: "role: owner / admin · plant_units: [DIE_CAST, CNC_MACH, ASSEMBLY]",
+        visible: {
+          zh: "全厂 6 表与全部原料底价/产线真实净利、L1 审批终审、呆滞料驾驶舱与离职一键交接",
+          en: "All 6 tables, unmasked costs & per-line margins, executive cockpit, and final HITL authority",
+        },
+        blocked: {
+          zh: "无数据限制；全部年框核价、超目标价定点与离职交接强制写入不可篡改审计账本",
+          en: "Unrestricted; every OEM quote, over-target PO award, and handover is immutably audited",
+        },
+      },
+      {
+        persona: { zh: "外协代表 · 宏达铝业（免登录）", en: "Supplier Rep · Hongda Aluminum" },
+        attrs: "HMAC-SHA256 7-Day Portal Token",
+        visible: {
+          zh: "仅己方 SRFQ-2026-042 询价物料明细、阶梯报价填报与交期电子签认存证",
+          en: "Own SRFQ-2026-042 line items, tiered quote submission, and SHA-256 delivery receipt",
+        },
+        blocked: {
+          zh: "彻底隔离所有厂内表、内部目标底价、其他 4 家竞品报价与内部同事备注",
+          en: "Zero access to internal tables, target floor prices, competing bids, or staff notes",
+        },
+      },
+    ],
+    overlaySummary: {
+      zh: "80% 为离散制造与 OEM/ODM 工厂通用骨架（6 表 + ext-pm 多产线甘特 + 3 事业部隔离 + 4 受控动作），注塑模具、医疗器械 UDI、食品批号追溯等 20% 专有工艺与合规字段经 L5 Tenant Overlay 1–2 天换皮，升级永不覆盖。",
+      en: "80% is a universal discrete OEM/ODM factory backbone (6 tables, ext-pm multi-line Gantt, 3-unit walls, 4 governed actions). The remaining 20% vertical compliance rules live in L5 Tenant Overlay—tailored in 1–2 days and preserved across every upgrade.",
+    },
+    overlayVariants: [
+      {
+        industry: { zh: "注塑模具与精密塑料", en: "Injection Molding" },
+        fields: { zh: "模具号 · 模穴数 · 成型周期（秒）· 模次寿命", en: "Mold ID · Cavity count · Cycle time (s) · Shot life" },
+        rules: { zh: "模次寿命超 90% 自动触发保养工单；试模废品率 >5% 强触发总监审批", en: "Auto-maintenance alert at 90% shot life; >5% trial scrap HITL" },
+        leadTime: { zh: "1–1.5 人天", en: "1–1.5 days" },
+      },
+      {
+        industry: { zh: "医疗器械 OEM（UDI）", en: "Medical Device UDI" },
+        fields: { zh: "器械 UDI 编码 · DHF 版本 · 灭菌批次 · 洁净室等级", en: "UDI DI · DHF rev · Sterile lot · Cleanroom class" },
+        rules: { zh: "缺失 DHF 或灭菌报告阻断 OQC 放行；IQC 8D 闭环时限收紧至 24 小时", en: "Blocks OQC release without DHF/sterile cert; 24h IQC 8D SLA" },
+        leadTime: { zh: "1.5–2 人天", en: "1.5–2 days" },
+      },
+      {
+        industry: { zh: "食品 / 日化批号追溯", en: "Food & CPG Lots" },
+        fields: { zh: "保质到期日 · 原料 COA 检验单 · 过敏原标签 · 冷链温控", en: "Expiry date · Raw COA URI · Allergen tags · Cold-chain temp" },
+        rules: { zh: "原料 COA 缺失阻断投料；临期 ≤60 天原料自动转入呆滞与优先消耗红灯", en: "Blocks kitting without COA; <=60d expiry auto-flags priority use" },
+        leadTime: { zh: "1–1.5 人天", en: "1–1.5 days" },
+      },
+    ],
+    deliveryCycle: {
+      zh: "1–2 周原厂 FDE 工厂内网私有化交付（含历史 BOM 脏表入库即洗、在制工单甘特迁移与 4 角色红队评测）",
+      en: "1–2 week FDE plant-intranet rollout (dirty BOM/supplier Excel ingest, active Gantt migration, and 4-role red-team eval)",
+    },
+    hardwareSpec: {
+      zh: "核心底座 512 MB RAM 即可拉起，推荐 2 vCPU / 4 GiB RAM 内网服务器，支持纯断网气隙 U 盘验签安装",
+      en: "Core starts at 512 MB RAM (recommended 2 vCPU / 4 GiB RAM on plant intranet); supports air-gapped USB signed install",
+    },
+    demoMailSubject: {
+      zh: "预约 1 对 1 演示：FDBase 4 号离散制造与定制 OEM 工厂商业精装样板房",
+      en: "Book 1-on-1 Demo: FDBase Discrete Manufacturing & OEM Factory Fit-Out",
+    },
+    quoteMailSubject: {
+      zh: "咨询商业授权与报价：FDBase 4 号离散制造精装包 (.fdbpkg)",
+      en: "Commercial Licensing Inquiry: FDBase OEM Manufacturing Fit-Out (.fdbpkg)",
     },
   },
 };

@@ -75,7 +75,7 @@ export interface RegistrySnapshot {
 }
 
 export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
-  "generatedAt": "2026-12-26T09:51:10+08:00",
+  "generatedAt": "2026-12-26T10:37:37+08:00",
   "source": "https://fdbase.com/registry/index.json",
   "entries": [
     {
@@ -2651,7 +2651,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.workspace-calendar",
       "slug": "workspace-calendar",
-      "version": "0.9.0",
+      "version": "0.9.1",
       "minHostVersion": "0.10.0",
       "extsdkRange": ">=0.10.0 <1.0.0",
       "tier": "tier2",
@@ -2692,24 +2692,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-calendar-0.9.0-linux-amd64.fdbpkg",
-            "sha256": "f66cad7b9d0d65fcf214aaf42eceec3d54f544ce3651c48b4e1bf8a4260dfcf2",
-            "sizeBytes": 4508041
+            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.1/workspace-calendar-0.9.1-linux-amd64.fdbpkg",
+            "sha256": "15ae0b57c4cb4ceb531c16de26b1d990b9da126c02cdbbaef7f434cdf442adba",
+            "sizeBytes": 4548896
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-calendar-0.9.0-linux-arm64.fdbpkg",
-            "sha256": "b7342bbb0ca587b6090bdf5ec1f5f7152c139aab90d3bea183928e98d61235c4",
-            "sizeBytes": 4074113
+            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.1/workspace-calendar-0.9.1-linux-arm64.fdbpkg",
+            "sha256": "ccdc03610cf1710c34dcffa1997fcabaa813324f12c51784aa39a1bd98ae8823",
+            "sizeBytes": 4110701
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-calendar-0.9.0-darwin-arm64.fdbpkg",
-            "sha256": "910d9300a2d14e764826b52a463a95078c00196f291e8ce2af9eb5ee3c4a19dc",
-            "sizeBytes": 4248841
+            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.1/workspace-calendar-0.9.1-darwin-arm64.fdbpkg",
+            "sha256": "7768ebf5fe73f7b0b54844787719fa3005f01ec476e7c6a2f28064cc20a43334",
+            "sizeBytes": 4285025
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/workspace-calendar:0.9.0",
-          "digest": "sha256:fe1e374e7ae78760041245bf7c0a670c98c2e356a9f401e3dcae6155e5a8350c"
+          "image": "ghcr.io/fdbase/workspace-calendar:0.9.1",
+          "digest": "sha256:6dd39f39fad9ccabc95f1995057200c151db21d9ad78c1b955e48b6b65a9edd8"
         }
       }
     },
@@ -2718,7 +2718,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.workspace-hub-chat",
       "slug": "workspace-hub-chat",
-      "version": "0.9.0",
+      "version": "0.9.1",
       "minHostVersion": "0.10.0",
       "extsdkRange": ">=0.10.0 <1.0.0",
       "tier": "tier2",
@@ -2759,24 +2759,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-hub-chat-0.9.0-linux-amd64.fdbpkg",
-            "sha256": "351d05d015a5df5bf9cdd042d8a92a65f958d50d0588009a1f964d632423a03a",
-            "sizeBytes": 4402112
+            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.1/workspace-hub-chat-0.9.1-linux-amd64.fdbpkg",
+            "sha256": "ebab39847149b027a18a16d060f1a71d9c353a6121bb8e485e09f2d1b870ff6b",
+            "sizeBytes": 4443577
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-hub-chat-0.9.0-linux-arm64.fdbpkg",
-            "sha256": "dab3b9c989374ed0738194bebb7fd11281330549481d7da22f67accdd4648919",
-            "sizeBytes": 3972442
+            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.1/workspace-hub-chat-0.9.1-linux-arm64.fdbpkg",
+            "sha256": "500db21899f05bcd1ce6c091eb6e3ad9c2f0223c518a4c402b6599b3a5956cf1",
+            "sizeBytes": 4012659
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-hub-chat-0.9.0-darwin-arm64.fdbpkg",
-            "sha256": "283df91377a79d3416ff7f950826cfc8ea8b4fc6081fdafe75c510025595582b",
-            "sizeBytes": 4146010
+            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.1/workspace-hub-chat-0.9.1-darwin-arm64.fdbpkg",
+            "sha256": "1f74c04e1b76553b8219bdddc7f42c761fa6ca329e6cba601e6a6c2fcd3c06fb",
+            "sizeBytes": 4185745
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/workspace-hub-chat:0.9.0",
-          "digest": "sha256:2710a47f65558cd0382c045146354f46a8cc68534079848f19e1e268f6eaf071"
+          "image": "ghcr.io/fdbase/workspace-hub-chat:0.9.1",
+          "digest": "sha256:9ac5b8f13f596ddd12d0660ea8f89b226955b70bb579d7de776896cc2d1da4dd"
         }
       }
     },
@@ -2785,7 +2785,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.workspace-meetings",
       "slug": "workspace-meetings",
-      "version": "0.9.0",
+      "version": "0.9.1",
       "minHostVersion": "0.10.0",
       "extsdkRange": ">=0.10.0 <1.0.0",
       "tier": "tier2",
@@ -2826,24 +2826,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-meetings-0.9.0-linux-amd64.fdbpkg",
-            "sha256": "742cdcc6c26ead0b0c8ecbb0dcd2f8db2832baff59ad2efa10ded920799c554a",
-            "sizeBytes": 4787165
+            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.1/workspace-meetings-0.9.1-linux-amd64.fdbpkg",
+            "sha256": "c5c3faf46e976446cc4ed55536d63318dfa4b51dc7ad66e9a5eecd1aee79ee57",
+            "sizeBytes": 4824616
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-meetings-0.9.0-linux-arm64.fdbpkg",
-            "sha256": "0ec5f962d7638a6f710d44f6f439ccd6f5b70328032368919fb41734045e3514",
-            "sizeBytes": 4305545
+            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.1/workspace-meetings-0.9.1-linux-arm64.fdbpkg",
+            "sha256": "36d21d77e57c55e5635783dae0a29ccae104e9ed0bfbe0c18961d779d56752b5",
+            "sizeBytes": 4340856
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-meetings-0.9.0-darwin-arm64.fdbpkg",
-            "sha256": "bea70351bb6cc581e77f685c33140098a6478c8a7495efc569e3a230de22c810",
-            "sizeBytes": 4488621
+            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.1/workspace-meetings-0.9.1-darwin-arm64.fdbpkg",
+            "sha256": "964b8268843451dd10443f86d129c4725e6d6b77b0d64055ace9e2c6393467c8",
+            "sizeBytes": 4527324
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/workspace-meetings:0.9.0",
-          "digest": "sha256:276e73f042f3fb378af614e2cf6aa6d7c6fc081c14ea52e36fccbe9f31998064"
+          "image": "ghcr.io/fdbase/workspace-meetings:0.9.1",
+          "digest": "sha256:e1268a7bd219acbe7e7e4cb391b26d4057a1409f7d5a066bc42c2b079b2637e5"
         }
       }
     },
@@ -2852,7 +2852,7 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "species": "plugin",
       "id": "fdbase.workspace-projects",
       "slug": "workspace-projects",
-      "version": "0.9.0",
+      "version": "0.9.1",
       "minHostVersion": "0.10.0",
       "extsdkRange": ">=0.10.0 <1.0.0",
       "tier": "tier2",
@@ -2894,24 +2894,24 @@ export const REGISTRY_SNAPSHOT: RegistrySnapshot = {
       "artifacts": {
         "fdbpkg": {
           "linux-amd64": {
-            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-projects-0.9.0-linux-amd64.fdbpkg",
-            "sha256": "e517e3151169e88d1f66cf694bfa6b998630f95558697407274cf34f21f5e4fe",
-            "sizeBytes": 4349402
+            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.1/workspace-projects-0.9.1-linux-amd64.fdbpkg",
+            "sha256": "e56de32a22f4c038603c80b01cdeb54cdcfe516925b8286bbdf6589cb97f40e2",
+            "sizeBytes": 4389947
           },
           "linux-arm64": {
-            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-projects-0.9.0-linux-arm64.fdbpkg",
-            "sha256": "70885f477e3cda91a283fc48c03cf6dd3407b58c24a74d1404d55e12ff25791a",
-            "sizeBytes": 3917593
+            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.1/workspace-projects-0.9.1-linux-arm64.fdbpkg",
+            "sha256": "04a401c810e120f86d521a70e41e73463ac3aca1799a51e7d5dd37738a70458b",
+            "sizeBytes": 3958843
           },
           "darwin-arm64": {
-            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.0/workspace-projects-0.9.0-darwin-arm64.fdbpkg",
-            "sha256": "29364230a358b592c20cb5796ef0ba8b3526e8a71fffe99be2c2ecf58bee08f1",
-            "sizeBytes": 4091066
+            "url": "https://github.com/fdbase/workspace-suite/releases/download/v0.9.1/workspace-projects-0.9.1-darwin-arm64.fdbpkg",
+            "sha256": "5481af22770447c499445c14874a1a54f25e3adc315a4eec7c698c82ac91c602",
+            "sizeBytes": 4129739
           }
         },
         "oci": {
-          "image": "ghcr.io/fdbase/workspace-projects:0.9.0",
-          "digest": "sha256:8f7c629b0a87f0c4e1884aebf41fbe4b90942415349ca0563c023a0a9d81bc83"
+          "image": "ghcr.io/fdbase/workspace-projects:0.9.1",
+          "digest": "sha256:350b23494d11d0b38062c493979bbbddde1744214cbe46e5f9f20c96ff8ed3ea"
         }
       }
     },

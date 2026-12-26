@@ -224,7 +224,7 @@ test("injects route-specific title, canonical URL, OG/Twitter tags, and Software
     assert.equal(jsonLd.codeRepository, item.repo);
   }
 
-  // Verify the 4 published Workspace Suite v0.9.0 plugins, tier1.5 plugin-tables-pro, and 4 ADR-0014 Presets
+  // Verify the 4 published Workspace Suite v0.9.1 plugins, tier1.5 plugin-tables-pro, and 4 ADR-0014 Presets
   assert.equal(REGISTRY_SNAPSHOT.entries.length, 68, "Expected 68 synced registry entries");
   assert.deepEqual(
     REGISTRY_SNAPSHOT.presets.map((p) => p.id),
@@ -244,14 +244,14 @@ test("injects route-specific title, canonical URL, OG/Twitter tags, and Software
   for (const slug of workspaceSuite) {
     const entry = REGISTRY_SNAPSHOT.entries.find((e) => e.slug === slug);
     assert.ok(entry, `Expected ${slug} in REGISTRY_SNAPSHOT`);
-    assert.equal(entry.version, "0.9.0");
+    assert.equal(entry.version, "0.9.1");
     assert.equal(entry.status, "published");
     assert.equal(entry.repository, "https://github.com/fdbase/workspace-suite");
     const res = await worker.fetch(new Request(`https://fdbase.com/extensions/${slug}`), env);
     assert.equal(res.status, 200);
     const html = await res.text();
     const jsonLd = extractJsonLd(html);
-    assert.equal(jsonLd.softwareVersion, "0.9.0");
+    assert.equal(jsonLd.softwareVersion, "0.9.1");
   }
   const tablesPro = REGISTRY_SNAPSHOT.entries.find((e) => e.slug === "plugin-tables-pro");
   assert.ok(tablesPro, "Expected plugin-tables-pro in REGISTRY_SNAPSHOT");

@@ -1,21 +1,28 @@
 # FDBase
 
-> Open-source enterprise data ontology and action foundation for Forward Deployed Engineers (FDEs). Single static Go binary + standard PostgreSQL 17, Apache-2.0 licensed and free for white-labeling.
+> Open-source, modular AI-Native digital base for individuals and enterprises (ADR-0014). One 512 MB immutable security chassis (single static Go binary + standard PostgreSQL 17 + S3/local storage) with dual-mode onboarding (Personal / Enterprise), declarative Presets, and hot-pluggable modules that never drop your tables on uninstall.
 
-FDBase unifies Semantic enterprise data ontology, Kinetic HITL writeback actions, and Dynamic AI agent guardrails on standard PostgreSQL 17 without Neo4j, Spark, or Kafka. Extensions are strictly governed by ADR-0005 (Four-Species Customization Taxonomy & 3-Tier `.fdbpkg` Packaging) and distributed through an Ed25519-signed registry.
+FDBase unifies Personal AI Knowledge & Workspace capabilities with Enterprise Data Ontology, Kinetic HITL writeback actions, and Dynamic AI agent guardrails on standard PostgreSQL 17 without Neo4j, Spark, or Kafka. Extensions follow ADR-0005 (Four-Species orthogonal boundaries) and ADR-0014 (pure declarative Presets + hot-pluggable modules), distributed through an Ed25519-signed registry.
 
 ## Core Pages
 
-- [Home](https://fdbase.com/): Overview, live workspace preview, curated extensions, industry solution bridges, and interactive stack configurator.
-- [Extensions Directory](https://fdbase.com/extensions): All 16 Ed25519-signed Apache-2.0 extensions (10 Gold plugins, 3 zero-code templates, 3 OKLCH themes) with transparent network egress allowlists and SHA-256 supply-chain ledgers.
+- [Home](https://fdbase.com/): Dual-mode Personal / Enterprise AI-Native digital base overview, interactive 4-mode Preset Morph Showcase, live workspace preview, commercial industry Fit-Out bridges, and curated extensions.
+- [Extensions Directory](https://fdbase.com/extensions): 4 official declarative Presets and all 68 Ed25519-signed registry entries (53 plugins, 12 zero-code templates, 3 OKLCH themes) with transparent network egress allowlists and SHA-256 supply-chain ledgers.
 - [30-Second Interactive Playground](https://fdbase.com/playground): Zero-login browser simulators for (A) public `#channel` minimal-intersection RAG guardrails + HITL ERP writeback approval audit loops and (B) RFC 7396 `Base <- Fit-Out <- Tenant Overlay` upgrades that never overwrite L5 tenant customizations.
-- [Download & Deployment](https://fdbase.com/download): Desktop thin shell + Rust edge daemon, pure-native Android/iOS clients, and 4-mode server deployment (Docker Compose, Linux systemd, Kubernetes Helm OCI, OEM Air-Gapped Appliance).
-- [Quickstart Docs](https://fdbase.com/docs): 5 hands-on guides covering 60-second self-hosting, first KB/IM connector setup, industry Fit-Out installation & rollback, Desktop/Mobile pairing, and building & signing custom `.fdbpkg` packages.
-- [Architecture & Security](https://fdbase.com/architecture): 5-layer clean stack (L1 immutable security microkernel to L5 tenant overlay), Open Enterprise Ontology, ADR-0005, dual-UID 10001/10002 isolation, and Ed25519 offline signing.
+- [Download & Deployment](https://fdbase.com/download): 1-minute Personal quickstart (`fdbase local up` / `docker-compose.personal.yml` + Desktop thin shell), pure-native Android/iOS clients, and Enterprise 4-mode deployment (Docker Compose, Linux systemd, Kubernetes Helm OCI, Source / Air-Gapped).
+- [Quickstart Docs](https://fdbase.com/docs): Hands-on guides covering Personal & Enterprise self-hosting, connectors, Preset & industry Fit-Out installation, Desktop/Mobile pairing, and building & signing custom `.fdbpkg` packages.
+- [Architecture & Security](https://fdbase.com/architecture): 5-layer clean stack (L1 immutable security microkernel to L5 tenant overlay), ADR-0005, ADR-0014, dual-UID 10001/10002 isolation, and Ed25519 offline signing.
 - [Enterprise Security Review Packet](https://fdbase.com/security): Print-ready CTO & InfoSec dossier detailing Dual-UID 10001/10002 isolation, OSP/PSP row & field policies, HITL gates, Ed25519 + Cosign/SLSA/SBOM verification commands, zero telemetry, and responsible disclosure.
-- [Engineering Changelog](https://fdbase.com/changelog): Chronological milestones (`v0.8.0`, `v0.7.0`, `v0.6.0`, `v0.5.0`), live stable manifest feed, and Atom/RSS subscriptions.
-- [FDE Partner & Delivery Hub](https://fdbase.com/fde): Dual-track hub for Forward Deployed Engineers building reusable vertical `.fdbpkg` Fit-Outs and enterprise teams comparing free Apache-2.0 self-hosting with FDE-assisted delivery (connected to [FDE Academy](https://learn.fdbase.com)).
-- [Full Machine Reference](https://fdbase.com/llms-full.txt): Complete structured catalog including all 16 extensions, solutions, comparisons, security verification commands, tiers, egress allowlists, artifacts, and install commands.
+- [Engineering Changelog](https://fdbase.com/changelog): Chronological milestones, live stable manifest feed, and Atom/RSS subscriptions.
+- [FDE Partner & Delivery Hub](https://fdbase.com/fde): Dual-track hub for Forward Deployed Engineers building reusable vertical `.fdbpkg` Fit-Outs and enterprise teams comparing free self-hosting with FDE-assisted delivery (connected to [FDE Academy](https://learn.fdbase.com)).
+- [Full Machine Reference](https://fdbase.com/llms-full.txt): Complete structured catalog including all 4 Presets and 68 registry entries, solutions, comparisons, security verification commands, tiers, egress allowlists, artifacts, and install commands.
+
+## Official Declarative Presets (4 — ADR-0014)
+
+- `personal-ai-starter` (Personal · v1.0.0): **Personal AI Starter** — Minimal quiet workspace for solo users with Knowledge Base, multidimensional Tables, and MCP / Skills studio without enterprise office clutter.
+- `personal-workspace` (Personal · v1.0.0): **Personal All-in-One Workspace** — Full-featured solo AI workspace combining Knowledge Base, Tables, Workflows, Git KB, Developer Studio, and Office Tools.
+- `enterprise-collab-suite` (Enterprise · v1.0.0): **Enterprise Collaboration Suite** — Team-ready enterprise workspace combining built-in Knowledge Base, Tables, Collaboration, Workflows, and IM Channels with external Workspace Suite plugins (Hub Chat, Calendar, Meetings, Projects), Approval Flow, Project Management, and the Project Delivery template.
+- `enterprise-ontology-fde` (Enterprise · v1.0.0): **Enterprise Ontology & FDE Base** — Forward-Deployed Engineering data foundation with Ontology, Connectors, Workflows, Knowledge Base, Tables, ERP Sync, and Trade Ontology starter pack.
 
 ## Industry Solutions
 
@@ -30,51 +37,110 @@ FDBase unifies Semantic enterprise data ontology, Kinetic HITL writeback actions
 ## Honest Architecture Comparisons
 
 - [Comparisons Overview](https://fdbase.com/compare): Engineering-grounded decision guides comparing architecture, deployment footprint, sovereignty, and best-fit scenarios.
-- [FDBase vs Palantir Foundry](https://fdbase.com/compare/foundry): When Fortune 500 enterprises should buy Foundry vs when teams and FDEs choose Apache-2.0 single Go binary + standard PostgreSQL 17 FDBase.
+- [FDBase vs Palantir Foundry](https://fdbase.com/compare/foundry): When Fortune 500 enterprises should buy Foundry vs when teams and FDEs choose single Go binary + standard PostgreSQL 17 FDBase.
 - [FDBase vs Dify / n8n / Coze](https://fdbase.com/compare/workflow): Prompt and workflow orchestrators vs OS-grade enterprise data ontology, Dual-UID security microkernel, native clients, and upgradeable `.fdbpkg` Fit-Outs.
 - [FDBase with Feishu / DingTalk / Slack](https://fdbase.com/compare/im): How FDBase complements workplace IM as thin chat front-ends and knowledge sources while keeping ontology, approvals, and audit trails sovereign in your PostgreSQL 17.
 
 ## Open-Source Repository Matrix
 
-- [fdbase/fdbase](https://github.com/fdbase/fdbase): Core Go control plane, L1/L2 open protocols, 19 built-in L3 modules, Web Studio, `extsdk`, and `fdbase-conformance`.
+- [fdbase/fdbase](https://github.com/fdbase/fdbase): Core Go control plane, L1/L2 open protocols, hot-pluggable built-in L3 modules, Web Studio, `extsdk`, and `fdbase-conformance` (FDBase Open Source License).
 - [fdbase/desktop](https://github.com/fdbase/desktop): Cross-platform Electron thin shell (`< 3,000 LOC`) + native Rust `edge/` daemon (`~9.1 MiB`, zero embedded PG17/Docker).
 - [fdbase/ios](https://github.com/fdbase/ios): Pure-native iOS (Swift 6 + SwiftUI) client implementing native 14+9 L1 Tone IR.
 - [fdbase/android](https://github.com/fdbase/android): Pure-native Android (Kotlin 2 + Jetpack Compose) client implementing native 14+9 L1 Tone IR.
-- [fdbase/plugins](https://github.com/fdbase/plugins): Official Gold-certified Tier 2 out-of-process plugins (7 standalone IM channel drivers + 3 enterprise KB connectors).
-- [fdbase/templates](https://github.com/fdbase/templates): Official zero-code Tier 1 industry starter templates and pure-JSON OKLCH Tone UI v1.3 themes.
-- [fdbase/registry](https://github.com/fdbase/registry): Ed25519-signed ecosystem catalog feeding `https://fdbase.com/registry/index.json`.
-- [fdbase/site](https://github.com/fdbase/site): Official website (`https://fdbase.com`) and Cloudflare R2 edge gateway for `/releases/*` and `/registry/*`.
+- [fdbase/plugins](https://github.com/fdbase/plugins): Official Apache-2.0 out-of-process plugins (IM channels, KB connectors, Open Office Kit, Enterprise Mail, ASR, parsers, tools).
+- [fdbase/workspace-suite](https://github.com/fdbase/workspace-suite): Official Apache-2.0 Workspace Suite plugins (`workspace-hub-chat`, `workspace-calendar`, `workspace-meetings`, `workspace-projects`).
+- [fdbase/templates](https://github.com/fdbase/templates): Official Apache-2.0 zero-code Tier 1 industry starter templates and pure-JSON OKLCH Tone UI v1.3 themes.
+- [fdbase/registry](https://github.com/fdbase/registry): Ed25519-signed ecosystem catalog and declarative presets feeding `https://fdbase.com/registry/index.json`.
+- [fdbase/site](https://github.com/fdbase/site): Official website (`https://fdbase.com`, All Rights Reserved — Ningbo Xinghe Chuangzhi Technology Co., Ltd.) and Cloudflare R2 edge gateway.
 
-## Verified Extensions Index (16 — Ed25519 Signed, Apache-2.0)
+## Verified Extensions Index (68 — Ed25519 Signed)
 
-### Plugins (10 — Tier 2 Out-of-Process)
-- [channel-dingtalk](https://fdbase.com/extensions/channel-dingtalk): DingTalk Open Platform channel plugin (`v0.8.0`)
-- [channel-discord](https://fdbase.com/extensions/channel-discord): Discord Bot API & Interactions channel plugin (`v0.8.0`)
-- [channel-slack](https://fdbase.com/extensions/channel-slack): Slack Block Kit approval channel plugin (`v0.8.0`)
-- [channel-teams](https://fdbase.com/extensions/channel-teams): Microsoft Teams Bot Framework channel plugin (`v0.8.0`)
-- [channel-telegram](https://fdbase.com/extensions/channel-telegram): Telegram Bot API channel plugin (`v0.8.0`)
-- [channel-wechat-clawbot](https://fdbase.com/extensions/channel-wechat-clawbot): WeChat ClawBot 1v1 compliant channel plugin (`v0.8.0`)
-- [channel-whatsapp-cloud](https://fdbase.com/extensions/channel-whatsapp-cloud): Meta WhatsApp Business Cloud channel plugin (`v0.8.0`)
-- [ext-conn-confluence](https://fdbase.com/extensions/ext-conn-confluence): Confluence Cloud & Data Center KB connector (`v0.8.0`)
-- [ext-conn-feishu-docs](https://fdbase.com/extensions/ext-conn-feishu-docs): Feishu/Lark Docs & Wiki KB connector (`v0.8.0`)
-- [ext-conn-notion](https://fdbase.com/extensions/ext-conn-notion): Notion Pages & Databases KB connector (`v0.8.0`)
+### Plugins (53 — Tier 1.5 / Tier 2 / Tier 3)
+- [channel-dingtalk](https://fdbase.com/extensions/channel-dingtalk): DingTalk (`v0.15.0`, `tier2`, `published`)
+- [channel-discord](https://fdbase.com/extensions/channel-discord): Discord (`v0.15.0`, `tier2`, `published`)
+- [channel-email](https://fdbase.com/extensions/channel-email): Enterprise Email (SMTP/IMAP & XOAUTH2) (`v0.15.0`, `tier2`, `published`)
+- [channel-feishu](https://fdbase.com/extensions/channel-feishu): Feishu / Lark (`v0.15.0`, `tier2`, `published`)
+- [channel-slack](https://fdbase.com/extensions/channel-slack): Slack (`v0.15.0`, `tier2`, `published`)
+- [channel-teams](https://fdbase.com/extensions/channel-teams): Microsoft Teams (`v0.15.0`, `tier2`, `published`)
+- [channel-telegram](https://fdbase.com/extensions/channel-telegram): Telegram (`v0.15.0`, `tier2`, `published`)
+- [channel-wechat-clawbot](https://fdbase.com/extensions/channel-wechat-clawbot): WeChat (`v0.15.0`, `tier2`, `published`)
+- [channel-wecom](https://fdbase.com/extensions/channel-wecom): WeCom (Enterprise WeChat) (`v0.15.0`, `tier2`, `published`)
+- [channel-whatsapp-cloud](https://fdbase.com/extensions/channel-whatsapp-cloud): WhatsApp (`v0.15.0`, `tier2`, `published`)
+- [ext-ai-exam-bench](https://fdbase.com/extensions/ext-ai-exam-bench): AI Pre-Launch Exam Bench (`v0.12.0`, `tier2`, `published`)
+- [ext-ai-ledger](https://fdbase.com/extensions/ext-ai-ledger): AI Workload & Cost Ledger (`v0.12.0`, `tier2`, `published`)
+- [ext-ambient-capture](https://fdbase.com/extensions/ext-ambient-capture): Instant Capture & Auto-Fill (`v0.12.0`, `tier2`, `published`)
+- [ext-approval-flow](https://fdbase.com/extensions/ext-approval-flow): Enterprise Approval Flow (`v0.12.0`, `tier2`, `published`)
+- [ext-atomic-handover](https://fdbase.com/extensions/ext-atomic-handover): One-Click Employee Handover (`v0.12.0`, `tier2`, `published`)
+- [ext-ceo-cockpit](https://fdbase.com/extensions/ext-ceo-cockpit): Executive Profit Cockpit (`v0.12.0`, `tier2`, `published`)
+- [ext-conn-confluence](https://fdbase.com/extensions/ext-conn-confluence): Confluence (`v0.12.0`, `tier2`, `published`)
+- [ext-conn-feishu-bitable](https://fdbase.com/extensions/ext-conn-feishu-bitable): Feishu Bitable (`v0.14.0`, `tier2`, `published`)
+- [ext-conn-feishu-docs](https://fdbase.com/extensions/ext-conn-feishu-docs): Feishu Docs (`v0.12.0`, `tier2`, `published`)
+- [ext-conn-feishu-drive](https://fdbase.com/extensions/ext-conn-feishu-drive): Feishu Drive (`v0.15.0`, `tier2`, `published`)
+- [ext-conn-feishu-project](https://fdbase.com/extensions/ext-conn-feishu-project): Feishu Project (`v0.12.0`, `tier2`, `published`)
+- [ext-conn-gdrive](https://fdbase.com/extensions/ext-conn-gdrive): Google Drive (`v0.15.0`, `tier2`, `published`)
+- [ext-conn-github](https://fdbase.com/extensions/ext-conn-github): GitHub Issues & Projects (`v0.12.0`, `tier2`, `published`)
+- [ext-conn-jira](https://fdbase.com/extensions/ext-conn-jira): Jira (`v0.12.0`, `tier2`, `published`)
+- [ext-conn-linear](https://fdbase.com/extensions/ext-conn-linear): Linear (`v0.12.0`, `tier2`, `published`)
+- [ext-conn-m365](https://fdbase.com/extensions/ext-conn-m365): Microsoft 365 (OneDrive & SharePoint) (`v0.12.0`, `tier2`, `published`)
+- [ext-conn-notion](https://fdbase.com/extensions/ext-conn-notion): Notion (`v0.12.0`, `tier2`, `published`)
+- [ext-dify-runtime](https://fdbase.com/extensions/ext-dify-runtime): Dify Plugin Runtime (`v0.12.0`, `tier3`, `published`)
+- [ext-doc](https://fdbase.com/extensions/ext-doc): Rich Block Document (`v0.16.0`, `tier2`, `published`)
+- [ext-erp-sync](https://fdbase.com/extensions/ext-erp-sync): Kingdee, Yonyou & Database Sync (`v0.12.0`, `tier2`, `published`)
+- [ext-external-portal](https://fdbase.com/extensions/ext-external-portal): External Partner Portal (`v0.12.0`, `tier2`, `published`)
+- [ext-js-connectors](https://fdbase.com/extensions/ext-js-connectors): JS Connectors Runtime (Activepieces & Community Shim) (`v0.1.0`, `tier3`, `upcoming`)
+- [ext-local-asr](https://fdbase.com/extensions/ext-local-asr): Local ASR & Speaker Diarization (`v0.12.0`, `tier2`, `published`)
+- [ext-mail-archive](https://fdbase.com/extensions/ext-mail-archive): Enterprise Mail Archive & Memory (`v0.13.0`, `tier2`, `published`)
+- [ext-matrix-extractor](https://fdbase.com/extensions/ext-matrix-extractor): Batch Document Matrix (`v0.12.0`, `tier2`, `published`)
+- [ext-office-preview](https://fdbase.com/extensions/ext-office-preview): Office Preview (`v0.12.0`, `tier2`, `published`)
+- [ext-office-refinery-pro](https://fdbase.com/extensions/ext-office-refinery-pro): Office Refinery Pro (Tier-3 Sidecars) (`v0.16.0`, `tier2`, `published`)
+- [ext-office-tools](https://fdbase.com/extensions/ext-office-tools): Office Tools (`v0.16.0`, `tier2`, `published`)
+- [ext-office-wopi](https://fdbase.com/extensions/ext-office-wopi): Office WOPI Collaborative Editor (`v0.12.0`, `tier2`, `published`)
+- [ext-office-wps](https://fdbase.com/extensions/ext-office-wps): WPS WebOffice (`v0.12.0`, `tier2`, `published`)
+- [ext-office-yozo](https://fdbase.com/extensions/ext-office-yozo): Yozo DCS Office Preview (`v0.12.0`, `tier2`, `published`)
+- [ext-pm](https://fdbase.com/extensions/ext-pm): Project Management (`v0.14.0`, `tier2`, `published`)
+- [ext-scenario-sandbox](https://fdbase.com/extensions/ext-scenario-sandbox): Business Scenario Sandbox (`v0.12.0`, `tier2`, `published`)
+- [ext-sheet](https://fdbase.com/extensions/ext-sheet): Freeform Spreadsheet (`v0.16.0`, `tier2`, `published`)
+- [ext-slides](https://fdbase.com/extensions/ext-slides): AI Slides Deck (`v0.16.0`, `tier2`, `published`)
+- [ext-tencent-meeting](https://fdbase.com/extensions/ext-tencent-meeting): Tencent Meeting Importer (`v0.12.0`, `tier2`, `published`)
+- [ext-webhook-ingest](https://fdbase.com/extensions/ext-webhook-ingest): Universal Webhook & Omi Voice Ingest (`v0.12.0`, `tier2`, `published`)
+- [ext-whiteboard](https://fdbase.com/extensions/ext-whiteboard): Dual-Mode Collaborative Whiteboard (`v0.16.0`, `tier2`, `published`)
+- [plugin-tables-pro](https://fdbase.com/extensions/plugin-tables-pro): Tables Pro Workbench (`v1.0.0`, `tier1.5`, `published`)
+- [workspace-calendar](https://fdbase.com/extensions/workspace-calendar): Workspace Calendar (`v0.9.0`, `tier2`, `published`)
+- [workspace-hub-chat](https://fdbase.com/extensions/workspace-hub-chat): Workspace Hub Chat (`v0.9.0`, `tier2`, `published`)
+- [workspace-meetings](https://fdbase.com/extensions/workspace-meetings): Workspace Meetings (`v0.9.0`, `tier2`, `published`)
+- [workspace-projects](https://fdbase.com/extensions/workspace-projects): Workspace Projects (`v0.9.0`, `tier2`, `published`)
 
-### Templates (3 — Tier 1 Zero-Code, Zero Egress)
-- [ontology-trade-starter](https://fdbase.com/extensions/ontology-trade-starter): Foreign Trade Ontology Fit-Out Starter (`v1.1.0`)
-- [sales-crm-starter](https://fdbase.com/extensions/sales-crm-starter): SMB Sales Leads & Pipeline CRM Starter Pack (`v0.3.0`)
-- [trade-quote-starter](https://fdbase.com/extensions/trade-quote-starter): Trade Quote & Export Docs Starter Pack (`v0.3.0`)
+### Templates (12 — Tier 1 Zero-Code, Zero Egress)
+- [card-omi-ble-opus](https://fdbase.com/extensions/card-omi-ble-opus): Omi BLE Opus Wearable (`v1.0.0`, `upcoming`)
+- [engineering-wiki-living-kb](https://fdbase.com/extensions/engineering-wiki-living-kb): Engineering Wiki Living KB (`v1.0.0`, `upcoming`)
+- [feishu-crm-migration](https://fdbase.com/extensions/feishu-crm-migration): Feishu Bitable CRM Migration Suite (`v1.0.0`, `published`)
+- [meeting-ontology-pack](https://fdbase.com/extensions/meeting-ontology-pack): Meeting Intelligence & Living Memory (`v1.0.0`, `upcoming`)
+- [ontology-trade-starter](https://fdbase.com/extensions/ontology-trade-starter): Foreign Trade (`v1.1.1`, `published`)
+- [project-delivery-starter](https://fdbase.com/extensions/project-delivery-starter): Project Delivery (`v1.0.0`, `published`)
+- [sales-crm-starter](https://fdbase.com/extensions/sales-crm-starter): Sales CRM (`v0.3.1`, `published`)
+- [sales-mail-archive-handover](https://fdbase.com/extensions/sales-mail-archive-handover): Sales Mail Archive & Zero-Loss Handover (`v1.0.0`, `published`)
+- [trade-mail-workbench](https://fdbase.com/extensions/trade-mail-workbench): Foreign Trade Mail Workbench (`v1.0.0`, `published`)
+- [trade-quote-bitable](https://fdbase.com/extensions/trade-quote-bitable): Trade Quote & FX Lock Bitable (`v1.0.0`, `published`)
+- [trade-quote-living-kb](https://fdbase.com/extensions/trade-quote-living-kb): Trade Quote Living KB (`v1.0.0`, `upcoming`)
+- [trade-quote-starter](https://fdbase.com/extensions/trade-quote-starter): Trade Quotes (`v0.3.1`, `published`)
 
 ### Themes (3 — Tier 1 OKLCH Tone UI, Zero Egress)
-- [enterprise-slate](https://fdbase.com/extensions/enterprise-slate): Enterprise Slate white-label brand theme (`v1.0.0`)
-- [tone-dark](https://fdbase.com/extensions/tone-dark): Tone UI low-glare dark workspace theme (`v1.0.0`)
-- [tone-light](https://fdbase.com/extensions/tone-light): Tone UI official default high-contrast light theme (`v1.0.0`)
+- [enterprise-slate](https://fdbase.com/extensions/enterprise-slate): Enterprise Slate (`v1.0.1`, `published`)
+- [tone-dark](https://fdbase.com/extensions/tone-dark): Dark Theme (`v1.0.1`, `published`)
+- [tone-light](https://fdbase.com/extensions/tone-light): Light Theme (`v1.0.1`, `published`)
 
 ## Quick Install Commands
 
 ```bash
-# Deploy FDBase Server (FDE Ontology profile)
+# Personal 1-minute local quickstart (PostgreSQL 17 + local storage, zero RustFS)
+fdbase local up
+
+# Or manually with Personal Docker Compose
+POSTGRES_PASSWORD="$(openssl rand -hex 32)" docker compose -f deploy/compose/docker-compose.personal.yml up -d
+
+# Enterprise / Team self-hosted deployment
 git clone https://github.com/fdbase/fdbase.git && cd fdbase
-FDBASE_PROFILE=fde docker compose up -d
+cp .env.example .env && make docker-up
 
 # Install any verified extension from the signed registry
 fdbase ext install <slug>

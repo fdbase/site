@@ -86,6 +86,7 @@ export interface SiteCopy {
   };
   hero: {
     title: string;
+    subtitle: string;
     primaryCta: string;
     downloadCta: string;
     secondaryCtaPrefix: string;
@@ -129,6 +130,7 @@ export interface SiteCopy {
     taglinePrefix: string;
     taglineSuffix: string;
     license: string;
+    copyright: string;
     columns: {
       product: string;
       engineering: string;
@@ -186,9 +188,9 @@ export const GALLERY_ORDER: readonly string[] = [
 
 export const COPY: Record<Locale, SiteCopy> = {
   zh: {
-    metaTitle: "FDBase — 让 AI 真正帮公司干活",
+    metaTitle: "FDBase — 开源、可自由拼装的个人与企业 AI 数字化底座",
     routeTitles: {
-      home: "FDBase — 让 AI 真正帮公司干活",
+      home: "FDBase — 开源、可自由拼装的个人与企业 AI 数字化底座",
       extensions: "生态目录 — FDBase",
       solutions: "行业精装样板 — FDBase",
       solutionSlugs: {
@@ -231,11 +233,13 @@ export const COPY: Record<Locale, SiteCopy> = {
       menuClose: "关闭菜单",
     },
     hero: {
-      title: "让 AI 真正帮公司干活",
-      primaryCta: "30 秒交互演练",
-      downloadCta: "下载客户端",
+      title: "开源、可自由拼装的个人与企业 AI 数字化底座",
+      subtitle:
+        "1 个 512MB 不可变安全底盘（Go + PG17 + S3），开箱自选「个人使用」或「团队与企业」。所有上层能力皆为可自由装卸的预制模块，卸载绝不删数据。",
+      primaryCta: "1 分钟快速启动",
+      downloadCta: "30 秒交互演练",
       secondaryCtaPrefix: "探索 ",
-      secondaryCtaSuffix: " 款生态扩展",
+      secondaryCtaSuffix: " 款扩展与 4 套预制",
       secondaryCta: "探索生态目录",
       inspectLabel: "全屏查看",
       stageTabs: [
@@ -249,18 +253,18 @@ export const COPY: Record<Locale, SiteCopy> = {
     valueCards: [
       {
         id: "unify",
-        title: "公司资料全接通",
-        detail: "连接飞书、表格、合同与 ERP，AI 查数和写方案有据可查。",
+        title: "512MB 单底盘，自由拼装",
+        detail: "单二进制 Go 加标准 PG17 即可运行。个人 1 分钟起步，随时零迁移原地升级团队版，卸载模块绝不删数据。",
       },
       {
         id: "guard",
-        title: "谁能看、谁能改，你说了算",
-        detail: "成本价按岗位自动隐藏，改价、付款先经人工同意再执行。",
+        title: "个人安静用，企业严审批",
+        detail: "个人模式安静顺手、单人确认即执行；团队模式自动启用岗位权限、底价脱敏与关键动作双人审批。",
       },
       {
         id: "own",
         title: "留在自己家，换成自己牌",
-        detail: "数据完全归你掌控，免费替换成你自己的品牌、Logo 和配色。",
+        detail: "部署在个人电脑、NAS 或私有服务器，数据完全归你掌控，支持按需换肤与自由定制品牌。",
       },
     ],
     solutionsStrip: {
@@ -315,8 +319,8 @@ export const COPY: Record<Locale, SiteCopy> = {
       mobileTitle: "出门在外，手机也能批单",
     },
     closingSection: {
-      title: "几分钟，给团队用上专属 AI 工作台",
-      primaryCta: "下载客户端",
+      title: "1 分钟个人起步，随时零迁移升级企业底座",
+      primaryCta: "下载与快速启动",
       secondaryCta: "30 秒交互演练",
       securityCta: "查看安全审计包",
     },
@@ -356,9 +360,10 @@ make dev-server`,
       ],
     },
     footer: {
-      taglinePrefix: "开源企业级 AI 业务底座 · 7 仓矩阵 · ",
+      taglinePrefix: "开源个人与企业 AI 数字化底座 · 4 套预制 · ",
       taglineSuffix: " 项签名生态",
       license: "FDBase 开源协议",
+      copyright: "© 2026 宁波星核创智科技有限公司 · All Rights Reserved",
       columns: {
         product: "产品",
         engineering: "工程与信任",
@@ -436,9 +441,9 @@ make dev-server`,
   },
 
   en: {
-    metaTitle: "FDBase — Put AI to work on your real business",
+    metaTitle: "FDBase — Open-Source Modular AI Base for Personal & Enterprise",
     routeTitles: {
-      home: "FDBase — Put AI to work on your real business",
+      home: "FDBase — Open-Source Modular AI Base for Personal & Enterprise",
       extensions: "Extensions Directory — FDBase",
       solutions: "Industry Solutions — FDBase",
       solutionSlugs: {
@@ -481,11 +486,13 @@ make dev-server`,
       menuClose: "Close menu",
     },
     hero: {
-      title: "Put AI to work on your real business",
-      primaryCta: "Try 30s Playground",
-      downloadCta: "Download Clients",
+      title: "The open-source, modular AI base for individuals and enterprises",
+      subtitle:
+        "One 512 MB immutable security chassis (Go + PG17 + S3). Start in Personal or Enterprise mode out of the box—every workspace capability snaps on or off cleanly, and uninstalling never deletes your data.",
+      primaryCta: "Start in 1 Minute",
+      downloadCta: "Try 30s Playground",
       secondaryCtaPrefix: "Explore ",
-      secondaryCtaSuffix: " Extensions",
+      secondaryCtaSuffix: " Extensions & 4 Presets",
       secondaryCta: "Explore Extensions",
       inspectLabel: "View full screen",
       stageTabs: [
@@ -499,18 +506,21 @@ make dev-server`,
     valueCards: [
       {
         id: "unify",
-        title: "All your business data, connected",
-        detail: "Link docs, spreadsheets, contracts, and ERPs so AI answers from real records.",
+        title: "One 512 MB chassis, modular by design",
+        detail:
+          "Single Go binary on standard PostgreSQL 17. Start solo in a minute, upgrade to Enterprise in place, and uninstall modules without dropping tables.",
       },
       {
         id: "guard",
-        title: "Clear permissions, human approval",
-        detail: "Hide cost prices by role and require human sign-off before key changes run.",
+        title: "Quiet for solo, governed for teams",
+        detail:
+          "Distraction-free single-owner confirmation in Personal mode; automatic role permissions, cost masking, and dual-person approvals for teams.",
       },
       {
         id: "own",
         title: "Owned by you, under your brand",
-        detail: "Keep data on your own server and swap in your own name, logo, and colors.",
+        detail:
+          "Run on your laptop, NAS, or private servers with full data ownership, switchable themes, and white-label flexibility.",
       },
     ],
     solutionsStrip: {
@@ -565,8 +575,8 @@ make dev-server`,
       mobileTitle: "Approve requests from your phone anywhere",
     },
     closingSection: {
-      title: "Give your team a private AI workspace in minutes",
-      primaryCta: "Download Clients",
+      title: "Start solo in a minute, grow into an enterprise base",
+      primaryCta: "Download & Quickstart",
       secondaryCta: "30s Playground",
       securityCta: "Security Review Packet",
     },
@@ -606,9 +616,10 @@ make dev-server`,
       ],
     },
     footer: {
-      taglinePrefix: "Open-source enterprise AI operating base · 7-repo matrix · ",
+      taglinePrefix: "Open-source modular AI digital base · 4 presets · ",
       taglineSuffix: " signed entries",
       license: "FDBase Open Source License",
+      copyright: "© 2026 Ningbo Xinghe Chuangzhi Technology Co., Ltd. · All Rights Reserved",
       columns: {
         product: "Product",
         engineering: "Engineering & Trust",

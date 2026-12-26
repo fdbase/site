@@ -604,12 +604,12 @@ export function resolveRouteSeo(rawPathname: string): RouteSeoMetadata | null {
   }
 
   if (pathname === "/") {
-    const title = "FDBase — 让 AI 真正帮公司干活";
+    const title = "FDBase — 开源、可自由拼装的个人与企业 AI 数字化底座";
     const description =
-      "接通企业表格、合同与常用办公工具，有权限控制、有人工审批，数据留在自己家，支持免费换成自己的品牌。";
-    const twitterTitle = "FDBase — Put AI to work on your real business";
+      "1 个 512MB 不可变安全底盘（Go + PG17 + S3），开箱自选个人使用或团队与企业模式，所有上层能力皆为可自由装卸的预制模块，卸载绝不删数据。";
+    const twitterTitle = "FDBase — Open-Source Modular AI Base for Personal & Enterprise";
     const twitterDescription =
-      "Connect your business data and daily tools with clear permissions, human approvals, full ownership, and free white-labeling.";
+      "One 512 MB immutable security chassis (Go + PG17 + S3). Start in Personal or Enterprise mode with modular presets—uninstalling never deletes your data.";
     return {
       title,
       description,
@@ -625,8 +625,8 @@ export function resolveRouteSeo(rawPathname: string): RouteSeoMetadata | null {
         name: "FDBase",
         applicationCategory: "BusinessApplication",
         operatingSystem: "Linux, macOS, Windows, Android, iOS, Web",
-        softwareVersion: "0.8.0",
-        license: "https://www.apache.org/licenses/LICENSE-2.0",
+        softwareVersion: "0.9.0",
+        license: "https://github.com/fdbase/fdbase/blob/main/LICENSE",
         url: `${SITE_ORIGIN}/`,
         downloadUrl: `${SITE_ORIGIN}/download`,
         codeRepository: "https://github.com/fdbase/fdbase",
@@ -642,13 +642,14 @@ export function resolveRouteSeo(rawPathname: string): RouteSeoMetadata | null {
 
   if (pathname === "/extensions") {
     const total = REGISTRY_SNAPSHOT.entries.length;
+    const presetCount = REGISTRY_SNAPSHOT.presets.length;
     const plugins = REGISTRY_SNAPSHOT.entries.filter((e) => e.species === "plugin").length;
     const templates = REGISTRY_SNAPSHOT.entries.filter((e) => e.species === "template").length;
     const themes = REGISTRY_SNAPSHOT.entries.filter((e) => e.species === "theme").length;
     const title = `应用商店 (${total}) — FDBase`;
-    const description = `接入飞书、Notion、钉钉、Slack 等常用工具，或直接套用外贸报价、销售管理等开箱模板与主题，全部开源免费。`;
-    const twitterTitle = `FDBase Extensions & Templates (${total})`;
-    const twitterDescription = `Connect chat apps and knowledge bases, or launch faster with ready-made business templates and themes.`;
+    const description = `内置 ${presetCount} 套个人与企业一键开箱预制组合，并汇集 ${total} 款签名扩展（${plugins} 款插件、${templates} 款模板、${themes} 款主题），按需装卸绝不删数据。`;
+    const twitterTitle = `FDBase Presets (${presetCount}) & Extensions (${total})`;
+    const twitterDescription = `${presetCount} ready-to-run Personal & Enterprise presets plus ${total} Ed25519-signed plugins, templates, and OKLCH themes.`;
     return {
       title,
       description,
@@ -664,13 +665,14 @@ export function resolveRouteSeo(rawPathname: string): RouteSeoMetadata | null {
         name: "FDBase Extensions Directory",
         applicationCategory: "DeveloperApplication",
         operatingSystem: "Web, Desktop, Mobile",
-        softwareVersion: "0.8.0",
+        softwareVersion: "0.9.0",
         license: "https://www.apache.org/licenses/LICENSE-2.0",
         url: `${SITE_ORIGIN}/extensions`,
         codeRepository: "https://github.com/fdbase/registry",
         description: twitterDescription,
         featureList: [
-          `${plugins} Gold-certified Tier 2 plugins`,
+          `${presetCount} official Personal & Enterprise declarative presets`,
+          `${plugins} verified plugins`,
           `${templates} zero-code Tier 1 industry templates`,
           `${themes} pure-JSON OKLCH Tone UI themes`,
           "Ed25519 signed catalog feed at https://fdbase.com/registry/index.json",
@@ -737,10 +739,10 @@ export function resolveRouteSeo(rawPathname: string): RouteSeoMetadata | null {
   if (pathname === "/download") {
     const title = "下载 FDBase";
     const description =
-      "下载 FDBase 桌面端（macOS / Windows / Linux）与手机端，或通过 Docker、Linux 服务器与 Kubernetes 将服务端私有部署到你自己的服务器上。";
-    const twitterTitle = "FDBase — Download & Self-Host";
+      "个人 1 分钟极速启动（fdbase local up / docker-compose.personal.yml + 桌面端），或通过 Docker、Linux systemd、Kubernetes 与源码进行企业四态私有部署。";
+    const twitterTitle = "FDBase — Download, Personal Quickstart & Enterprise Self-Host";
     const twitterDescription =
-      "Download desktop and mobile apps or self-host FDBase on your own server with Docker, Linux, or Kubernetes.";
+      "Launch Personal mode in 1 minute with fdbase local up or Desktop apps, or deploy Enterprise clusters via Docker, Linux systemd, or Kubernetes.";
     return {
       title,
       description,
